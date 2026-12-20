@@ -95,6 +95,11 @@ h2 { font: 600 clamp(28px, 3.6vw, 42px)/1.1 "Unbounded", sans-serif; letter-spac
 .private .icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(213,227,190,.1); color: var(--sage); }
 .private h3 { font: 600 22px/1.2 "Unbounded", sans-serif; letter-spacing: -.03em; margin: 0 0 8px; }
 .private p { color: var(--muted); margin: 0; max-width: 40em; }
+.open { margin-top: 32px; }
+.nw { white-space: nowrap; }
+.open .links { display: flex; gap: 22px; margin-top: 14px; font-weight: 500; }
+.open .links a { color: var(--sage); text-decoration: none; }
+.open .links a:hover { text-decoration: underline; }
 .how { margin-top: 140px; }
 .how ol { margin-top: 36px; }
 .again { margin-top: 140px; text-align: center; }
@@ -184,6 +189,12 @@ h2 { font: 600 clamp(28px, 3.6vw, 42px)/1.1 "Unbounded", sans-serif; letter-spac
     <div><h3 data-t="ph"></h3><p data-t="pp"></p></div>
   </section>
 
+  <section class="private open">
+    <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg></div>
+    <div><h3 data-t="oh"></h3><p data-t="op"></p>
+      <p class="links"><a href="https://github.com/kilodev-studio/Compago-Creator" data-t="oc"></a><a href="https://github.com/kilodev-studio/Compago-Creator/blob/main/LICENSE" data-t="ol"></a></p></div>
+  </section>
+
   <section class="how">
     <span class="kicker" data-t="hk"></span>
     <h2 data-t="hh"></h2>
@@ -220,40 +231,44 @@ const T = {
     win: "Für Windows herunterladen", winsub: "Windows 10 und 11 · Setup, ca. 48 MB", lin: "Für Linux herunterladen", linsub: "AppImage · Ubuntu 22.04 und neuer",
     note: "<b>Kein Python, nichts zu entpacken.</b> Beim ersten Start zeigt Windows vielleicht einen blauen Hinweis, weil das Setup noch nicht signiert ist: auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken.",
     s1: "<b>Herunterladen</b>Ein Klick auf den grünen Knopf.", s2: "<b>Doppelklicken</b>Das Setup richtet alles ein, auch das Startmenü.", s3: "<b>Loslegen</b>Updates holt sich Compago danach selbst.",
-    free: "Kostenlos · Beta", notes: "Was ist neu?", code: "Quellcode (für Entwickler)" },
+    free: "Kostenlos · Open Source (GPL-3.0) · Beta", notes: "Was ist neu?", code: "Quellcode (für Entwickler)" },
   en: { title: "Your studio.<br><em>One file.</em>", lead: "Compago Creator is the desktop app for content creators: ideas, posts, projects and your numbers in one place. Your data stays on your PC.",
     win: "Download for Windows", winsub: "Windows 10 and 11 · Setup, about 48 MB", lin: "Download for Linux", linsub: "AppImage · Ubuntu 22.04 and newer",
     note: "<b>No Python, nothing to unpack.</b> On first start Windows may show a blue notice because the Setup is not signed yet: click “More info”, then “Run anyway”.",
     s1: "<b>Download</b>One click on the green button.", s2: "<b>Double-click</b>The Setup sets everything up, Start menu included.", s3: "<b>Get going</b>Compago fetches its updates by itself.",
-    free: "Free · Beta", notes: "What's new?", code: "Source code (for developers)" },
+    free: "Free · Open source (GPL-3.0) · Beta", notes: "What's new?", code: "Source code (for developers)" },
   es: { title: "Tu estudio.<br><em>Un archivo.</em>", lead: "Compago Creator es la app de escritorio para creadores de contenido: ideas, publicaciones, proyectos y tus cifras en un solo lugar. Tus datos se quedan en tu PC.",
     win: "Descargar para Windows", winsub: "Windows 10 y 11 · Instalador, unos 48 MB", lin: "Descargar para Linux", linsub: "AppImage · Ubuntu 22.04 o posterior",
     note: "<b>Sin Python, nada que descomprimir.</b> Al iniciar por primera vez, Windows puede mostrar un aviso azul porque el instalador aún no está firmado: pulsa «Más información» y luego «Ejecutar de todas formas».",
     s1: "<b>Descargar</b>Un clic en el botón verde.", s2: "<b>Doble clic</b>El instalador lo prepara todo, también el menú Inicio.", s3: "<b>A trabajar</b>Compago se actualiza solo.",
-    free: "Gratis · Beta", notes: "¿Qué hay de nuevo?", code: "Código fuente (para desarrolladores)" },
+    free: "Gratis · Código abierto (GPL-3.0) · Beta", notes: "¿Qué hay de nuevo?", code: "Código fuente (para desarrolladores)" },
   fr: { title: "Ton studio.<br><em>Un seul fichier.</em>", lead: "Compago Creator est l'app de bureau pour les créateurs de contenu : idées, publications, projets et tes chiffres au même endroit. Tes données restent sur ton PC.",
     win: "Télécharger pour Windows", winsub: "Windows 10 et 11 · Installateur, env. 48 Mo", lin: "Télécharger pour Linux", linsub: "AppImage · Ubuntu 22.04 ou plus récent",
     note: "<b>Pas de Python, rien à décompresser.</b> Au premier lancement, Windows peut afficher un avis bleu car l'installateur n'est pas encore signé : clique sur « Informations complémentaires » puis « Exécuter quand même ».",
     s1: "<b>Télécharger</b>Un clic sur le bouton vert.", s2: "<b>Double-cliquer</b>L'installateur s'occupe de tout, menu Démarrer compris.", s3: "<b>C'est parti</b>Compago se met à jour tout seul.",
-    free: "Gratuit · Bêta", notes: "Quoi de neuf ?", code: "Code source (pour développeurs)" },
+    free: "Gratuit · Open source (GPL-3.0) · Bêta", notes: "Quoi de neuf ?", code: "Code source (pour développeurs)" },
   it: { title: "Il tuo studio.<br><em>Un solo file.</em>", lead: "Compago Creator è l'app desktop per content creator: idee, post, progetti e i tuoi numeri in un unico posto. I tuoi dati restano sul tuo PC.",
     win: "Scarica per Windows", winsub: "Windows 10 e 11 · Setup, circa 48 MB", lin: "Scarica per Linux", linsub: "AppImage · Ubuntu 22.04 o successivo",
     note: "<b>Niente Python, niente da estrarre.</b> Al primo avvio Windows potrebbe mostrare un avviso blu perché il setup non è ancora firmato: clicca su «Ulteriori informazioni» e poi «Esegui comunque».",
     s1: "<b>Scarica</b>Un clic sul pulsante verde.", s2: "<b>Doppio clic</b>Il setup prepara tutto, menu Start compreso.", s3: "<b>Inizia</b>Compago si aggiorna da solo.",
-    free: "Gratis · Beta", notes: "Novità", code: "Codice sorgente (per sviluppatori)" },
+    free: "Gratis · Open source (GPL-3.0) · Beta", notes: "Novità", code: "Codice sorgente (per sviluppatori)" },
   pt: { title: "O teu estúdio.<br><em>Um só ficheiro.</em>", lead: "O Compago Creator é a app de desktop para criadores de conteúdo: ideias, publicações, projetos e os teus números num só lugar. Os teus dados ficam no teu PC.",
     win: "Transferir para Windows", winsub: "Windows 10 e 11 · Instalador, cerca de 48 MB", lin: "Transferir para Linux", linsub: "AppImage · Ubuntu 22.04 ou mais recente",
     note: "<b>Sem Python, nada para extrair.</b> No primeiro arranque, o Windows pode mostrar um aviso azul porque o instalador ainda não está assinado: clica em «Mais informações» e depois em «Executar mesmo assim».",
     s1: "<b>Transferir</b>Um clique no botão verde.", s2: "<b>Duplo clique</b>O instalador trata de tudo, incluindo o menu Iniciar.", s3: "<b>Começar</b>O Compago atualiza-se sozinho.",
-    free: "Grátis · Beta", notes: "O que há de novo?", code: "Código-fonte (para programadores)" },
+    free: "Grátis · Código aberto (GPL-3.0) · Beta", notes: "O que há de novo?", code: "Código-fonte (para programadores)" },
   tr: { title: "Stüdyon.<br><em>Tek dosya.</em>", lead: "Compago Creator, içerik üreticileri için masaüstü uygulamasıdır: fikirler, gönderiler, projeler ve rakamların tek yerde. Verilerin bilgisayarında kalır.",
     win: "Windows için indir", winsub: "Windows 10 ve 11 · Kurulum, yaklaşık 48 MB", lin: "Linux için indir", linsub: "AppImage · Ubuntu 22.04 ve üstü",
     note: "<b>Python yok, açılacak arşiv yok.</b> İlk açılışta kurulum henüz imzalı olmadığı için Windows mavi bir uyarı gösterebilir: „Ek bilgi“ ve ardından „Yine de çalıştır“ seçeneğine tıkla.",
     s1: "<b>İndir</b>Yeşil düğmeye bir tık.", s2: "<b>Çift tıkla</b>Kurulum her şeyi hazırlar, Başlat menüsü dahil.", s3: "<b>Başla</b>Compago güncellemelerini kendisi alır.",
-    free: "Ücretsiz · Beta", notes: "Yenilikler", code: "Kaynak kod (geliştiriciler için)" },
+    free: "Ücretsiz · Açık kaynak (GPL-3.0) · Beta", notes: "Yenilikler", code: "Kaynak kod (geliştiriciler için)" },
 };
 const MORE = {
  "de": {
+  "oh": "Offener Code, <span class=\"nw\">GPL-3.0</span>.",
+  "op": "Der komplette Quellcode liegt offen auf GitHub. Du darfst Compago nutzen, lesen, verändern und weitergeben, auch kommerziell. Bau eigene Funktionen ein, pass es an deine Arbeitsweise an oder schick Verbesserungen zurück. Die einzige Regel: Wer eine veränderte Fassung weitergibt, veröffentlicht sie ebenfalls offen unter der GPL-3.0.",
+  "oc": "Zum Code",
+  "ol": "Lizenz lesen",
   "mk": "<b>Mach es zu deinem.</b> Designs, Akzentfarbe, Schriften, Hintergrund und die Karten auf deiner Startseite: Fast alles lässt sich anpassen, und deinen eigenen Look kannst du speichern.",
   "wk": "Was Compago macht",
   "wh": "Von der ersten Idee bis zu den Zahlen danach.",
@@ -274,6 +289,10 @@ const MORE = {
   "ah": "Bereit für dein Studio?"
  },
  "en": {
+  "oh": "Open code, <span class=\"nw\">GPL-3.0</span>.",
+  "op": "The full source code is open on GitHub. You may use, read, change and share Compago, commercially too. Build your own features, bend it to the way you work, or send improvements back. The one rule: if you share a changed version, it stays open under the GPL-3.0 as well.",
+  "oc": "See the code",
+  "ol": "Read the licence",
   "mk": "<b>Make it yours.</b> Themes, accent colour, fonts, background and the cards on your home screen: almost everything can be changed, and you can save your own look.",
   "wk": "What Compago does",
   "wh": "From the first idea to the numbers afterwards.",
@@ -294,6 +313,10 @@ const MORE = {
   "ah": "Ready for your studio?"
  },
  "es": {
+  "oh": "Código abierto, <span class=\"nw\">GPL-3.0</span>.",
+  "op": "Todo el código fuente está abierto en GitHub. Puedes usar, leer, modificar y compartir Compago, también con fines comerciales. Añade tus propias funciones, adáptalo a tu forma de trabajar o envía mejoras. La única regla: si compartes una versión modificada, también queda abierta bajo la GPL-3.0.",
+  "oc": "Ver el código",
+  "ol": "Leer la licencia",
   "mk": "<b>Hazlo tuyo.</b> Temas, color de acento, fuentes, fondo y las tarjetas de tu inicio: casi todo se puede cambiar, y puedes guardar tu propio estilo.",
   "wk": "Qué hace Compago",
   "wh": "De la primera idea a los números de después.",
@@ -314,6 +337,10 @@ const MORE = {
   "ah": "¿Listo para tu estudio?"
  },
  "fr": {
+  "oh": "Code ouvert, <span class=\"nw\">GPL-3.0</span>.",
+  "op": "Tout le code source est ouvert sur GitHub. Tu peux utiliser, lire, modifier et partager Compago, y compris à des fins commerciales. Ajoute tes propres fonctions, adapte-le à ta façon de travailler ou propose des améliorations. Une seule règle : si tu partages une version modifiée, elle reste ouverte elle aussi sous la GPL-3.0.",
+  "oc": "Voir le code",
+  "ol": "Lire la licence",
   "mk": "<b>Fais-en le tien.</b> Thèmes, couleur d'accent, polices, fond et les cartes de ton accueil : presque tout se règle, et tu peux enregistrer ton propre look.",
   "wk": "Ce que fait Compago",
   "wh": "De la première idée jusqu'aux chiffres qui suivent.",
@@ -334,6 +361,10 @@ const MORE = {
   "ah": "Prêt pour ton studio ?"
  },
  "it": {
+  "oh": "Codice aperto, <span class=\"nw\">GPL-3.0</span>.",
+  "op": "Tutto il codice sorgente è aperto su GitHub. Puoi usare, leggere, modificare e condividere Compago, anche a scopo commerciale. Aggiungi funzioni tue, adattalo al tuo modo di lavorare o invia miglioramenti. L’unica regola: se condividi una versione modificata, anche questa resta aperta sotto la GPL-3.0.",
+  "oc": "Vedi il codice",
+  "ol": "Leggi la licenza",
   "mk": "<b>Rendilo tuo.</b> Temi, colore d'accento, font, sfondo e le schede della tua home: quasi tutto si può cambiare, e puoi salvare il tuo stile.",
   "wk": "Cosa fa Compago",
   "wh": "Dalla prima idea ai numeri che seguono.",
@@ -354,6 +385,10 @@ const MORE = {
   "ah": "Pronto per il tuo studio?"
  },
  "pt": {
+  "oh": "Código aberto, <span class=\"nw\">GPL-3.0</span>.",
+  "op": "Todo o código-fonte está aberto no GitHub. Podes usar, ler, alterar e partilhar o Compago, também para fins comerciais. Acrescenta as tuas próprias funções, adapta-o à tua forma de trabalhar ou envia melhorias. A única regra: se partilhares uma versão alterada, ela também fica aberta sob a GPL-3.0.",
+  "oc": "Ver o código",
+  "ol": "Ler a licença",
   "mk": "<b>Torna-o teu.</b> Temas, cor de destaque, tipos de letra, fundo e os cartões do teu início: quase tudo pode ser mudado, e podes guardar o teu próprio visual.",
   "wk": "O que o Compago faz",
   "wh": "Da primeira ideia aos números de depois.",
@@ -374,6 +409,10 @@ const MORE = {
   "ah": "Pronto para o teu estúdio?"
  },
  "tr": {
+  "oh": "Açık kod, <span class=\"nw\">GPL-3.0</span>.",
+  "op": "Kaynak kodun tamamı GitHub'da açık. Compago'yu ticari amaçlar dahil kullanabilir, okuyabilir, değiştirebilir ve paylaşabilirsin. Kendi özelliklerini ekle, çalışma şekline uyarla ya da iyileştirmeleri geri gönder. Tek kural: değiştirilmiş bir sürümü paylaşırsan o da GPL-3.0 kapsamında açık kalır.",
+  "oc": "Koda göz at",
+  "ol": "Lisansı oku",
   "mk": "<b>Kendine göre yap.</b> Temalar, vurgu rengi, yazı tipleri, arka plan ve ana sayfandaki kartlar: neredeyse her şey değiştirilebilir, kendi görünümünü de kaydedebilirsin.",
   "wk": "Compago ne yapar",
   "wh": "İlk fikirden sonraki rakamlara kadar.",

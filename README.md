@@ -169,5 +169,11 @@ carry the trailer `Co-Authored-By: Claude <noreply@anthropic.com>`.
 
 ## License
 
-Copyright © 2026 Compago. All rights reserved, see [LICENSE](LICENSE).
+Compago Creator is free and open source software under the
+[GNU General Public License v3.0](LICENSE) (GPL-3.0). Copyright © 2026 kilodev and contributors.
+
+You may use, study, change and share it, commercially too. If you share a changed version,
+it has to stay under the GPL-3.0 and come with its source code. The licence covers the code,
+not the name "Compago" or the logo: please give a fork its own name.
+
 Third-party components and their licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

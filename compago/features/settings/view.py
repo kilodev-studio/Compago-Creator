@@ -28,13 +28,12 @@ SECTIONS = [("profile", tr("Profil")), ("security", tr("Sicherheit")), ("stats",
             ("general", tr("Allgemein")), ("notifications", tr("Mitteilungen")), ("look", tr("Darstellung & Leiste")),
             ("data", tr("Daten & Sicherung")), ("about", tr("Über Compago")), ("legal", tr("Rechtliches"))]
 # v0.54.2 (developer, 06.12.2026: his legal notice, "in jeder sprache mit einem neuen legal tab")
-LEGAL = ["© 2026 Compago. Alle Rechte vorbehalten.",
-         "Compago ist proprietäre Software. Alle Rechte, einschließlich der Rechte an der Software, dem Quellcode, "
-         "dem Design, der Benutzeroberfläche, dem Markenauftritt, den Grafiken und der Dokumentation, liegen bei "
-         "den jeweiligen Rechteinhabern.",
-         "Unerlaubtes Kopieren, Vervielfältigen, Verändern, Verbreiten oder die kommerzielle Nutzung dieser Software "
-         "oder ihrer Bestandteile ohne vorherige schriftliche Genehmigung ist untersagt, soweit nicht das geltende "
-         "Recht dies erlaubt.",
+LEGAL = ["© 2026 kilodev und Mitwirkende.",
+         "Compago ist Open Source unter der GNU General Public License Version 3 (GPL-3.0). Du darfst die "
+         "Software nutzen, untersuchen, verändern und weitergeben, auch kommerziell.",
+         "Wer eine veränderte Fassung weitergibt, muss sie ebenfalls unter der GPL-3.0 mit Quellcode "
+         "veröffentlichen. Der Name Compago und das Logo sind davon nicht erfasst. Die Software wird ohne "
+         "jede Gewährleistung bereitgestellt.",
          "Compago ist ein unabhängiges Softwareprojekt. Alle Marken, Dienste und Komponenten Dritter bleiben "
          "Eigentum ihrer jeweiligen Inhaber."]
 # v0.67.2: what Compago does, in plain words (Settings → About)

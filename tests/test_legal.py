@@ -19,7 +19,8 @@ class LegalTest(unittest.TestCase):
                 self.assertNotEqual(tr_in(code, text), text, (code, text[:30]))
 
     def test_english_is_sams_wording(self):
-        self.assertEqual(tr_in("en", view.LEGAL[0]), "© 2026 Compago. All rights reserved.")
+        self.assertEqual(tr_in("en", view.LEGAL[0]), "© 2026 kilodev and contributors.")
+        self.assertTrue(tr_in("en", view.LEGAL[1]).startswith("Compago is open source under the GNU General Public License"))
         self.assertTrue(tr_in("en", view.LEGAL[3]).startswith("Compago is an independent software project."))
 
 
