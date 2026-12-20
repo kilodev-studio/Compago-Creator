@@ -198,7 +198,8 @@ TOOLS = [
     {"name": "open_page", "description": "Show a page of Compago to the creator.",
      "input_schema": _obj({"page": {"type": "string", "enum": list(PAGES)}}, ["page"])},
     {"name": "open_media", "description": "Show a Mediathek file (by id from search_media) in the Mediathek, or "
-     "play/open it with the PC's default app.",
+     "play it with the PC's default app (videos, pictures, audio, editing projects and subtitles only; "
+     "programs and other files are only shown).",
      "input_schema": _obj({"file_id": {"type": "integer"}, "play": {"type": "boolean"}}, ["file_id"])},
     {"name": "delete_item", "description": "Ask the creator to delete a task, appointment, note or post. Nothing "
      "is deleted until they click \"Löschen\" under your answer.",
@@ -472,11 +473,20 @@ def _write(name, a, db):
             item = file_store.get_file(int(a.get("file_id", 0)), db)
             if not item:
                 raise ToolError("No Mediathek file with that id; use search_media")
-            if a.get("play") and not item["exists"]:
+            # Only media is started with the PC's default app. Anything else (a program, a script,
+            # a shortcut, a document) is only shown in the Mediathek: a note or a video title the
+            # assistant reads could ask it to start something, and starting a program is the
+            # creator's own click.
+            play = bool(a.get("play")) and files.category(item["path"]) in files.MEDIA
+            if play and not item["exists"]:
                 raise ToolError("The file is no longer at its place on the PC")
-            line = (tr("Geöffnet: {title}") if a.get("play") else tr("In der Mediathek: {title}")).format(title=item["name"])
-            return {"opened": True}, Request("file", {"file_id": item["id"], "path": item["path"],
-                                                      "play": bool(a.get("play"))}, line)
+            line = (tr("Geöffnet: {title}") if play else tr("In der Mediathek: {title}")).format(title=item["name"])
+            result = {"opened": True}
+            if a.get("play") and not play:
+                result = {"opened": True, "played": False,
+                          "note": "Only videos, pictures, audio, editing projects and subtitles are started. "
+                                  "This file is shown in the Mediathek; the creator opens it themselves."}
+            return result, Request("file", {"file_id": item["id"], "path": item["path"], "play": play}, line)
         if name == "delete_item":
             kind = a.get("kind")
             if kind not in DELETABLE:

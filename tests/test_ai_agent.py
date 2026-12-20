@@ -278,6 +278,18 @@ class ActTest(Base):
         self.assertEqual(status["running"]["planned_minutes"], 25)
         self.assertEqual(ai_agent.run_tool("stop_focus", {}, self.db)[1].kind, "stop_focus")
 
+    def test_programs_are_never_started_by_the_assistant(self):
+        """A note could ask the assistant to start something; only media is ever played."""
+        from compago.storage import file_store
+        for name in ("setup.exe", "run.bat", "Link.lnk", "tool.ps1", "Vertrag.docx"):
+            path = Path(self.tmp.name) / name
+            path.write_bytes(b"x")
+            fid = file_store.add_file(str(path), self.db)
+            result, request = ai_agent.run_tool("open_media", {"file_id": fid, "play": True}, self.db)
+            self.assertFalse(request.data["play"], name)
+            self.assertFalse(result["played"], name)
+            self.assertEqual(request.kind, "file")
+
     def test_mediathek_search_and_open(self):
         from compago.storage import file_store
         clip = Path(self.tmp.name) / "Intro Relaunch.mp4"
