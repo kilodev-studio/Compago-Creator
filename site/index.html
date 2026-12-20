@@ -114,6 +114,8 @@ h2 { font: 600 clamp(28px, 3.6vw, 42px)/1.1 "Unbounded", sans-serif; letter-spac
   .how, .again { margin-top: 88px; }
   .again .get { flex-direction: column; }
 }
+.what .mine { margin: 18px 0 0; max-width: 46em; padding: 14px 18px; border-left: 3px solid var(--sage); background: var(--panel); border-radius: 0 12px 12px 0; color: var(--muted); }
+.what .mine b { color: var(--sage); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -150,6 +152,7 @@ h2 { font: 600 clamp(28px, 3.6vw, 42px)/1.1 "Unbounded", sans-serif; letter-spac
     <span class="kicker" data-t="wk"></span>
     <h2 data-t="wh"></h2>
     <p class="intro" data-t="wp"></p>
+    <p class="mine" data-t="mk"></p>
   <div class="pillar">
     <div>
       <span class="kicker" data-t="p1k"></span>
@@ -251,6 +254,7 @@ const T = {
 };
 const MORE = {
  "de": {
+  "mk": "<b>Mach es zu deinem.</b> Designs, Akzentfarbe, Schriften, Hintergrund und die Karten auf deiner Startseite: Fast alles lässt sich anpassen, und deinen eigenen Look kannst du speichern.",
   "wk": "Was Compago macht",
   "wh": "Von der ersten Idee bis zu den Zahlen danach.",
   "wp": "Statt fünf Apps, Notizzetteln und Tabellen: Compago bündelt deine Arbeit als Creator in einem Programm auf deinem PC.",
@@ -270,6 +274,7 @@ const MORE = {
   "ah": "Bereit für dein Studio?"
  },
  "en": {
+  "mk": "<b>Make it yours.</b> Themes, accent colour, fonts, background and the cards on your home screen: almost everything can be changed, and you can save your own look.",
   "wk": "What Compago does",
   "wh": "From the first idea to the numbers afterwards.",
   "wp": "Instead of five apps, sticky notes and spreadsheets: Compago brings your work as a creator into one program on your PC.",
@@ -289,6 +294,7 @@ const MORE = {
   "ah": "Ready for your studio?"
  },
  "es": {
+  "mk": "<b>Hazlo tuyo.</b> Temas, color de acento, fuentes, fondo y las tarjetas de tu inicio: casi todo se puede cambiar, y puedes guardar tu propio estilo.",
   "wk": "Qué hace Compago",
   "wh": "De la primera idea a los números de después.",
   "wp": "En lugar de cinco apps, notas sueltas y hojas de cálculo: Compago reúne tu trabajo como creador en un solo programa en tu PC.",
@@ -308,6 +314,7 @@ const MORE = {
   "ah": "¿Listo para tu estudio?"
  },
  "fr": {
+  "mk": "<b>Fais-en le tien.</b> Thèmes, couleur d'accent, polices, fond et les cartes de ton accueil : presque tout se règle, et tu peux enregistrer ton propre look.",
   "wk": "Ce que fait Compago",
   "wh": "De la première idée jusqu'aux chiffres qui suivent.",
   "wp": "Au lieu de cinq apps, de post-it et de tableurs : Compago rassemble ton travail de créateur dans un seul programme sur ton PC.",
@@ -327,6 +334,7 @@ const MORE = {
   "ah": "Prêt pour ton studio ?"
  },
  "it": {
+  "mk": "<b>Rendilo tuo.</b> Temi, colore d'accento, font, sfondo e le schede della tua home: quasi tutto si può cambiare, e puoi salvare il tuo stile.",
   "wk": "Cosa fa Compago",
   "wh": "Dalla prima idea ai numeri che seguono.",
   "wp": "Invece di cinque app, foglietti e fogli di calcolo: Compago riunisce il tuo lavoro da creator in un unico programma sul tuo PC.",
@@ -346,6 +354,7 @@ const MORE = {
   "ah": "Pronto per il tuo studio?"
  },
  "pt": {
+  "mk": "<b>Torna-o teu.</b> Temas, cor de destaque, tipos de letra, fundo e os cartões do teu início: quase tudo pode ser mudado, e podes guardar o teu próprio visual.",
   "wk": "O que o Compago faz",
   "wh": "Da primeira ideia aos números de depois.",
   "wp": "Em vez de cinco apps, papelinhos e folhas de cálculo: o Compago reúne o teu trabalho de criador num só programa no teu PC.",
@@ -365,6 +374,7 @@ const MORE = {
   "ah": "Pronto para o teu estúdio?"
  },
  "tr": {
+  "mk": "<b>Kendine göre yap.</b> Temalar, vurgu rengi, yazı tipleri, arka plan ve ana sayfandaki kartlar: neredeyse her şey değiştirilebilir, kendi görünümünü de kaydedebilirsin.",
   "wk": "Compago ne yapar",
   "wh": "İlk fikirden sonraki rakamlara kadar.",
   "wp": "Beş uygulama, not kâğıtları ve tablolar yerine: Compago, içerik üreticisi olarak yaptığın işi bilgisayarındaki tek bir programda toplar.",
