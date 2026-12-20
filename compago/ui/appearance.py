@@ -17,9 +17,9 @@ from . import appearance_options as options
 from compago.i18n import tr
 
 DEFAULT_ACCENT = "#EDEDF0"          # the Liquid Glass accent (theme fallback)
-# v0.66.0 (Apple-Design-Recherche P6): "System" is the default – Compago Salbei while the system is
+# "System" is the default – Compago Salbei while the system is
 # dark, Grau-Weiß while it is light. Apple advises against an app's own light/dark switch; the
-# styles stay as a choice. (03.12.–12.12.2026 the default was "compago".)
+# styles stay as a choice.
 DEFAULT_PRESET = "system"
 SYSTEM_DARK, SYSTEM_LIGHT = "compago", "grey_white"
 DEFAULTS = {"preset": DEFAULT_PRESET, "accent": None, "glass": 1.0, "blur": 10, "animated": True,
@@ -30,7 +30,7 @@ CUSTOM_KEY = "appearance_presets"
 # token overrides per built-in preset (anything missing = the Liquid Glass value)
 PRESETS = {
     "system": {"label": tr("System"), "tokens": {}},      # resolve() picks a style by the system
-    # Compago: the colours of the logo (Figma "Compago · Technisch und Salbeigrün"). v0.64.4: sage
+    # Compago: the colours of the logo (Figma "Compago · Technisch und Salbeigrün"). Sage
     # is the accent on a neutral graphite base (Apple's dark mode: base and elevated greys, the colour
     # lives in the content) instead of green on green-tinted black. The default for everyone.
     "compago": {"label": tr("Compago Salbei"), "tokens": {
@@ -42,10 +42,10 @@ PRESETS = {
         "primary_pressed": "rgba(184, 199, 162, 232)",
         "dot_color": "#8E8E94", "dots": 18,
         "blobs": ["#FFFFFF:5", "#8E8E94:10", "#2A2A2D:22", "accent:5"],
-        # v0.64.4 (Kilian picked it): Unbounded for headings and big figures, Geist for text,
+        # Unbounded for headings and big figures, Geist for text,
         # both bundled (assets/fonts, SIL OFL). A font chosen in Darstellung still wins.
         "preset_options": {"font": "Geist", "heading_font": "Unbounded", "rail_icon": 20}}},
-    # Phase 54: light grey base, white glass cards, dark text and a dark grey accent
+    # Light grey base, white glass cards, dark text and a dark grey accent
     "grey_white": {"label": tr("Grau-Weiß"), "tokens": {
         "accent": "#2E3136", "bg": "#E4E5E8", "text": "#1C1E22", "muted": "#555860", "label": "#62656C",
         "dim": "#8A8D94", "tiny": "#6C6F76", "bright": "#000000",
@@ -57,8 +57,7 @@ PRESETS = {
         "blobs": ["#FFFFFF:120", "#FFFFFF:90", "#C3C6CD:60", "#FFFFFF:70", "accent:6"],
         "preset_options": {"card": "#FFFFFF", "button": "#FFFFFF", "hover": "#FFFFFF", "border": "#000000",
                            "edge": 0.35, "highlight": 0.6, "shadow": 0.45, "selection": "#2E3136"}}},
-    # Phase 58 (developer, 07.12.2026, after a TikTok dashboard: "i want the software ... to have this
-    # kind of colors"): warm cream glass with a deep wine-red accent – light, like Grau-Weiß
+    # Warm cream glass with a deep wine-red accent – light, like Grau-Weiß
     "burgundy": {"label": tr("Burgund"), "tokens": {
         "accent": "#7A1F33", "bg": "#E8DFD8", "text": "#2B1A1D", "muted": "#6A5558", "label": "#755F62",
         "dim": "#958386", "tiny": "#7C6669", "bright": "#1A0C0F",
@@ -73,7 +72,7 @@ PRESETS = {
                            "secondary": "#C98F8F", "warn": "#B0413E"}}},
     "liquid_glass": {"label": "Liquid Glass", "tokens": {}},
     "frosted_glass": {"label": "Frosted Glass", "tokens": {"glass": 1.6, "blur": 14}},
-    # Phase 53 (developer: "an glass almost matt transparent design choice"): frosted, without
+    # Frosted, without
     # shine, and on Windows 11 the desktop shimmers through the whole window (acrylic)
     "matt_glass": {"label": tr("Matt-Glas"), "tokens": {
         "glass": 1.7, "blur": 20, "dots": 0, "see_through": True,

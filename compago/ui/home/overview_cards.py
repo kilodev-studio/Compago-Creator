@@ -57,7 +57,7 @@ class ListCard(Card):
     create_requested = Signal(str)          # "task", "project" or "note"
 
     max_rows = MAX_ROWS
-    timeline = False        # v0.65.1: rows in time order hang on a line with a dot each (like a tracking view)
+    timeline = False        # Rows in time order hang on a line with a dot each (like a tracking view)
 
     def __init__(self, title, create_kind=None, create_tip=""):
         super().__init__(title)
@@ -94,7 +94,7 @@ class ListCard(Card):
             p.drawLine(QPointF(x, ys[0]), QPointF(x, ys[-1]))
         p.setPen(Qt.NoPen)
         for i, (y, b) in enumerate(zip(ys, buttons)):
-            # v0.68 "Ruhe": a dot only says something – the next one in the accent, an overdue one in
+            # A dot only says something – the next one in the accent, an overdue one in
             # the warning colour, all later ones a quiet grey (before, every dot was orange)
             dot = QColor(theme.WARN_HEX) if b.property("warn") else QColor(color) if i == 0 else theme.ink(90)
             p.setBrush(dot)

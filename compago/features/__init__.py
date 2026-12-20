@@ -26,7 +26,7 @@ class Feature:
     draw_icon: Callable = None    # draw_icon(painter, size, color) for the rail
     factory: Callable = field(default=None, compare=False)   # factory(db_path) -> QWidget
     rail: bool = True             # False: no rail icon (Einstellungen opens from the name icon)
-    pillar: str = ""              # Phase 55: "create", "manage" or "grow" (groups in the rail)
+    pillar: str = ""              # "create", "manage" or "grow" (groups in the rail)
 
 
 # --- rail icons (drawn, no image files) -------------------------------------------
@@ -506,7 +506,7 @@ FEATURES = [
                                           "konto", "bilanz", "statistik", "autostart"),
             draw_gear, _settings, rail=False),
 ]
-# Phase 55 (developer, 06.12.2026): Compago is for creators and social media; three pillars
+# Compago is for creators and social media; three pillars
 PILLARS = {"create": tr("Erstellen"), "manage": tr("Verwalten"), "grow": tr("Wachsen")}
 
 
@@ -524,7 +524,7 @@ RAIL_FEATURES = rail_features()
 
 
 # which feature shows which item type (for "open this item" across modules)
-# Phase 55: notes, lists, inbox, goals … are no longer shown anywhere (their rows stay in the database)
+# Notes, lists, inbox, goals … are no longer shown anywhere (their rows stay in the database)
 ITEM_FEATURE = {"project": "projects", "task": "tasks", "event": "calendar", "idea": "ideas",
                 "file": "files", "post": "planner"}
 

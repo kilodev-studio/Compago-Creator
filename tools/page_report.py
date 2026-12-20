@@ -2,7 +2,7 @@
 
     .venv/Scripts/python.exe tools/page_report.py [small|full] [page,page,…]
 
-v0.67.11: written for "die App ruckelt beim Öffnen vom Kalender". Fills a temporary database
+Written for "die App ruckelt beim Öffnen vom Kalender". Fills a temporary database
 with realistic test data (tools/load_data.py), then opens every page from Home:
   idle       – v0.67.15: building the page ahead while nobody touches the app (ms; a short
                hitch at a moment without input, "-" for pages that are not built ahead)
@@ -79,7 +79,7 @@ def main():
     window.show()
     wait(3000)
     shell, backdrop, beat = window.shell, window.backdrop, Heartbeat()
-    # v0.67.15: the sidebar pages are built ahead while idle – wait for that, as a user would
+    # The sidebar pages are built ahead while idle – wait for that, as a user would
     # (otherwise a page built ahead in the middle of a measurement counts as its stall)
     for _ in range(120):
         if not hasattr(shell, "prewarm_done") or shell.prewarm_done():

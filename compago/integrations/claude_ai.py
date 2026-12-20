@@ -1,4 +1,4 @@
-"""KI-Assistent im Werkzeuge-Tab (Phase 56, 07.12.2026: "yes lets connect AI in the tools tab").
+"""KI-Assistent im Werkzeuge-Tab.
 
 Claude (Anthropic) writes drafts for the creator: 10 titles, a YouTube description, a Shorts
 script, captions per platform and ideas for the next videos. The creator brings their own API
@@ -6,7 +6,7 @@ key from console.anthropic.com; it is stored encrypted on this PC (secrets.py) a
 Anthropic. What is typed into a tool goes to Anthropic, the page says so. No Qt here (the call
 runs in a worker thread).
 
-Phase 57 ("can u use local models?" – "yes"): the same tasks can run on a local model through
+The same tasks can run on a local model through
 Ollama instead (local_ai.py) – free and private, weaker drafts. The setting "ai_provider" picks.
 """
 
@@ -138,7 +138,7 @@ TIME_LINE = re.compile(r"^\s*[-•*]?\s*(?:\d{1,2}:)?\d{1,2}:\d{2}\b")
 
 def add_chapters(text, notes):
     """The description with the creator's own chapters from the notes. Timestamps the model wrote
-    anyway are dropped: small local models invent them (seen 07.12.2026 with llama3.1:8b)."""
+    anyway are dropped: small local models invent them."""
     from ..core import creator_tools
     words = {tr("Kapitel").lower(), "kapitel", "chapters"}
     kept = [line for line in (text or "").splitlines()

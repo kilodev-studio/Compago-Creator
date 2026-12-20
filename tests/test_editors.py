@@ -1,4 +1,4 @@
-"""Phase 62: hand recordings to the editing program (Sam: "and video cutting services")."""
+"""Hand recordings to the editing program."""
 
 import os
 import tempfile

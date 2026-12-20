@@ -1,4 +1,4 @@
-"""Phase 12: System Monitor page (real readings, so values are only checked for shape)."""
+"""System Monitor page (real readings, so values are only checked for shape)."""
 
 import os
 import tempfile

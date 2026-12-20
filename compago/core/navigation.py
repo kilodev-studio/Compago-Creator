@@ -8,7 +8,7 @@ prefs = {"order": [feature ids], "hidden": [ids], "pinned": [ids]}
 """
 
 DEFAULT = {"order": [], "hidden": [], "pinned": []}
-# Phase 55: the rail was regrouped (Erstellen / Verwalten / Wachsen). An order saved before
+# The rail was regrouped (Erstellen / Verwalten / Wachsen). An order saved before
 # that would scatter the groups, so it is dropped once; hidden icons stay hidden.
 LAYOUT = 55
 

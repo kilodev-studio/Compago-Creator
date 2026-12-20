@@ -45,7 +45,7 @@ class Notifier(QObject):
         self.timer = QTimer(self)
         self.timer.setInterval(CHECK_MS)
         self.timer.timeout.connect(self.check)
-        # Phase 47: a finished task may complete a milestone – look right away, not a minute later
+        # A finished task may complete a milestone – look right away, not a minute later
         self._wins_timer = QTimer(self)
         self._wins_timer.setSingleShot(True)
         self._wins_timer.setInterval(300)
@@ -137,7 +137,7 @@ class Toast(GlassFrame):
         self.meta = label("", "greetingMeta")
         self.title = label("", "rowTitle", wrap=True)
         self.body = label("", "rowMeta", wrap=True)
-        # v0.54.3: the card lies over the page, so it can be closed without opening the item
+        # The card lies over the page, so it can be closed without opening the item
         top = QHBoxLayout()
         top.setContentsMargins(0, 0, 0, 0)
         top.addWidget(self.meta, 1)

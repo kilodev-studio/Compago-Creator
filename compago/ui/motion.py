@@ -8,10 +8,10 @@ docs/research/smooth-animation.md.
 - `reveal` lets a whole page glide in. The page is drawn ONCE into a picture; only that
   picture moves, on an opaque cover. Fading the real page would redraw every glass panel
   on every frame – that is what made such effects stutter.
-- v0.65.4 (Kilian: buttons only react after ~1 s on a new page): the cover hands every part
+- The cover hands every part
   back to the real page the moment it has arrived (no visible step left), so hover and press
   work there at once; a click, key or scroll ends the whole glide at once.
-- v0.66.0 (Apple-Design-Recherche P3): springs instead of fixed curves. A spring is set by its
+- Springs instead of fixed curves. A spring is set by its
   `duration` (how long it feels) and `bounce` (0 = no overshoot, the default; 0.15 only where a
   gesture ends). `animate` runs one whenever no other curve is asked for, and a spring that is
   sent somewhere new while it moves keeps its speed (no jerk, Apple's "interruptible").
@@ -32,7 +32,7 @@ from . import theme
 GESTURE_BOUNCE = 0.15           # only at the end of a swipe or drag
 FADE_MS = 200                   # "Weniger Bewegung": a page fades in instead
 STAGGER_MS = 45                 # each further card starts this much later …
-MAX_STAGGER = 4                 # … but never more than this many steps (v0.65.4: was 55 × 6)
+MAX_STAGGER = 4                 # … but never more than this many steps
 HANDOVER = 0.97                 # a part this far in is handed to the real page (< 1 px left, v0.67.13)
 POINTER_HANDOVER = 0.85         # … or already this far when the pointer is on it (hover shows at once)
 RISE_PX = 24
@@ -157,7 +157,7 @@ class _Clock(QObject):
                 continue
             try:
                 tween._advance(now)
-            except RuntimeError:                 # its widget died during the frame (v0.66.0): drop it,
+            except RuntimeError:                 # its widget died during the frame: drop it,
                 self.remove(tween)               # never let an exception out of a Qt timer slot
 
 
@@ -633,7 +633,7 @@ def reveal(widget):
         old._end()
     if widget.layout() is not None:
         widget.layout().activate()
-    # v0.67.11: a page shown for the first time still has its inner layouts (scroll areas, grids)
+    # A page shown for the first time still has its inner layouts (scroll areas, grids)
     # waiting in the event queue. Without them every card sits at 0,0 and the picture below
     # paints all of them on top of each other – 150 project cards took 0.2 s. Settle them first.
     QCoreApplication.sendPostedEvents(None, QEvent.LayoutRequest)
@@ -644,10 +644,10 @@ _NUMBER = re.compile(r"\d[\d.,]*")
 
 
 def count_to(label, text):
-    """v0.65.6: show `text`; its first whole number counts from the one shown before, like Apple's
+    """Show `text`; its first whole number counts from the one shown before, like Apple's
     numeric text transition. Decimals, hidden labels and "Bewegung: aus" just set the text."""
     if not label.property("tabular"):
-        theme.tabular(label)              # v0.66.0 (P6): figures of equal width, nothing jitters
+        theme.tabular(label)              # Figures of equal width, nothing jitters
     found = _NUMBER.search(text)
     groups = re.split(r"[.,]", found.group()) if found else []
     whole = found and all(len(g) == 3 for g in groups[1:])          # 1.234 or 1,234 – not 1,5
@@ -675,5 +675,5 @@ def count_to(label, text):
 
     running = label.__dict__.get("_animations", {}).get("count")
     start = label.__dict__.get("_count_shown", float(before)) if running is not None else float(before)
-    # v0.66.0: a spring – a new number while it still counts keeps the counting speed
+    # A spring – a new number while it still counts keeps the counting speed
     animate(label, "count", float(start), float(target), DATA_MS, show, ENTER, lambda: label.setText(text))

@@ -63,7 +63,7 @@ class HomeUiTest(unittest.TestCase):
         startfile.assert_called_once_with(self.folder)        # the launch call
         self.assertTrue(self.home.is_active(aufnahme["id"]))
         self.assertTrue(card.is_active())
-        self.assertEqual(card.start_button.text(), "Beenden")   # its time is tracked (Phase 34)
+        self.assertEqual(card.start_button.text(), "Beenden")   # its time is tracked
         self.assertFalse(card.active_label.isHidden())       # "Aktiv" shown in the corner
 
     def test_command_bar_starts_workspace(self):

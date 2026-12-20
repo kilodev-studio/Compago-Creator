@@ -52,7 +52,7 @@ class MagnetTest(unittest.TestCase):
         spin(20)
 
     def test_stays_in_place_but_fills(self):
-        # v0.67.1: buttons no longer lean towards the mouse
+        # Buttons no longer lean towards the mouse
         magnet = live.Magnet(self.button)
         self.button.__dict__["_magnet"] = magnet
         magnet.enter()
@@ -86,7 +86,7 @@ class MagnetTest(unittest.TestCase):
         self.assertEqual(magnet.fill.amount, 0.0)
 
     def test_app_filter_attaches_on_hover(self):
-        live.FILLS = True                       # v0.67.5: off in the app, the mechanism stays
+        live.FILLS = True                       # Off in the app, the mechanism stays
         self.addCleanup(setattr, live, "FILLS", False)
         filt = live.install()
         filt.eventFilter(self.button, QEvent(QEvent.HoverEnter))
@@ -130,11 +130,11 @@ class LightAndShimmerTest(unittest.TestCase):
         self._tmp.cleanup()
 
     def test_no_mouse_light_anywhere(self):
-        self.assertFalse(hasattr(self.window.backdrop, "light"))    # Sam, 03.12.2026: gone
+        self.assertFalse(hasattr(self.window.backdrop, "light"))    # gone
         self.assertFalse(hasattr(live, "CursorLight"))
 
     def test_buttons_never_fill(self):
-        # v0.67.5: the developer wants no hover fill in any button
+        # The developer wants no hover fill in any button
         button = QPushButton("Passwort vergessen?", self.window)
         button.setObjectName("textButton")
         magnet = live.Magnet(button)
@@ -207,7 +207,7 @@ class LockScreenLifeTest(unittest.TestCase):
         button = self.screen.switch_button
         rest = button.pos()
         live.install().eventFilter(button, QEvent(QEvent.HoverEnter))
-        self.assertIsNone(button.__dict__.get("_magnet"))     # v0.67.5: no fill, no movement
+        self.assertIsNone(button.__dict__.get("_magnet"))     # No fill, no movement
         settle()
         self.assertEqual(button.pos(), rest)
         self.assertFalse(button.focusPolicy() & Qt.TabFocus and button.hasFocus())

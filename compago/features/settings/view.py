@@ -1,4 +1,4 @@
-"""Einstellungen (Phase 38): one place for the profile, security, your balance and the
+"""Einstellungen: one place for the profile, security, your balance and the
 usual app settings – opened from the name icon in the rail (or Ctrl+,).
 
 Layout like macOS / Discord / Notion settings: the sections on the left, their content on the
@@ -27,7 +27,7 @@ from compago.i18n import tr
 SECTIONS = [("profile", tr("Profil")), ("security", tr("Sicherheit")), ("stats", tr("Deine Bilanz")),
             ("general", tr("Allgemein")), ("notifications", tr("Mitteilungen")), ("look", tr("Darstellung & Leiste")),
             ("data", tr("Daten & Sicherung")), ("about", tr("Über Compago")), ("legal", tr("Rechtliches"))]
-# v0.54.2 (developer, 06.12.2026: his legal notice, "in jeder sprache mit einem neuen legal tab")
+# The legal notice (Settings → Rechtliches)
 LEGAL = ["© 2026 kilodev und Mitwirkende.",
          "Compago ist Open Source unter der GNU General Public License Version 3 (GPL-3.0). Du darfst die "
          "Software nutzen, untersuchen, verändern und weitergeben, auch kommerziell.",
@@ -36,7 +36,7 @@ LEGAL = ["© 2026 kilodev und Mitwirkende.",
          "jede Gewährleistung bereitgestellt.",
          "Compago ist ein unabhängiges Softwareprojekt. Alle Marken, Dienste und Komponenten Dritter bleiben "
          "Eigentum ihrer jeweiligen Inhaber."]
-# v0.67.2: what Compago does, in plain words (Settings → About)
+# What Compago does, in plain words (Settings → About)
 ABOUT_WHAT = [
     "Compago bündelt deine Arbeit als Creator an einem Ort, von der ersten Idee bis zu den Zahlen danach.",
     "Erstellen: Ideen sammeln, Beiträge vom Einfall bis zur Veröffentlichung planen und Titel, Beschreibungen "
@@ -69,7 +69,7 @@ def _date(d):
 
 
 class DayChart(BarChart):
-    """Hours per day (the last 30 days), today in the accent – the shared BarChart (v0.64.0)."""
+    """Hours per day (the last 30 days), today in the accent – the shared BarChart."""
 
     def __init__(self):
         super().__init__(empty="", min_height=150)
@@ -426,7 +426,7 @@ class SettingsView(FeaturePage):
         self.stats = s
 
     def refresh_wins(self):
-        """Phase 47: every milestone – reached ones with their date, open ones with progress."""
+        """Every milestone – reached ones with their date, open ones with progress."""
         achievements.check(self._db)
         reached = achievements.reached(self._db)
         items = achievements.all_milestones(achievements.facts(self._db), reached)
@@ -654,13 +654,13 @@ class SettingsView(FeaturePage):
         card.body.addWidget(label(f"{APP_NAME} {version_label()} – " + tr("die Desktop-App für Content Creator. "
                                                          "Alles läuft lokal auf deinem PC."), "rowMeta", wrap=True))
         col.addWidget(card)
-        # v0.67.2 (developer, 13.12.2026: "ein Text, der beschreibt, was Compago macht")
+        # What Compago does, in plain words
         what = Card(tr("Was Compago macht"))
         what.body.setSpacing(12)
         for text in ABOUT_WHAT:
             what.body.addWidget(label(tr(text), "bodyText", wrap=True))
         col.addWidget(what)
-        # v0.67.14 (developer, 14.12.2026: "Bug or Idea?"): a report opens GitHub with the form chosen
+        # A report opens GitHub with the form chosen
         # and version, system and language filled in – nothing personal.
         from ...core import feedback
         report = Card(tr("Fehler oder Idee?"))
@@ -677,7 +677,7 @@ class SettingsView(FeaturePage):
         row.addStretch()
         report.body.addLayout(row)
         col.addWidget(report)
-        from ...ui.update_panel import UpdatePanel        # Phase 59: update in place, no new Setup by hand
+        from ...ui.update_panel import UpdatePanel        # Update in place, no new Setup by hand
         self.update_panel = UpdatePanel(self._db)
         col.addWidget(self.update_panel)
         keys = Card(tr("Tastenkürzel"))

@@ -1,6 +1,6 @@
 """One workspace card: letter icon, name, items, its project, real numbers, Start / Beenden.
 
-Phase 34: a workspace is a work mode. It can belong to a project (open tasks, next deadline),
+A workspace is a work mode. It can belong to a project (open tasks, next deadline),
 tracks its time while it runs (a clock on the card) and can start a focus session. An empty
 card offers the programs found on this PC ("OBS Studio übernehmen").
 """
@@ -82,7 +82,7 @@ def link_text(numbers):
 
 
 def dots_icon(color, size=18, ratio=2.0):
-    """v0.64.1: the "more" button draws its three dots itself. As a font glyph (⋯) it came out as a
+    """The "more" button draws its three dots itself. As a font glyph (⋯) it came out as a
     tiny "---" in Segoe UI and was missing in Monocraft – a drawn icon looks the same in every font."""
     pixmap = QPixmap(round(size * ratio), round(size * ratio))
     pixmap.setDevicePixelRatio(ratio)
@@ -122,9 +122,9 @@ class WorkspaceCard(GlassFrame):
         self.icon.setAlignment(Qt.AlignCenter)
         from .. import symbols
         self._symbol = symbols.for_workspace(workspace["name"])
-        if self._symbol:                     # v0.65.5: a symbol for what the space is for, like Apple's Focus modes
+        if self._symbol:                     # A symbol for what the space is for, like Apple's Focus modes
             self.icon.setText("")
-            # v0.68 "Charakter": the colour is a clip colour in an editing bin – it marks the symbol,
+            # The colour is a clip colour in an editing bin – it marks the symbol,
             # it does not wash the card (four tinted cards in a row were the loudest thing on Home)
             self._color = QColor(symbols.SYMBOL_COLORS.get(self._symbol, theme.TEXT_HEX))
             self.icon.setPixmap(symbols.pixmap(self._symbol, 22, self._color))

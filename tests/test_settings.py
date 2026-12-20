@@ -1,4 +1,4 @@
-"""Phase 38: Einstellungen (profile, security, balance, general, notifications, data, about)."""
+"""Einstellungen (profile, security, balance, general, notifications, data, about)."""
 
 import os
 import tempfile
@@ -215,7 +215,7 @@ class SettingsPageTest(_Db):
         user_settings.save("greeting", False, self.db)
         w = self.window()
         self.assertEqual(w.shell.current_key(), "tasks")
-        self.assertIsNone(w.lock_screen.make_greeting())                   # Phase 44: greets at login only
+        self.assertIsNone(w.lock_screen.make_greeting())                   # Greets at login only
         w.shell.load(profile_store.load_profile(self.db))                   # e.g. after unlocking
         self.assertEqual(w.shell.current_key(), "home")                     # start page only once
 

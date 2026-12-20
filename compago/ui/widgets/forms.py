@@ -80,7 +80,7 @@ class FormDialog(QDialog):
 
     def showEvent(self, event):
         super().showEvent(event)
-        # 07.12.2026: long wrapped texts lost their last line (the height was measured before the
+        # Long wrapped texts lost their last line (the height was measured before the
         # real font and width were known) – measure again now and let the dialog grow
         grew = False
         for text in self.findChildren(QLabel):

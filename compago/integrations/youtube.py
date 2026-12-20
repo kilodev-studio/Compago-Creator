@@ -20,7 +20,7 @@ KEY_APP = "youtube_app"                       # {"client_id", "client_secret"}
 KEY_TOKENS = "youtube_tokens"                 # {channel_id: {"refresh_token", …}}
 ACTIVE = "youtube_active_channel"
 AUTO_SYNC_HOURS = 3
-RETRY_MINUTES = 30                            # a failed sync is not repeated on its own sooner (v0.65.3)
+RETRY_MINUTES = 30                            # a failed sync is not repeated on its own sooner
 HISTORY_DAYS = 730
 YOUTUBE_FIRST_DAY = date(2005, 2, 14)          # Analytics refuses an earlier startDate
 DAY_METRICS = "views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost,likes,comments,shares"
@@ -54,8 +54,8 @@ def set_active(channel_id, db_path=None):
 
 
 def state(db_path=None):
-    """The one answer to "is YouTube connected?" for every page (v0.65.3, developer: Integrationen said
-    connected, YouTube-Studio "Nicht verbunden"). {"channel_id", "channel" (row or None until the first
+    """The one answer to "is YouTube connected?" for every page, so Integrationen and
+    YouTube-Studio can never disagree. {"channel_id", "channel" (row or None until the first
     sync stored it), "error" (text of the last failed sync, else None), "last_sync" (unix time or None)}."""
     channel_id = active_channel(db_path)
     if not channel_id:
@@ -86,7 +86,7 @@ def finish_sign_in(sign_in, db_path=None):
         revoke(tokens["refresh_token"])
         raise GoogleError("denied", tr("Zu diesem Google-Konto gehört kein YouTube-Kanal."))
     channel_id = mine[0]["id"]
-    _save_channel(mine[0], db_path)               # v0.65.3: the page knows the channel at once, even if the sync fails
+    _save_channel(mine[0], db_path)               # The page knows the channel at once, even if the sync fails
     all_tokens = secrets.get(KEY_TOKENS, {}, db_path) or {}
     all_tokens[channel_id] = {"refresh_token": tokens["refresh_token"]}
     secrets.put(KEY_TOKENS, all_tokens, db_path)
@@ -170,7 +170,7 @@ def _save_channel(data, db_path=None):
 
 def sync(channel_id, db_path=None, session=None, today=None):
     """Fetch channel, videos and analytics. Returns {"videos": n, "days": n, "calls": n}.
-    v0.65.3: every attempt is noted; a failure keeps its text (last_error) until a sync works."""
+    Every attempt is noted; a failure keeps its text (last_error) until a sync works."""
     settings_store.set(f"youtube_tried:{channel_id}", time.time(), db_path)
     try:
         result = _sync(channel_id, db_path, session, today)
@@ -224,7 +224,7 @@ def _sync(channel_id, db_path=None, session=None, today=None):
     for days_back in (7, 28, 90, 365):
         sync_ranking(channel_id, *store.period(days_back, end), db_path, session)
     settings_store.set(f"youtube_synced:{channel_id}", time.time(), db_path)
-    if channel_id == active_channel(db_path):     # Phase 55: Analytics gets today's numbers of the active channel
+    if channel_id == active_channel(db_path):     # Analytics gets today's numbers of the active channel
         _to_analytics(stats, videos, db_path, today)
     return {"videos": len(videos), "days": len(rows), "calls": session.calls}
 
@@ -249,7 +249,7 @@ def total_views(channel_id, db_path=None):
 
 
 def _sync_total_views(session, channel_id, data, end, db_path=None):
-    """v0.69.1 (developer: "die zahlen stimmen irgendwie nie über ein"): the head showed the public
+    """The head showed the public
     counter (Data API viewCount) while the tiles add up Analytics days. The two are separate systems at
     Google: the public counter is refreshed later and filtered differently, so "Last 28 days" could show
     more views than the whole channel. Now the head asks Analytics too, from the channel's first day."""
@@ -317,7 +317,7 @@ def last_sync(channel_id, db_path=None):
 
 def due(channel_id, db_path=None, now=None):
     """Time for a sync on its own: none yet or older than AUTO_SYNC_HOURS – but never again within
-    RETRY_MINUTES of a failed one (v0.65.3: a failing first sync started the next one at once, endlessly)."""
+    RETRY_MINUTES of a failed one."""
     now = now or time.time()
     tried = settings_store.get(f"youtube_tried:{channel_id}", None, db_path)
     if last_error(channel_id, db_path) and tried and now - tried < RETRY_MINUTES * 60:

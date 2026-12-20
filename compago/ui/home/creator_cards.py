@@ -1,4 +1,4 @@
-"""Creator widgets for Home (Phase 55): this week's posts, what comes next, growth per platform.
+"""Creator widgets for Home: this week's posts, what comes next, growth per platform.
 
 All numbers come from the Content-Planer and Analytics; a platform without entered numbers
 simply does not appear.

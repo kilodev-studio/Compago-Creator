@@ -1,4 +1,4 @@
-"""v0.59: Analytics shows diagrams from the first entry (Sam: "there are no graphs or smth like that")."""
+"""Analytics shows diagrams from the first entry."""
 
 import os
 import tempfile

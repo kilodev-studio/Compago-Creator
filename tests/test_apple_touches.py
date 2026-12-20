@@ -1,4 +1,4 @@
-"""v0.65.6: sidebar with names, numbers that count, a title that gets smaller while scrolling."""
+"""Sidebar with names, numbers that count, a title that gets smaller while scrolling."""
 
 import os
 import time

@@ -1,6 +1,6 @@
 """Turn the Figma export of the Compago mark into compago/ui/brand_shapes.py.
 
-The mark (Figma "Grünes Signet mit Punktraster", developer, 03.12.2026) has two parts:
+The mark has two parts:
 - "Light link": one filled path.
 - "Dark link": a dark path with a sage dot raster clipped to it by an SVG <mask>.
 Qt's SVG renderer ignores masks, so the dots would spill out. Instead this script reads every

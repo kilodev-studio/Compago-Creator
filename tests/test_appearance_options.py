@@ -1,4 +1,4 @@
-"""Phase 29: fine-tuning of the look (checklist part 26)."""
+"""Fine-tuning of the look (checklist part 26)."""
 
 import os
 import random
@@ -48,7 +48,7 @@ class RulesTest(unittest.TestCase):
         before = theme().STYLESHEET
         t = appearance.apply({**appearance.DEFAULTS, **options.DEFAULTS})
         self.assertEqual(t.STYLESHEET, before)
-        self.assertEqual((t.GLASS_RADIUS, t.GLASS_TINT.alpha(), t.GLASS_SHADOW.alpha(), t.DENSITY), (22, 15, 70, 1.0))   # v0.66.0: 16 × 135 % (P5)
+        self.assertEqual((t.GLASS_RADIUS, t.GLASS_TINT.alpha(), t.GLASS_SHADOW.alpha(), t.DENSITY), (22, 15, 70, 1.0))   # 16 × 135 % (P5)
 
     def test_every_option_changes_tokens_or_paint(self):
         for o in options.OPTIONS:
@@ -117,7 +117,7 @@ class PageTest(unittest.TestCase):
         self.assertEqual(theme().GLASS_RADIUS, 10)
         self.assertEqual(self.window.home.today_card._radius, 10)     # cards that already exist, too
         self.page.reset_group("glas")
-        self.assertEqual((theme().GLASS_RADIUS, theme().opt("edge")), (22, 1.0))           # v0.66.0: default cards 16 × 135 %
+        self.assertEqual((theme().GLASS_RADIUS, theme().opt("edge")), (22, 1.0))           # Default cards 16 × 135 %
         self.assertEqual(theme().opt("card"), "#336699")              # another group stays
         self.window.close()
         app.processEvents()
@@ -171,7 +171,7 @@ class PageTest(unittest.TestCase):
         self.assertGreater(left.red(), right.red() + 80)
         self.assertGreater(right.blue(), left.blue() + 80)
         self.page.set_value("glass_on", False)
-        board = self.window.home.dashboard                     # Phase 55: "Heute" is on the Standard view
+        board = self.window.home.dashboard                     # "Heute" is on the Standard view
         board.switch([b["name"] for b in board.state["boards"]].index("Standard"))
         card = self.window.home.today_card
         self.window.shell.show_view("home")

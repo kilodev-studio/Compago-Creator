@@ -59,7 +59,7 @@ def _request(url, data=None, headers=None):
         reason = json.dumps(payload)
         code = payload.get("error") if isinstance(payload.get("error"), str) else ""
         if code in ("invalid_client", "unauthorized_client", "deleted_client"):
-            # v0.63.1: a wrong client secret also answers 401 – it is not an expired sign-in
+            # A wrong client secret also answers 401 – it is not an expired sign-in
             raise GoogleError("client", tr(EXPLAIN["client"]) + _detail(payload)) from None
         if error.code == 401 or "invalid_grant" in reason:
             raise GoogleError("expired", tr(EXPLAIN["expired"]) + _detail(payload)) from None

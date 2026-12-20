@@ -1,5 +1,4 @@
-"""Updates inside the app (Phase 59, 07.12.2026: "when a new version rolls out, they don't want to
-install the version all over – fix this with an update software feature").
+"""Updates inside the app, so a new version does not have to be installed by hand.
 
 How it works:
 - Every release publishes a small file `latest.json` next to the Setup (tools/make_setup.py
@@ -10,7 +9,7 @@ How it works:
   %APPDATA%\\Compago is never touched. Afterwards Compago starts again by itself.
 - Only https addresses (or this PC, for tests) are accepted; a file whose checksum does not
   match is deleted and never started.
-- Linux (v0.65): the release also carries `latest-linux.json` and the AppImage. Compago downloads
+- Linux: the release also carries `latest-linux.json` and the AppImage. Compago downloads
   the new AppImage, checks it the same way, puts it in place of the running one ($APPIMAGE) and
   starts it. Data in ~/.local/share/Compago is never touched.
 No Qt here (runs in a worker thread).
@@ -34,7 +33,7 @@ from ..storage import settings_store
 AUTO_KEY = "update_auto_check"           # look on start (default on)
 SKIP_KEY = "update_skipped"              # a version the user said "not now" to (no reminder for it)
 # no window, own process group, outlives Compago. Not DETACHED_PROCESS: PowerShell without a console
-# quits at once (found in the real test 07.12.2026: the Setup never ran)
+# quits at once
 LAUNCH_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 SILENT = ["/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS"]
@@ -105,7 +104,7 @@ def check(url=None, opener=_open):
 
 
 def _notes(info):
-    """v0.67.7: the update note in the language Compago is set to (German, or the old single
+    """The update note in the language Compago is set to (German, or the old single
     text, when the feed has none in that language)."""
     from ..i18n import language
     texts = info.get("notes_i18n")
@@ -191,7 +190,7 @@ def install_command(setup_path, app_exe=None):
 
     A hidden PowerShell waits for the Setup and then starts Compago.exe itself. (First tried with a
     [Run] entry in the Setup: there the Setup stayed open 1.5–4 minutes after installing, because
-    Windows checks the new Compago.exe a while before it starts – seen in the real test 07.12.2026.)"""
+    Windows checks the new Compago.exe a while before it starts – seen in a real test.)"""
     app_exe = app_exe or sys.executable
     args = ",".join(_ps(a) for a in SILENT)
     script = (f"Start-Process -Wait -FilePath {_ps(setup_path)} -ArgumentList {args}; "

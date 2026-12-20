@@ -1,4 +1,4 @@
-"""Phase 41: the package to send contains the program only – no data, no secrets, no dev files."""
+"""The package to send contains the program only – no data, no secrets, no dev files."""
 
 import tempfile
 import unittest
@@ -9,7 +9,7 @@ from tools import make_release
 
 
 class VersionTest(unittest.TestCase):
-    """Phase 45: one version for the Über card, the package name and the git tag."""
+    """One version for the Über card, the package name and the git tag."""
 
     def test_version_parts(self):
         import compago
@@ -36,7 +36,7 @@ class ReleaseTest(unittest.TestCase):
         self.assertIn("Compago/main.py", names)
         self.assertIn("Compago/compago/storage/database.py", names)
         self.assertIn("Compago/Compago starten.bat", names)
-        self.assertIn("Compago/compago/features/creator/view.py", names)     # Phase 55: YouTube-Studio is live
+        self.assertIn("Compago/compago/features/creator/view.py", names)     # YouTube-Studio is live
         self.assertIn("Compago/compago/features/writing/view.py", names)     # Werkzeuge (not under a /tools/ path)
         for bad in ("/.venv/", "/.git/", "__pycache__", "/tests/", "/tools/", "/docs/"):
             self.assertFalse([n for n in names if bad in n], bad)

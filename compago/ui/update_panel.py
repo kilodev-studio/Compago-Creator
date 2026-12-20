@@ -1,4 +1,4 @@
-"""The "Updates" card in Einstellungen → Über Compago (Phase 59) and the quiet check on start.
+"""The "Updates" card in Einstellungen → Über Compago and the quiet check on start.
 
 The card looks for a newer version, shows what is new, downloads the Setup (with progress) and
 starts it silently: Compago closes, the Setup replaces the program in place and starts it again.

@@ -1,4 +1,4 @@
-"""Phase 47: Serien und Erfolge – task streak, milestones, silent first check."""
+"""Serien und Erfolge – task streak, milestones, silent first check."""
 
 import os
 import tempfile

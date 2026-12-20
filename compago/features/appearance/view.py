@@ -299,7 +299,7 @@ class AppearanceView(FeaturePage):
             self.custom_box.addWidget(line)
         problems = appearance.warnings(theme)
         self.check.setText(tr("Alles gut lesbar.") if not problems else "⚠ " + "\n⚠ ".join(problems))
-        if theme.SEE_THROUGH and not glass.see_through():      # Phase 53: Matt-Glas needs a new window
+        if theme.SEE_THROUGH and not glass.see_through():      # Matt-Glas needs a new window
             self.check.setText(self.check.text() + "\n"
                                + tr("Matt-Glas: Der Desktop scheint nach einem Neustart durch (Windows 11)."))
 

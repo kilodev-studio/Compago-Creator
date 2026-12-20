@@ -1,13 +1,12 @@
-"""Studio-Home (Phase 58, 07.12.2026: "i want the software to be animated like this and have this
-kind of colors, with all the diagrams and stuff" – after a TikTok dashboard in wine red and cream).
+"""Studio-Home: the creator's week, numbers and growth on the start page.
 
 Four widgets for the Creator view:
-- HeroCard: the week as the Takt – a timeline track of posts with a playhead at now (v0.68).
-- KpiCard: four tiles with numbers that count up and their change in words (v0.68: no sparkline,
+- HeroCard: the week as a timeline track of posts with a playhead at now.
+- KpiCard: four tiles with numbers that count up and their change in words (no sparkline,
   no pill); a tile lifts under the mouse.
 - GrowthChartCard: followers or views over 30 days as an area chart that draws itself in, with
   a crosshair and the value under the mouse.
-- PostMixCard: posts per platform as a ranked bar list (v0.68: was a donut).
+- PostMixCard: posts per platform as a ranked bar list.
 
 Everything is painted with QPainter and moves through motion.animate, so "Bewegung reduzieren"
 switches it all off. Numbers come from the Content-Planer and Analytics.
@@ -35,7 +34,7 @@ UP_HEX, DOWN_HEX = "#3F8F5F", "#B0413E"
 
 def _number(value):
     """One format for every figure on Home: the whole number with a thousands dot (160.420).
-    v0.68 "Ruhe": 160k next to 51.160 read as two different apps; short forms stay on chart axes."""
+    160k next to 51.160 read as two different apps; short forms stay on chart axes."""
     if value is None:
         return "–"
     return charts.full_number(int(round(value)))
@@ -131,7 +130,7 @@ class CountLabel(_PlayOnShow, QLabel):
 
 
 class Sparkline(charts.Sparkline):
-    """A tiny line in the KPI tiles – the shared sparkline (v0.64.0)."""
+    """A tiny line in the KPI tiles – the shared sparkline."""
 
 
 class Lift(QWidget):
@@ -161,7 +160,7 @@ class Lift(QWidget):
 
 
 def _badge(change, unit=""):
-    """'+12 %' in green, '−3' in red, nothing without a change. v0.68 "Ruhe": quiet text next to what
+    """'+12 %' in green, '−3' in red, nothing without a change. quiet text next to what
     it compares to, no glowing pill."""
     if not change:
         return "", ""
@@ -178,13 +177,13 @@ class KpiTile(GlassFrame):
         super().__init__()
         self.set_hoverable()
         self.setCursor(Qt.PointingHandCursor)
-        # v0.68 "Ruhe": a figure card is a label, a number and its change with what it compares to.
+        # A figure card is a label, a number and its change with what it compares to.
         # The sparkline is gone – under "5 published" it was a wave, not data.
         box = QVBoxLayout(self)
         box.setContentsMargins(20, 18, 20, 18)
         box.setSpacing(4)
         box.addWidget(label(title, "rowMeta"))
-        box.addStretch()                 # v0.68: the figure and its change sit together at the bottom
+        box.addStretch()                 # The figure and its change sit together at the bottom
         self.value = CountLabel()
         box.addWidget(self.value)
         bottom = QHBoxLayout()
@@ -271,11 +270,10 @@ class KpiCard(Card):
 
 
 class HeroCard(Card):
-    """The week – the one moment of Home (v0.68 "Charakter").
+    """The week – the one moment of Home.
 
-    Until v0.68 a big sage card with a gradient, a sheen and a progress ring. The ring said one
-    number twice ("62 %" and "5 von 8") and the card was the loudest surface of the app. Now the card
-    is as neutral as the others; what makes it the moment is the Takt: the week as a timeline track
+    The card is as neutral as the others (a progress ring said one number twice); what makes it
+    the moment is the week as a timeline track
     with a red playhead at now. The figure sits big and quiet next to it, one primary action."""
 
     feature_requested = Signal(str)
@@ -286,7 +284,7 @@ class HeroCard(Card):
         self.body.setContentsMargins(26, 22, 26, 20)
         self.body.setSpacing(14)
         self.setMinimumHeight(230)
-        self.stamp = label("", "taktStamp")                # "KW 51 · 14.–20.12." in the timecode voice
+        self.stamp = label("", "weekStamp")                # "KW 51 · 14.–20.12." in the timecode voice
         self.header.addWidget(self.stamp)
 
         row = QHBoxLayout()
@@ -295,13 +293,13 @@ class HeroCard(Card):
         left.setSpacing(4)
         figure = QHBoxLayout()
         figure.setSpacing(10)
-        self.figure = label("", "taktFigure")
-        self.figure_unit = label("", "taktUnit")
+        self.figure = label("", "weekFigure")
+        self.figure_unit = label("", "weekUnit")
         figure.addWidget(self.figure, 0, Qt.AlignBottom)
         figure.addWidget(self.figure_unit, 0, Qt.AlignBottom)
         figure.addStretch()
         left.addLayout(figure)
-        self.headline = label("", "taktLine")
+        self.headline = label("", "weekLine")
         self.headline.setWordWrap(True)
         left.addWidget(self.headline)
         row.addLayout(left, 1)
@@ -318,9 +316,9 @@ class HeroCard(Card):
         self.idea_button.clicked.connect(lambda: self.create_requested.emit("idea"))
         self.body.addLayout(row)
         self.body.addSpacing(4)
-        self.takt = charts.TaktTrack()
-        self.body.addWidget(self.takt)
-        self.legend = charts.TaktLegend()
+        self.week_track = charts.WeekTrack()
+        self.body.addWidget(self.week_track)
+        self.legend = charts.WeekLegend()
         self.body.addWidget(self.legend)
 
     def load(self, db_path=None):
@@ -336,7 +334,7 @@ class HeroCard(Card):
         labels = [f"{dates.WEEKDAYS_SHORT[i]} {(monday + timedelta(days=i)).day:02d}" for i in range(7)]
         from datetime import datetime
         now = datetime.now()
-        self.takt.set_week(days, today.weekday(), now.hour * 60 + now.minute, labels)
+        self.week_track.set_week(days, today.weekday(), now.hour * 60 + now.minute, labels)
         left = week["planned"]
         if total == 0:
             self.figure.setText("0")
@@ -358,7 +356,7 @@ class HeroCard(Card):
 
 
 class AreaChart(charts.LineChart):
-    """Values over days – the shared LineChart (v0.64.0): thin smooth line, hover shows day and value."""
+    """Values over days – the shared LineChart: thin smooth line, hover shows day and value."""
 
     def __init__(self):
         super().__init__(empty=tr("Noch keine Zahlen. Trag sie unter Analytics ein oder verbinde YouTube."))
@@ -381,12 +379,12 @@ class GrowthChartCard(Card):
         self.chips = {}
         for key, text in (("followers", tr("Follower")), ("views", tr("Aufrufe"))):
             chip = button(text, "chip")
-            chip.setMinimumWidth(chip.fontMetrics().horizontalAdvance(text) + 32)   # v0.68: text no longer clipped
+            chip.setMinimumWidth(chip.fontMetrics().horizontalAdvance(text) + 32)   # Text no longer clipped
             chip.setCheckable(True)
             chip.clicked.connect(lambda _=False, k=key: self.show_kind(k))
             self.header.addWidget(chip)
             self.chips[key] = chip
-        self.head = charts.ChartHeader()                   # label · big figure · change (v0.64.0)
+        self.head = charts.ChartHeader()                   # label · big figure · change
         self.body.addWidget(self.head)
         self.chart = AreaChart()
         self.body.addWidget(self.chart, 1)
@@ -424,7 +422,7 @@ class PostMixCard(Card):
         go.setFixedSize(24, 24)
         go.clicked.connect(lambda: self.feature_requested.emit("planner"))
         self.header.addWidget(go)
-        # v0.68 "Ruhe": a ranked list instead of a three-colour ring – the order reads at once, the
+        # A ranked list instead of a three-colour ring – the order reads at once, the
         # biggest platform leads in the accent, the rest stay grey (YouTube and Instagram were both red)
         self.total = label("", "rowMeta")
         self.body.addWidget(self.total)

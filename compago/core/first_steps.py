@@ -1,4 +1,4 @@
-"""Phase 40: "Erste Schritte" – what a new user does first, ticked off from real data.
+""""Erste Schritte" – what a new user does first, ticked off from real data.
 
 `status(db_path)` returns [(key, title, hint, done)] in order. Nothing is ticked by hand:
 a step counts as done as soon as the thing exists (a project, a task, a focus session …).

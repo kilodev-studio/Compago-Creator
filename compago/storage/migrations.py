@@ -568,7 +568,7 @@ def _m18(conn):
         conn.execute(statement)
 
 
-# Phase 55 (developer, 06.12.2026): Compago for creators and social media
+# Compago for creators and social media
 CREATOR = [
     """CREATE TABLE IF NOT EXISTS posts (
         id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -620,7 +620,7 @@ def _m19(conn):
                      (row[1], STAGE_TO_STATUS.get(row[2], "idea"), row[0], row[3], row[4]))
 
 
-# --- 20: best time to post (Phase 60, 08.12.2026) -------------------------------------------
+# --- 20: best time to post -------------------------------------------
 BEST_TIME = [
     """CREATE TABLE IF NOT EXISTS public_videos (
         id           TEXT PRIMARY KEY,

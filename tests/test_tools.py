@@ -1,4 +1,4 @@
-"""Phase 55: Werkzeuge - text check, title templates, description, hashtag sets."""
+"""Werkzeuge - text check, title templates, description, hashtag sets."""
 
 import os
 import tempfile

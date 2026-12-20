@@ -1,5 +1,4 @@
-"""KI-Assistent mit Zugriff auf Compago (v0.63.0, 09.12.2026: "der AI assistent soll auf alles
-zugreifen können, z. B. Dinge analysieren und Termine eintragen").
+"""KI-Assistent: an AI chat that can look at everything in Compago and, if allowed, act in it.
 
 A chat in the Tools tab. The model gets tools that read the creator's data (calendar, tasks,
 projects, posts, ideas, numbers, notes, contacts, goals) and tools that ADD things (an event,
@@ -11,8 +10,7 @@ Two engines, the same tools: Claude (manual tool loop over the Messages API, so 
 fallback of claude_ai stays) and a local model through Ollama's tool calling. No Qt here: a chat
 turn runs in a worker thread.
 
-v0.69.0 (developer, 18.12.2026: "wenn du dem KI Assistant die Erlaubnis gibst, dass er auch Dinge
-machen kann … das geht dann nur für Claude"): the assistant can ACT in all of Compago – projects,
+Acting: the assistant can ACT in all of Compago – projects,
 notes, tasks, a focus timer, the Mediathek, pages – but only after the creator switched on
 "Darf handeln" (setting `ai_may_act`, off by default) and only with Claude. Without the switch,
 and always with a local model, it only reads. Deleting never happens in the worker: a delete tool
@@ -161,7 +159,7 @@ TOOLS = [
     {"name": "add_note", "description": "Write a new note.",
      "input_schema": _obj({"title": {"type": "string"}, "body": {"type": "string"},
                            "project_id": {"type": "integer"}}, ["title"])},
-    # v0.69.0: more to look at …
+    # More to look at …
     {"name": "search_media", "description": "Search the creator's Mediathek (the media files they collected: "
      "videos, images, audio, editing projects, subtitles) by name or note. Returns id, name, category, path "
      "and whether the file still exists.",
@@ -611,7 +609,7 @@ class Chat:
             self.local_messages.append({"role": "system", "content": self.system("local")})
         start = len(self.local_messages)
         self.local_messages.append({"role": "user", "content": self._stamped(text)})
-        given = tools_for(self.db, "local")                 # a local model only looks (v0.69.0)
+        given = tools_for(self.db, "local")                 # a local model only looks
         allowed = {t["name"] for t in given}
         tools = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
                                                    "parameters": t["input_schema"]}} for t in given]

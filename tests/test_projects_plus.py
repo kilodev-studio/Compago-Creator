@@ -1,4 +1,4 @@
-"""Phase 24: project milestones, board, plan, dependencies; picture gallery; centred rail."""
+"""Project milestones, board, plan, dependencies; picture gallery; centred rail."""
 
 import os
 import tempfile
@@ -158,7 +158,7 @@ class RailTest(_Db):
         app.processEvents()
         rail = window.shell.rail
         centre = lambda w: w.mapTo(rail, QPoint(0, 0)).x() + w.width() / 2     # noqa: E731
-        logo = rail.logo                                              # the Compago mark (Phase 35)
+        logo = rail.logo                                              # the Compago mark
         values = {round(centre(x)) for x in (logo, rail.buttons["home"], rail.buttons["tasks"], rail.avatar)}
         self.assertEqual(values, {40})                               # the middle of the glass capsule
         window.close()

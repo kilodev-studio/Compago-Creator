@@ -1,4 +1,4 @@
-"""Phase 54: the light Grau-Weiß style (Sam: "add an grey/white design choice too")."""
+"""The light Grau-Weiß style."""
 
 import os
 import re

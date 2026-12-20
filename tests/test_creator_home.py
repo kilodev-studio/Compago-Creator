@@ -1,4 +1,4 @@
-"""Phase 55: creator widgets on Home and the one-time "Creator" view."""
+"""Creator widgets on Home and the one-time "Creator" view."""
 
 import os
 import tempfile

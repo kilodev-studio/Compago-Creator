@@ -1,4 +1,4 @@
-"""Phase 60: "Beste Zeit zum Posten" – weekday × time slot as a heatmap, learned from the
+""""Beste Zeit zum Posten" – weekday × time slot as a heatmap, learned from the
 creator's own posts (core/best_time.py). Darker = more views than a normal post."""
 
 from PySide6.QtCore import QPointF, QRectF, Qt

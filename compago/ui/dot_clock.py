@@ -1,7 +1,6 @@
 """The big clock of the lock and start screen – as LED dot matrix (default) or classic text.
 
-v0.63.2 (developer, 10.12.2026, with a reference picture: digits made of small round dots):
-every digit is a 5 × 7 grid; only the lit dots are drawn, each with a soft glow. The colour is
+Every digit is a 5 × 7 grid; only the lit dots are drawn, each with a soft glow. The colour is
 the style's text colour, so light styles get dark dots. Darstellung → Schrift → „Uhr“ switches
 back to the classic text clock. Below sits the date as a small caption.
 """

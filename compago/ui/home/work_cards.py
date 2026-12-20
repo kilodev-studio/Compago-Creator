@@ -25,7 +25,7 @@ FOCUS_MINUTES = 25
 SKIP_KEY = "next_up_skipped"            # {"day": "YYYY-MM-DD", "ids": [...]} – "Später" for today
 BLITZ_KIND_KEY = "blitz_kind"
 BLITZ_RECENT_KEY = "blitz_recent"       # [[kind, id, text], …] newest first
-BLITZ_KINDS = (("idea", tr("Idee")), ("task", tr("Aufgabe")))      # Phase 55: no notes / inbox any more
+BLITZ_KINDS = (("idea", tr("Idee")), ("task", tr("Aufgabe")))      # No notes / inbox any more
 BLITZ_RECENT = 4
 
 
@@ -342,7 +342,7 @@ class DayPlanCard(Card):
 
 # ================================================================= Wochenbilanz
 class Bars(RankBars):
-    """Where the time went: name · thin bar · duration – the shared RankBars (v0.64.0)."""
+    """Where the time went: name · thin bar · duration – the shared RankBars."""
 
     def __init__(self):
         super().__init__()
@@ -410,7 +410,7 @@ class ContinueCard(ListCard):
 
 # ================================================================ Erste Schritte
 class FirstStepsCard(Card):
-    """Phase 40: what a new user does first. Ticks itself off from real data; the board
+    """What a new user does first. Ticks itself off from real data; the board
     removes it on "Ausblenden", or at the next start once everything is done."""
     create_requested = Signal(str)
     feature_requested = Signal(str)

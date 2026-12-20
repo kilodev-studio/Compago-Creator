@@ -1,4 +1,4 @@
-"""Home widget "Serie & Erfolge" (Phase 47): the task streak and the next milestones."""
+"""Home widget "Serie & Erfolge": the task streak and the next milestones."""
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QProgressBar, QVBoxLayout

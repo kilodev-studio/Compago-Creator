@@ -26,7 +26,7 @@ from ...integrations import obs
 from compago.i18n import tr
 
 TYPES = {**EXTRA_TYPES, **WORK_TYPES, **CREATOR_TYPES, **STUDIO_TYPES, **OBS_TYPES, "streak": StreakCard}
-OBS_KEY = "dashboards_obs"                    # Phase 61: the OBS card was put on Home once
+OBS_KEY = "dashboards_obs"                    # The OBS card was put on Home once
 
 KEY = "dashboards"
 UPGRADED_KEY = "dashboards_phase34"
@@ -34,7 +34,7 @@ CREATOR_KEY = "dashboards_phase55"           # the "Creator" view was added once
 STUDIO_KEY = "dashboards_phase58"            # the Creator view became the studio view once
 MIME = "application/x-compago-widget"
 HEIGHT, TALL = 210, 380
-# v0.68 "Charakter": a row of figures is a strip, not a wall – 210 px for three lines left them floating
+# A row of figures is a strip, not a wall – 210 px for three lines left them floating
 LOW = {"kpis": 124}
 
 
@@ -151,7 +151,7 @@ class DashboardBoard(QWidget):
         self.fixed = fixed_cards
         stored = settings_store.get(KEY, None, db_path)
         self.state = rules.clean(stored)
-        if stored is None:                        # Phase 40: a brand-new user starts with "Erste Schritte"
+        if stored is None:                        # A brand-new user starts with "Erste Schritte"
             self.state = rules.clean(rules.first_start())
             settings_store.set(KEY, self.state, db_path)
             settings_store.set(UPGRADED_KEY, True, db_path)
@@ -162,15 +162,15 @@ class DashboardBoard(QWidget):
                 settings_store.set(KEY, self.state, db_path)
             settings_store.set(UPGRADED_KEY, True, db_path)
         if not settings_store.get(CREATOR_KEY, False, db_path):
-            if rules.add_creator_board(self.state):   # Phase 55: one new first view, nothing else changes
+            if rules.add_creator_board(self.state):   # One new first view, nothing else changes
                 settings_store.set(KEY, self.state, db_path)
             settings_store.set(CREATOR_KEY, True, db_path)
         if not settings_store.get(STUDIO_KEY, False, db_path):
-            if rules.studio_upgrade(self.state):      # Phase 58: the old Creator view, if untouched
+            if rules.studio_upgrade(self.state):      # The old Creator view, if untouched
                 settings_store.set(KEY, self.state, db_path)
             settings_store.set(STUDIO_KEY, True, db_path)
         if obs.configured(db_path) and not settings_store.get(OBS_KEY, False, db_path):
-            if rules.add(rules.board(self.state), "obs", 4):  # Phase 61: OBS set up -> its card on Home, once
+            if rules.add(rules.board(self.state), "obs", 4):  # OBS set up -> its card on Home, once
                 settings_store.set(KEY, self.state, db_path)
             settings_store.set(OBS_KEY, True, db_path)
         self.editing = False
@@ -242,10 +242,8 @@ class DashboardBoard(QWidget):
             t.set_editing(on)
 
     # --- building --------------------------------------------------------------------
-    # v0.65.1 lit every kind of widget in its own colour. v0.68 "Ruhe" (Kilian, 14.12.2026, after the
-    # senior-designer review): the cards stay neutral, colour belongs to the content – the week card
-    # is the one moment on Home. v0.68 "Charakter": not through a sage surface any more but through
-    # the Takt track inside a neutral card.
+    # The cards stay neutral and colour belongs to the content. The week card is the one moment on
+    # Home, through its week track inside a neutral card, not through a coloured surface.
     WASHES = {}
 
     def _card(self, w):

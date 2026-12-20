@@ -27,7 +27,7 @@ from ..storage import database, notification_store, undo
 from compago.i18n import tr
 
 HOME = "home"
-LIGHT_PAGES = False      # v0.68 "Ruhe": no colour wash over a page's cards
+LIGHT_PAGES = False      # No colour wash over a page's cards
 
 
 class LazyPages(dict):
@@ -75,7 +75,7 @@ class AppShell(QWidget):
         self.network_monitor = NetworkMonitor(self)
 
         from ..core import user_settings
-        # Phase 55: retired areas only when "Frühere Bereiche" is on (needs a restart)
+        # Retired areas only when "Frühere Bereiche" is on (needs a restart)
         self.rail_features = rail_features()
         self.rail = Rail(self.rail_features)
         self.rail.view_requested.connect(self.show_view)
@@ -95,7 +95,7 @@ class AppShell(QWidget):
         row = QHBoxLayout(self)
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(0)
-        # v0.67.5: the rail floats over a slot of its docked width, so it can open over the
+        # The rail floats over a slot of its docked width, so it can open over the
         # page while the mouse is on it without pushing the page aside
         self.rail_slot = QWidget()
         self.rail_slot.setFixedWidth(self.rail.width())
@@ -123,7 +123,7 @@ class AppShell(QWidget):
         for key in self.EAGER_PAGES:
             if key in self.pages:
                 self.pages[key]
-        # Home's workspaces start and stop focus sessions and the timer (Phase 34)
+        # Home's workspaces start and stop focus sessions and the timer
         self.home.focus_start_requested.connect(lambda project, minutes: self.pages["focus"].start(project, minutes))
         self.home.focus_stop_requested.connect(self._stop_focus)
         self.home.time_changed.connect(lambda: self.pages["time"].refresh())
@@ -140,7 +140,7 @@ class AppShell(QWidget):
 
         # Ctrl+,: Einstellungen (like most apps)
         QShortcut(QKeySequence("Ctrl+,"), self).activated.connect(lambda: self.show_view("settings"))
-        # v0.65.6: the sidebar with names, remembered (like View → Show Sidebar on the Mac)
+        # The sidebar with names, remembered (like View → Show Sidebar on the Mac)
         QShortcut(QKeySequence("Ctrl+Alt+S"), self).activated.connect(
             lambda: self.rail.set_expanded(not self.rail.expanded))
         from ..storage import settings_store
@@ -148,7 +148,7 @@ class AppShell(QWidget):
         self.rail.expanded_changed.connect(
             lambda on: settings_store.set("rail_expanded", on, self._db_path))
 
-        # Ctrl+I: write down an idea, from anywhere (Phase 55: the Inbox is gone; ideas are the place)
+        # Ctrl+I: write down an idea, from anywhere
         capture = QShortcut(QKeySequence("Ctrl+I"), self)
         capture.activated.connect(self.quick_capture)
 
@@ -207,7 +207,7 @@ class AppShell(QWidget):
     # Pages that show only database content (and the date): shown again with nothing
     # written in between and on the same day, their lists are not rebuilt.
     # (A rebuild costs 20–150 ms – a visible hitch at the start of the page transition.)
-    # v0.68.1 (Kilian: "ekliger Motion-Delay, wenn man lange nicht auf der Seite war"): they used
+    # They used
     # to count as old after every minute, so every page not seen for a minute was rebuilt on the
     # click – Projekte 150 ms, Aufgaben 100 ms before anything moved. None of them shows the time
     # of day, so the day is enough; only Home ("in 20 Min") still goes by the minute. Verlauf,
@@ -229,7 +229,7 @@ class AppShell(QWidget):
             page.unread_changed.connect(self._set_unread)
         if hasattr(page, "feature_requested"):           # any page may send the user to another area
             page.feature_requested.connect(self.show_view)
-        if hasattr(page, "assistant_request"):           # v0.69.0: the KI-Chat acts in the app
+        if hasattr(page, "assistant_request"):           # The KI-Chat acts in the app
             page.assistant_request.connect(self.carry_out)
         if key == "focus":
             page.started.connect(self._focus_started)
@@ -262,9 +262,9 @@ class AppShell(QWidget):
             return HOME
         return next((k for k, page in self.pages.items() if page is self.views.currentWidget()), HOME)
 
-    # v0.65.1: every page has its colour, like Apple's apps (Calendar red, Notes yellow …). Its cards are
+    # Every page has its colour, like Apple's apps (Calendar red, Notes yellow …). Its cards are
     # lit softly in it; buttons, the rail and the dot field stay Compago sage. "accent" = the sage itself.
-    # v0.68 "Ruhe": pages are no longer washed in their colour (LIGHT_PAGES off); the colours stay
+    # Pages are no longer washed in their colour (LIGHT_PAGES off); the colours stay
     # for the content that means them.
     PAGE_COLORS = {"ideas": "#FFD60A", "planner": "#FF9F0A", "files": "#64D2FF", "tools": "#BF5AF2",
                    "projects": "#0A84FF", "tasks": "#66D4CF", "calendar": "#FF453A", "focus": "#5E5CE6",
@@ -317,10 +317,10 @@ class AppShell(QWidget):
         self.rail.set_current(key)
         if changed:
             motion.reveal(page)
-        live.attach_all(page)                   # magnets for its buttons (Phase 33)
+        live.attach_all(page)                   # magnets for its buttons
         backdrop = find_backdrop(self)
         if backdrop is not None:
-            # Phase 33: the scene drifts on every page – a little smoother on Home, which has
+            # The scene drifts on every page – a little smoother on Home, which has
             # less on it than a full task list (each drift step repaints every glass panel).
             backdrop.set_fps(theme.BACKDROP_FPS_HOME if key == HOME else theme.BACKDROP_FPS, key)
             backdrop.set_animated(True)
@@ -476,15 +476,15 @@ class AppShell(QWidget):
             self._prewarm.start(self.PREWARM_START_MS)
             self._listen(True)
         elif not self._prewarm.isActive():
-            self._prewarm.start(self.PREWARM_GAP_MS)      # v0.68.1: hidden meanwhile (lock screen): go on
+            self._prewarm.start(self.PREWARM_GAP_MS)      # Hidden meanwhile (lock screen): go on
 
-    # v0.67.13 (Kilian: "Motion-Verzögerung und Lags immer noch"): the first opening of a page
+    # The first opening of a page
     # built it right then – 50–250 ms before its motion could start. The pages of the sidebar are
     # now built one by one while nobody touches the app, so a click only shows them.
-    # v0.68.1: and afterwards they are kept fresh the same way. When something was written (a task
+    # And afterwards they are kept fresh the same way. When something was written (a task
     # ticked off on Home …) or a new day began, a page that was built already is filled again while
     # nobody touches the app – not on the click that shows it, where it held the motion back.
-    PREWARM_START_MS, PREWARM_GAP_MS, PREWARM_QUIET_MS = 2500, 250, 1500   # v0.67.15: quiet 0.9 → 1.5 s
+    PREWARM_START_MS, PREWARM_GAP_MS, PREWARM_QUIET_MS = 2500, 250, 1500   # Quiet 0.9 → 1.5 s
     FRESH_CHECK_MS, FRESH_GAP_MS = 2000, 100       # how often a quiet app looks for stale pages
 
     def _to_build(self):

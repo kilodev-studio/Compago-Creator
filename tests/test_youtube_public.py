@@ -1,4 +1,4 @@
-"""Phase 55 (06.12.2026, "im trying it doesnt work"): YouTube's public numbers with a plain API key."""
+"""YouTube's public numbers with a plain API key."""
 
 import os
 import tempfile

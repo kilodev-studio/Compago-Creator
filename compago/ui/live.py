@@ -1,4 +1,4 @@
-"""Live motion (Phase 33): small, calm movements that make the whole app feel alive.
+"""Live motion: small, calm movements that make the whole app feel alive.
 
 Everything here follows docs/research/smooth-animation.md (rules 9 and 10) and runs on the
 shared frame clock of ui/motion.py; "Weniger Bewegung" turns all of it off.
@@ -24,17 +24,17 @@ from shiboken6 import isValid
 
 from . import motion, smooth_scroll, theme
 
-FILLS = False                # v0.67.5: no fill rising in buttons either ("gar nicht füllen")
-MOVES = False                # v0.67.1: buttons stay where they are (no leaning towards the mouse)
+FILLS = False                # No fill rising in buttons either ("gar nicht füllen")
+MOVES = False                # Buttons stay where they are (no leaning towards the mouse)
 MAGNET_SHARE = 0.22          # the button moves this share of the mouse's distance from its centre …
 MAGNET_MAX = (7.0, 4.0)      # … but at most this far (x, y) – desktop: small
 MAGNET_FOLLOW = 0.25
 SPRING_MS = 420              # back to rest, with a small overshoot (rule 9)
 FILL_MS = 260
 NO_MAGNET = {"railButton", "avatar",
-             "titleButton", "titleNav"}   # Phase 53d: – □ × and ‹ › paint their own square hover; the
+             "titleButton", "titleNav"}   # – □ × and ‹ › paint their own square hover; the
                                           # rail and the avatar have their own motion
-NO_FILL = set()                           # v0.67.2: every other button charges up on hover, text
+NO_FILL = set()                           # Every other button charges up on hover, text
                                           # buttons and the "next task" row included
 
 SHIMMER_ROUND_S = 6.0        # one round of the light along the edge (rule 10: ≥ 4 s)

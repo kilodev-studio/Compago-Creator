@@ -1,4 +1,4 @@
-"""Integrationen (Phase 55): the creator's accounts on every platform, and what is really connected.
+"""Integrationen: the creator's accounts on every platform, and what is really connected.
 
 Each platform gets a card: the handle (opens the profile in the browser), a follower goal for
 Analytics and an honest status. Only YouTube has a real connection (Google sign-in, read-only,
@@ -40,7 +40,7 @@ class PlatformCard(Card):
         self.handle = QLineEdit(profile.get("handle") or "")
         self.handle.setPlaceholderText(tr("@name oder Link zum Profil"))
         self.handle.editingFinished.connect(self.save)
-        # 06.12.2026 ("this doesnt work"): the button follows the typing, not only leaving the field –
+        # The button follows the typing, not only leaving the field –
         # a disabled button takes no click and no focus, so the profile never opened
         self.handle.textChanged.connect(lambda _: self.update_status())
         row.addWidget(self.handle, 3)
@@ -175,7 +175,7 @@ class IntegrationsView(FeaturePage):
         self.info_label.setText(tr("{n} von {total} eingerichtet").format(n=done, total=len(self.cards)))
 
     def _youtube(self, card):
-        now = youtube.state(self._db)                 # the same answer YouTube-Studio gets (v0.65.3)
+        now = youtube.state(self._db)                 # the same answer YouTube-Studio gets
         if now["channel_id"]:
             name = (now["channel"] or {}).get("title") or now["channel_id"]
             card.update_status(tr("verbunden · {name}").format(name=name) if not now["error"]

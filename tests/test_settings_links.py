@@ -1,4 +1,4 @@
-"""Phase 55: Verlauf and Sicherung have no rail icon any more - Einstellungen leads there."""
+"""Verlauf and Sicherung have no rail icon any more - Einstellungen leads there."""
 
 import os
 import tempfile

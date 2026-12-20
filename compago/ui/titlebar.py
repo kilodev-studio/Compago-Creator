@@ -1,8 +1,7 @@
-"""Own title bar (Phase 50): black and seamless, with the Compago mark, back / forward and
+"""Own title bar: black and seamless, with the Compago mark, back / forward and
 the window buttons – instead of the grey Windows bar.
 
-Developer, 05.12.2026: "bitte änder das, es sieht nicht aus wie ich es möchte, kuck nach
-Inspiration" with a picture: one black bar that melts into the app, the logo on the left,
+One black bar that melts into the app, the logo on the left,
 ‹ › next to it, – □ × on the right (as in Spotify, Arc, Linear, Discord on Windows 11).
 
 How it stays a real Windows window (Snap, Snap layouts on the □ button, the shadow, the
@@ -51,10 +50,10 @@ def native_frames():
     return sys.platform == "win32" and QGuiApplication.platformName() == "windows"
 
 
-# Phase 53: round window corners (Windows 11) and the see-through Matt-Glas window
+# Round window corners (Windows 11) and the see-through Matt-Glas window
 DWMWA_USE_IMMERSIVE_DARK_MODE, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWA_SYSTEMBACKDROP_TYPE = 20, 33, 38
 DWMWCP_ROUND, DWMSBT_TRANSIENTWINDOW = 2, 3                   # round corners, acrylic (frosted desktop)
-# v0.54.1 (developer: "was sind das für ecken ?? fix das"): when Compago cuts its own round corners,
+# When Compago cuts its own round corners,
 # Windows must not draw its small corner, grey border and shadow around the square window
 DWMWCP_DONOTROUND, DWMWA_BORDER_COLOR, DWMWA_COLOR_NONE = 1, 34, 0xFFFFFFFE
 SEE_THROUGH_BUILD = 22621                                    # Windows 11 22H2: system backdrops
@@ -251,7 +250,7 @@ class TitleBar(QWidget):
         return child is None or child is self.mark
 
 
-# --- Linux and macOS: resizing at the edges (v0.65) ----------------------------------------
+# --- Linux and macOS: resizing at the edges ----------------------------------------
 EDGE = 6                     # px along the window border that resize instead of click
 
 

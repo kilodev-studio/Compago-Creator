@@ -1,4 +1,4 @@
-"""Phase 55: Dateien became the Mediathek - creator formats and media first."""
+"""Dateien became the Mediathek - creator formats and media first."""
 
 import os
 import tempfile

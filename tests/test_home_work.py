@@ -1,4 +1,4 @@
-"""Phase 34: Home with real work functions – workspaces as work modes and the new widgets."""
+"""Home with real work functions – workspaces as work modes and the new widgets."""
 
 import os
 import tempfile
@@ -161,7 +161,7 @@ class HomeTest(unittest.TestCase):
         self.home = self.window.shell.home
         self.home.dismiss_greeting()
         names = [b["name"] for b in self.home.dashboard.state["boards"]]
-        self.home.dashboard.switch(names.index("Standard"))   # Phase 55: "Creator" comes first; these test work widgets
+        self.home.dashboard.switch(names.index("Standard"))   # "Creator" comes first; these test work widgets
         self.pid = project_store.add_project("Video", self.db)
         self.ws = workspace_store.list_workspaces(self.db)[1]
 
@@ -177,7 +177,7 @@ class HomeTest(unittest.TestCase):
     def test_new_users_get_the_work_widgets(self):
         boards = self.home.dashboard.state["boards"]
         self.assertEqual([b["name"] for b in boards], ["Creator", "Standard", "System"])   # Phase 55
-        self.assertEqual([w["type"] for w in boards[0]["widgets"]][:2], ["start", "hero"])  # Erste Schritte on top (Phase 58: studio view)
+        self.assertEqual([w["type"] for w in boards[0]["widgets"]][:2], ["start", "hero"])  # Erste Schritte on top
         types = [t.widget["type"] for t in self.home.dashboard.tiles]
         self.assertEqual(types[:2], ["next_up", "blitz"])
 

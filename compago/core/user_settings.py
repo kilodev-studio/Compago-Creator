@@ -1,13 +1,13 @@
-"""The general settings of the Einstellungen page (Phase 38), stored as one settings entry.
+"""The general settings of the Einstellungen page, stored as one settings entry.
 
     start_page        the page shown after start ("home" or a feature id)
-    greeting          greeting + quote on the lock screen (Phase 44; before: a card on Home)
+    greeting          greeting + quote on the lock screen
     close_to_tray     closing the window keeps Compago running in the notification area
     auto_lock_min     lock after this many minutes without input (0 = never; needs a password)
     quiet_on, quiet_from, quiet_to   no pop-ups in this time (the notifications are still kept)
     avatar_color      colour of the name icon in the rail ("" = theme accent)
-    overlay           Desktop-Overlay: to-do list + PC values on top of other apps (Phase 48)
-    guard, guard_free_gb, guard_gpu_c   Aufnahme-Wächter and its limits (Phase 49)
+    overlay           Desktop-Overlay: to-do list + PC values on top of other apps
+    guard, guard_free_gb, guard_gpu_c   Aufnahme-Wächter and its limits
 
 Unknown or broken values fall back to the defaults, so an old or hand-edited database never
 breaks the app.

@@ -1,4 +1,4 @@
-"""Phase 56 (07.12.2026, "yes lets connect AI in the tools tab to help the user"): the KI-Assistent."""
+"""The KI-Assistent."""
 
 import io
 import json
@@ -127,7 +127,7 @@ class FakeOllama:
 
 
 class LocalTest(unittest.TestCase):
-    """Phase 57 ("can u use local models?" – "yes"): the same tasks on Ollama."""
+    """The same tasks on Ollama."""
 
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -184,7 +184,7 @@ class PageTest(unittest.TestCase):
                 return
 
     def test_opens_on_the_chat_and_asks_for_a_key_first(self):
-        self.assertEqual(self.page.mode, "chat")                # v0.63: the KI-Chat comes first
+        self.assertEqual(self.page.mode, "chat")                # The KI-Chat comes first
         self.page.show_mode("assistant")
         self.assertEqual(self.page.ai_button.text(), "KI einrichten …")
         self.assertFalse(self.page.ai_key_button.isVisible())

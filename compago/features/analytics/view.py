@@ -1,4 +1,4 @@
-"""Analytics (Phase 55): the creator's numbers per platform, written down and shown as a history.
+"""Analytics: the creator's numbers per platform, written down and shown as a history.
 
 Compago does not read numbers from any platform by itself until an integration is connected:
 the creator looks them up (followers, views, likes, comments) and enters them, one row per day.
@@ -56,7 +56,7 @@ def change_text(change):
 
 
 class HistoryChart(LineChart):
-    """One number over the days (v0.59: one entry is a point, two and more a line).
+    """One number over the days.
 
     Since v0.64.0 the shared LineChart: thin smooth line, quiet grid, goal as a dashed line."""
 
@@ -190,8 +190,8 @@ class NumbersDialog(FormDialog):
         grid.setHorizontalSpacing(12)
         self.fields = {}
         for i, key in enumerate(stats_store.VALUES):
-            # v0.59.1: a text field, not a QSpinBox – a spin box holds at most 2.1 billion and
-            # "Bearbeiten" crashed on a channel with 6.1 billion views (OverflowError, 07.12.2026)
+            # A text field, not a QSpinBox – a spin box holds at most 2.1 billion and
+            # "Bearbeiten" crashed on a channel with 6.1 billion views
             box = QLineEdit()
             box.setPlaceholderText(tr("leer"))
             box.setValidator(QRegularExpressionValidator(QRegularExpression(r"[\d.  ]{0,20}")))
@@ -258,7 +258,7 @@ class AnalyticsView(FeaturePage):
             self.tiles[key] = tile
         self.body.addLayout(tiles)
 
-        # v0.59: history and goal side by side, the platform comparison next to the entries
+        # History and goal side by side, the platform comparison next to the entries
         top_row, bottom_row = QHBoxLayout(), QHBoxLayout()
         top_row.setSpacing(10)
         bottom_row.setSpacing(10)
@@ -346,7 +346,7 @@ class AnalyticsView(FeaturePage):
         else:
             self.goal_label.setText("")
         goal_of = (stats_store.profiles(self._db).get(pid) or {}).get("goal")
-        # v0.68 "Charakter": the chart is the one moment of this page, so the ring is drawn in quiet
+        # The chart is the one moment of this page, so the ring is drawn in quiet
         # ink – a second colour field next to the curve split the eye in two
         self.goal_ring.set_goal(latest, goal_of, theme.MUTED_HEX)
         bars = []
@@ -394,7 +394,7 @@ class AnalyticsView(FeaturePage):
         if row.get("note"):
             bits.append(row["note"])
         line.addWidget(label(" · ".join(bits), "rowMeta", wrap=True), 1)
-        # v0.68: a quiet text button – one outlined pill per row made the list a column of buttons
+        # A quiet text button – one outlined pill per row made the list a column of buttons
         edit = button(tr("Bearbeiten"), "textButton", opens_window=True)
         edit.clicked.connect(lambda checked=False, r=row: self.edit_row(r))
         line.addWidget(edit)

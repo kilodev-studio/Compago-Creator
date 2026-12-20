@@ -10,7 +10,7 @@ from .. import theme
 from ..glass import GlassFrame
 
 
-# v0.65.1: titles and field labels are written normally, not in capitals (Apple style). Many
+# Titles and field labels are written normally, not in capitals (Apple style). Many
 # translations are stored in capitals ("TITEL", "COLLECTION"), so they are calmed down here.
 QUIET_CAPS = ("sectionLabel", "cardTitle", "fieldLabel")
 ACRONYMS = {"KI", "AI", "IA", "CPU", "GPU", "RAM", "OBS", "KW", "API", "URL", "CSV", "PDF", "ID", "OK", "TV", "USB"}
@@ -43,7 +43,7 @@ def calm_caps(text):
     return " ".join(words)
 
 
-# v0.66.0 (P6): labels that show changing numbers use figures of equal width (tnum)
+# Labels that show changing numbers use figures of equal width (tnum)
 TABULAR = ("chartFigure", "statValue", "procValue", "netSpeed", "focusClock", "lockClock")
 
 
@@ -60,7 +60,7 @@ def label(text, name=None, wrap=False):
 
 
 def more(text):
-    """v0.66.0 (P6): a button that opens another window says so with "…" (Apple's rule)."""
+    """A button that opens another window says so with "…" (Apple's rule)."""
     return text if text.rstrip().endswith("…") else f"{text} …"
 
 
@@ -70,7 +70,7 @@ def button(text, name, tooltip=None, opens_window=False):
     btn.setCursor(Qt.PointingHandCursor)
     if tooltip:
         btn.setToolTip(tooltip)
-    from ..pills import make_pill          # Phase 53b: real pill shape
+    from ..pills import make_pill          # Real pill shape
     return make_pill(btn)
 
 
@@ -130,7 +130,7 @@ def clear_list(layout):
     while layout.count() > 1:
         item = layout.takeAt(0)
         if item.widget():
-            item.widget().hide()        # v0.67.11: not painted once more before it is deleted
+            item.widget().hide()        # Not painted once more before it is deleted
             item.widget().deleteLater()
 
 
@@ -458,7 +458,7 @@ class FeaturePage(QWidget):
         head.addWidget(self.info_label, alignment=Qt.AlignBottom)
         outer.addLayout(head)
         outer.addSpacing(22)
-        # v0.67.1: the body sits in an invisible scroll area. Wide, it fits exactly and never
+        # The body sits in an invisible scroll area. Wide, it fits exactly and never
         # scrolls; in a narrow window (Snap in thirds) side-by-side panels stack and scroll.
         self.body_scroll = QScrollArea()
         self.body_scroll.setObjectName("plain")
@@ -477,7 +477,7 @@ class FeaturePage(QWidget):
         if theme.DENSITY != 1.0 or theme.opt("content"):
             self.refresh_look()
 
-    # ---- v0.67.1: narrow windows (Windows Snap in thirds, half a laptop screen) ----
+    # ---- Narrow windows (Windows Snap in thirds, half a laptop screen) ----
     NARROW_PX = 640          # below this page width, side-by-side panels stack
 
     def resizeEvent(self, event):
@@ -528,7 +528,7 @@ class FeaturePage(QWidget):
         limit = theme.opt("content")
         self.setMaximumWidth(limit if limit >= 600 else 16777215)
 
-    # ---- v0.65.6: a large title that gets smaller while the page's list scrolls (like iOS) ----
+    # ---- A large title that gets smaller while the page's list scrolls (like iOS) ----
     TITLE_PX, SMALL_TITLE_PX, SQUEEZE_PX = theme.px("large_title"), theme.px("title2"), 96
 
     def showEvent(self, event):

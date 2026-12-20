@@ -52,7 +52,7 @@ MAX_BOARDS = 8
 
 PRESETS = {
     "Creator": [("hero", 8), ("calendar", 4), ("kpis", 12), ("growth_chart", 8), ("post_mix", 4),
-                ("upcoming_posts", 6), ("ideas", 6)],                  # Phase 58: the studio look
+                ("upcoming_posts", 6), ("ideas", 6)],                  # The studio look
     "Standard": [("next_up", 6), ("blitz", 6), ("tasks", 4), ("dayplan", 8), ("streak", 4),
                  ("deadlines", 4), ("week", 4), ("continue", 4)],
     "Fokus": [("tasks", 6), ("focus", 3), ("calendar", 3), ("deadlines", 6), ("next_up", 6)],
@@ -60,7 +60,7 @@ PRESETS = {
     "Überblick": [("calendar", 4), ("deadlines", 4), ("week", 4),
                   ("activity_graph", 8), ("activity", 4)],
     "Klassisch": [("tasks", 3), ("projects", 3), ("ideas", 3), ("files", 3),       # Home before Phase 34,
-                  ("system", 4), ("processes", 4), ("channel", 4)],                 # Phase 55: ideas/media
+                  ("system", 4), ("processes", 4), ("channel", 4)],                 # Ideas/media
     "System": [("system", 4), ("processes", 4), ("channel", 4), ("activity", 12)],
     "Leer": [],
 }
@@ -80,7 +80,7 @@ def default():
 
 
 def add_creator_board(state):
-    """Phase 55: put a "Creator" view first and show it, unless one exists. Other views stay as they are."""
+    """Put a "Creator" view first and show it, unless one exists. Other views stay as they are."""
     if any(b["name"] == "Creator" for b in state["boards"]):
         return False
     if len(state["boards"]) >= MAX_BOARDS:
@@ -95,7 +95,7 @@ OLD_CREATOR = [("creator_week", 8), ("growth", 4), ("upcoming_posts", 6), ("idea
 
 
 def studio_upgrade(state):
-    """Phase 58: an untouched Creator view of Phase 55 becomes the new studio view. A view the
+    """An untouched Creator view of Phase 55 becomes the new studio view. A view the
     user changed stays as it is. Returns True if something changed."""
     changed = False
     for b in state["boards"]:
@@ -134,7 +134,7 @@ def upgrade(state):
     """Untouched old standard -> new standard plus a "System" view (the PC readings move
     there). Returns True if something changed."""
     changed = False
-    old = [x for x in OLD_STANDARD if x[0] in WIDGETS]     # Phase 55: clean() already dropped notes/inbox
+    old = [x for x in OLD_STANDARD if x[0] in WIDGETS]     # clean() already dropped notes/inbox
     for b in state["boards"]:
         if [(w["type"], w["w"]) for w in b["widgets"]] in (OLD_STANDARD, old) and not any(
                 w["config"] or w["tall"] for w in b["widgets"]):

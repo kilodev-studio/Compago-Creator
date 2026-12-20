@@ -36,7 +36,7 @@ _PATHS = [
 ]
 WALLPAPER_SHADE = 120   # extra darkness of glass over a picture (0..255)
 PULSE_DURATION = 1.2   # seconds
-# v0.67.11: a drift step (one full window repaint) that costs more than DRIFT_SMOOTH_MS slows the
+# A drift step (one full window repaint) that costs more than DRIFT_SMOOTH_MS slows the
 # drift down so it takes at most DRIFT_SHARE of the time; above DRIFT_STILL_MS (two 60 Hz frames)
 # the scene stands still on that page. Measured per page, again after a resize.
 DRIFT_SMOOTH_MS = 16
@@ -45,10 +45,10 @@ DRIFT_SHARE = 0.12
 
 
 DEEP = QImage.Format_RGBA64_Premultiplied      # 16 bits per channel while scaling up
-# Phase 53: True when the main window was created see-through (Matt-Glas on Windows 11).
+# True when the main window was created see-through (Matt-Glas on Windows 11).
 # Only then the scene keeps holes: an opaque window would show garbage behind them.
 WINDOW_SEE_THROUGH = False
-# Phase 53c: True when the main window was created with a transparent background, so that
+# True when the main window was created with a transparent background, so that
 # the backdrop can cut its own round corners (with smooth edges).
 WINDOW_ROUNDED = False
 
@@ -73,8 +73,7 @@ def smooth_up(image, w, h):
 
     The blur is "paint small, scale up". With 8 bits per channel a dark, nearly flat scene
     has only a few brightness steps, and smooth scaling puts each step halfway between two
-    small pixels – the small picture's grid shows as square blocks (03.12.2026:
-    "verpixelt"). Scaled with 16 bits the steps follow the real gradient instead: soft
+    small pixels – the small picture's grid shows as square blocks. Scaled with 16 bits the steps follow the real gradient instead: soft
     curves, no grid.
 
     Speed: a 16-bit QImage.scaled straight to full size is ~2.5× slower than the old path. So
@@ -151,7 +150,7 @@ class Backdrop(QWidget):
         self._timer = QTimer(self)
         self._timer.setInterval(int(1000 / theme.BACKDROP_FPS))
         self._timer.timeout.connect(self._tick)
-        # v0.67.11: every drift step repaints the whole window. Where that costs more than a
+        # Every drift step repaints the whole window. Where that costs more than a
         # frame (a full page on a slow PC or a big screen) the drift slows down, and where it
         # costs more than two frames it stands still – the scene looks the same, nothing stutters.
         self._fps = theme.BACKDROP_FPS
@@ -417,7 +416,7 @@ class Backdrop(QWidget):
         p = QPainter(self)
         rect = event.rect()
         radius = window_radius(self)
-        if radius:                               # Phase 53c: the window's own round corners
+        if radius:                               # The window's own round corners
             p.setCompositionMode(QPainter.CompositionMode_Source)
             p.fillRect(rect, Qt.transparent)
             p.setCompositionMode(QPainter.CompositionMode_SourceOver)
@@ -459,7 +458,7 @@ def blur_pixmap(pixmap, factor=None):
     return smooth_up(small, w, h)
 
 
-# v0.67.0: lensing. Real glass bends light at its rim – content near the edge looks pulled in
+# Lensing. Real glass bends light at its rim – content near the edge looks pulled in
 # from further inside, the middle stays clear. No shader: the ONE blurred picture is drawn a
 # few more times as thin bands along the edge, each sampled a little further inward.
 LENS_RINGS = 5
@@ -511,7 +510,7 @@ def paint_glass(painter, widget, rect=None, radius=None, tint=None, glow=False, 
                 behind=None, matte=False, lens=1.0):
     """Paint one glass surface into `widget` (call from its paintEvent).
 
-    `matte` (v0.66.0, P4): a content card – a calm solid surface instead of glass. Glass is kept
+    `matte`: a content card – a calm solid surface instead of glass. Glass is kept
     for the navigation layer (sidebar, menus, popovers, floating cards), never glass on glass.
 
     `rect` defaults to the widget's rect minus a small margin for the outer shadow.
@@ -570,8 +569,7 @@ def paint_glass(painter, widget, rect=None, radius=None, tint=None, glow=False, 
 
 def paint_wash(painter, rect, radius, color, strength=1.0):
     """A soft light in `color`: strong in the top-left corner, gone by two thirds of the card, a faint
-    echo from the bottom right and an edge that is brightest on top. Kilian (12.12.2026): "mehr
-    Farbverlauf" – the colour lives in the cards, the background stays neutral graphite."""
+    echo from the bottom right and an edge that is brightest on top. The colour lives in the cards, the background stays neutral graphite."""
     path = QPainterPath()
     path.addRoundedRect(rect, radius, radius)
     painter.save()
@@ -674,7 +672,7 @@ def _paint_surface(painter, path, g, radius, tint, glow, matte=False):
     painter.setBrush(Qt.NoBrush)
     painter.drawRoundedRect(g.adjusted(0.5, 0.5, -0.5, -0.5), radius, radius)
 
-    # 6) v0.67.0: Fresnel rim – light caught inside the thickness of the glass, bright where the
+    # 6) Fresnel rim – light caught inside the thickness of the glass, bright where the
     # light comes from (top left), a faint echo on the opposite side, nothing in between
     rim = QLinearGradient(g.topLeft(), g.bottomRight())
     rim.setColorAt(0.0, theme.with_alpha("#FFFFFF", round(70 * theme.opt("highlight"))))
@@ -688,7 +686,7 @@ def _paint_surface(painter, path, g, radius, tint, glow, matte=False):
 
 
 def paint_light(painter, rect, radius, point, strength):
-    """v0.67.0: a soft light under the pointer – the surface answers where it is touched."""
+    """A soft light under the pointer – the surface answers where it is touched."""
     if strength <= 0:
         return
     path = QPainterPath()
@@ -714,7 +712,7 @@ def _on_start_page(widget):
 class GlassFrame(QFrame):
     """A QFrame that paints itself as a surface: matte for content (cards, columns, tiles), glass
     for the navigation layer – pass `glass=True` (popovers, the floating greeting, toasts, the lock
-    card). v0.66.0 (Apple-Design-Recherche P4): glass only where things float over content."""
+    card). Glass only where things float over content."""
 
     def __init__(self, parent=None, radius=None, tint=None, shadow=True, glass=False):
         super().__init__(parent)
@@ -728,9 +726,9 @@ class GlassFrame(QFrame):
         self._hover = 0.0
         self._hoverable = False
         self.shimmer_always = False             # start/lock screen: the edge light never stops
-        self.wash = None                        # v0.65.1: a colour that lights the card from the top left
+        self.wash = None                        # A colour that lights the card from the top left
         self.wash_strength = 1.0                # pages with many cards light them a little softer
-        # v0.67.0: a light follows the pointer (clickable cards and floating glass), and floating
+        # A light follows the pointer (clickable cards and floating glass), and floating
         # glass materializes – its bending and shine build up instead of a plain fade
         self._light_pos = None
         self._lit = 0.0
@@ -747,7 +745,7 @@ class GlassFrame(QFrame):
         self.update()
 
     def _lights(self):
-        # v0.67.4: only the cards of the start page (Home) light up under the pointer; the
+        # Only the cards of the start page (Home) light up under the pointer; the
         # developer found it too much everywhere else
         return self._hoverable and not theme.GLASS_FLAT and _on_start_page(self)
 
@@ -851,7 +849,7 @@ class GlassFrame(QFrame):
             area = max(1, self.width() * self.height())
             softer = min(1.0, (460 * 460 / area) ** 0.5)       # a big panel would turn into a colour field
             paint_wash(painter, QRectF(self.rect()).adjusted(m, m, -m, -m), self._radius, self.wash,
-                       self.wash_strength * softer * (1 + 0.6 * self._hover))   # v0.65.5: lights up under the mouse
+                       self.wash_strength * softer * (1 + 0.6 * self._hover))   # Lights up under the mouse
         if self._hover:
             m = theme.GLASS_SHADOW_PX if self._shadow or self._glow else 0
             painter.setPen(QPen(theme.ink(int(70 * self._hover)), 1))

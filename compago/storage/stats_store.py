@@ -1,4 +1,4 @@
-"""Numbers per platform and day for Analytics (Phase 55) and the creator's profiles.
+"""Numbers per platform and day for Analytics and the creator's profiles.
 
 The creator writes the numbers in (followers, views, likes, comments) whenever they look them up,
 or a connected integration fills them in. One row per platform and day: entering the same day

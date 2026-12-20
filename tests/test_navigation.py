@@ -1,4 +1,4 @@
-"""Phase 15: customizable rail (order, hide, pin) – pure rules and the shell."""
+"""Customizable rail (order, hide, pin) – pure rules and the shell."""
 
 import os
 import tempfile

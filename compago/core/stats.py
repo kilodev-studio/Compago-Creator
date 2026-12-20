@@ -1,7 +1,7 @@
 """Your balance ("Deine Bilanz", Einstellungen): how much you have done, from the database.
 
 Pure counting, no UI. Time is the UNION of time entries and focus sessions per day: a
-workspace that tracks time and runs a focus session at the same time (Phase 34) must not
+workspace that tracks time and runs a focus session at the same time must not
 count twice. Days and weeks are local (Monday first).
 """
 

@@ -18,7 +18,7 @@ EVENING_IDX, MORNING_IDX, DAY_IDX = 0, 1, 6
 
 
 class QuotesDatabaseTest(unittest.TestCase):
-    """Phase 43: quotes come from compago_quotes_multilingual.json in the app's language."""
+    """Quotes come from compago_quotes_multilingual.json in the app's language."""
 
     def test_every_language_has_all_150(self):
         german = greeting.load_quotes("de")
@@ -46,7 +46,7 @@ class DataFileTest(unittest.TestCase):
     def test_counts_and_non_empty(self):
         data = greeting.load_collection()
         self.assertEqual(len(data["greetings"]), 15)
-        self.assertEqual(len(data["quotes"]), 150)       # Phase 43: the multilingual database
+        self.assertEqual(len(data["quotes"]), 150)       # The multilingual database
         self.assertTrue(all(g["text"].strip() for g in data["greetings"]))
         self.assertTrue(all(q.strip() for q in data["quotes"]))
         self.assertTrue(all(g["time"] in ("any", "morning", "day", "evening")

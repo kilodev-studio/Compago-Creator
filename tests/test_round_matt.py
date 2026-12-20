@@ -1,4 +1,4 @@
-"""Phase 53: rounder corners everywhere and the Matt-Glas style."""
+"""Rounder corners everywhere and the Matt-Glas style."""
 
 import os
 import re
@@ -91,7 +91,7 @@ class MattGlassTest(unittest.TestCase):
 
 
 class PillTest(unittest.TestCase):
-    """Phase 53b: buttons are real pills (radius = half the height)."""
+    """Buttons are real pills (radius = half the height)."""
 
     def tearDown(self):
         appearance.apply(appearance.DEFAULTS)
@@ -125,7 +125,7 @@ class PillTest(unittest.TestCase):
 
 
 class WindowCornerTest(unittest.TestCase):
-    """Phase 53c: the window itself is cut round (not when maximized)."""
+    """The window itself is cut round (not when maximized)."""
 
     def tearDown(self):
         appearance.apply(appearance.DEFAULTS)
@@ -133,7 +133,7 @@ class WindowCornerTest(unittest.TestCase):
 
     def test_radius_follows_the_look_and_the_window_state(self):
         from PySide6.QtWidgets import QWidget
-        self.assertEqual(theme.WINDOW_RADIUS, 16)                           # v0.66.0: 12 px × 135 % (medium)
+        self.assertEqual(theme.WINDOW_RADIUS, 16)                           # 12 px × 135 % (medium)
         top = QWidget()
         top.resize(300, 200)
         self.assertEqual(glass.window_radius(top), 0)                       # not a rounded window
@@ -160,7 +160,7 @@ class WindowCornerTest(unittest.TestCase):
         backdrop.deleteLater()
 
     def test_own_corners_only_without_windows_glass(self):
-        """v0.54.1 (Sam: "was sind das für ecken"): our round corners or Windows' corner, never both."""
+        """Our round corners or Windows' corner, never both."""
         from unittest import mock
         for preset, see_through, rounded in (("compago", False, True), ("matt_glass", True, False)):
             with tempfile.TemporaryDirectory() as tmp, \
@@ -179,14 +179,14 @@ class WindowCornerTest(unittest.TestCase):
 
 class TitleButtonTest(unittest.TestCase):
     def test_window_buttons_keep_their_square_hover(self):
-        """Phase 53d: – □ × and ‹ › get no round moving glow (Sam: "normal squares again")."""
+        """– □ × and ‹ › get no round moving glow."""
         from compago.ui import live
         self.assertTrue({"titleButton", "titleNav"} <= live.NO_MAGNET)
 
 
 class VersionTagTest(unittest.TestCase):
     def test_version_shows_bottom_right(self):
-        """v0.54.2 (Sam: "ein kleines v.- unten in die ecke")."""
+        """v0.54.2."""
         import compago
         with tempfile.TemporaryDirectory() as tmp:
             db = Path(tmp) / "v.db"

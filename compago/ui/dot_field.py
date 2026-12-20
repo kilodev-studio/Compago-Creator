@@ -1,8 +1,6 @@
 """The right half of the first start: a preview of what Compago shows, as three widgets.
 
-History: v0.64.2 drew the Compago mark as a dot field, v0.64.3 made it an emblem. v0.64.4 (Kilian,
-12.12.2026: "es sieht so vibecoded aus", then "mehr Apple design choice und mehr motion") replaced
-the logo with what the app really shows, laid out the way Apple's Health and Fitness summaries are:
+It shows what the app really does instead of a logo, laid out the way Apple's Health and Fitness summaries are:
 widgets on elevated surfaces with continuous corners, a small coloured category label, one large
 figure with a quiet unit, and colour that means something (sage = views, amber = the calendar).
 
@@ -120,7 +118,7 @@ class DotField(QWidget):
         font = QFont(self.font())
         if display:                                         # the chosen heading font first, if any
             font.setFamilies([f for f in (theme.opt("heading_font"), theme.opt("font")) if f] + DISPLAY)
-        size = theme.px(theme.style_for(px))           # v0.66.0: only sizes of the type scale
+        size = theme.px(theme.style_for(px))           # Only sizes of the type scale
         font.setPixelSize(size)
         font.setWeight(QFont.Weight(weight))
         if display:
@@ -134,7 +132,7 @@ class DotField(QWidget):
     def _card(self, p, rect, index, tint):
         """An elevated surface in its own colour, rising 16 px into place; returns where it is now.
 
-        Kilian (12.12.2026): "mehr Farbverlauf". Like Apple's Weather and Fitness widgets each card
+        Like Apple's Weather and Fitness widgets each card
         carries its category colour as light: a soft glow from the top left that fades into the
         surface, a second, fainter one from the bottom right, and an edge that is brightest on top."""
         appear = _phase(self.progress, 0.1 * index, 0.55)

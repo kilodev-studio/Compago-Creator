@@ -1,4 +1,4 @@
-"""Phase 30: templates, undo, shortcuts, alerts, GPU values, error handling."""
+"""Templates, undo, shortcuts, alerts, GPU values, error handling."""
 
 import os
 import sys
@@ -185,7 +185,7 @@ class ShellTest(_Db):
         for kind, query in (("file", "last_test_0"), ("idea", "Last-Test Einfall")):
             self.assertEqual(match_commands(query, commands)[0].kind, kind, query)
         self.assertEqual({c.kind for c in match_commands("idee: Last-Test", commands, 20)}, {"idea"})
-        self.assertEqual(match_commands("Last-Test Ziel 3", commands), [])      # Phase 55: Ziele are gone
+        self.assertEqual(match_commands("Last-Test Ziel 3", commands), [])      # Ziele are gone
         self.assertEqual({c.kind for c in search_commands("Datei: last", commands)}, {"file"})      # no "new …" rows
         self.assertEqual(split_filter("Idee: Solar"), ("idea", "Solar"))
         self.assertEqual(split_filter("https://x.de"), (None, "https://x.de"))

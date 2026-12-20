@@ -1,4 +1,4 @@
-"""Phase 61: the OBS Studio connection on the Integrations page – address, port, password, test."""
+"""The OBS Studio connection on the Integrations page – address, port, password, test."""
 
 from concurrent.futures import ThreadPoolExecutor
 

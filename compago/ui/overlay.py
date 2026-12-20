@@ -1,11 +1,10 @@
-"""Desktop-Overlay (Phase 48): a small window that stays on top of every other program.
+"""Desktop-Overlay: a small window that stays on top of every other program.
 
-Developer, 05.12.2026: "Desktop-Overlay … baue das ein" and "bei dem Overlay könnte es eine
-To-do-Liste sein, während du in einer anderen App drin bist". It shows:
+It shows:
 
     - the to-do list (overdue and today first), tick off right there, type a new task + Enter
-    - CPU, RAM and GPU temperature, and the task streak (Phase 47)
-    - the recording line of the Aufnahme-Wächter (Phase 49) while a recording app runs
+    - CPU, RAM and GPU temperature, and the task streak
+    - the recording line of the Aufnahme-Wächter while a recording app runs
 
 It uses the same tasks as the app: a tick here is a finished task in Compago, counts for the
 streak and may unlock a milestone. It lives as long as Compago runs – also when the main window
@@ -184,7 +183,7 @@ class DesktopOverlay(QWidget):
         self.adjustSize()
 
     def set_recording(self, text):
-        """Phase 49: '' hides the line."""
+        """'' hides the line."""
         self.recording.setText(text)
         self.recording.setVisible(bool(text))
         self.adjustSize()

@@ -1,4 +1,4 @@
-"""Phase 8: notifications (reminder rules, store, notifier, toast, page)."""
+"""Notifications (reminder rules, store, notifier, toast, page)."""
 
 import os
 import tempfile

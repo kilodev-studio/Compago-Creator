@@ -1,4 +1,4 @@
-"""Bug or idea? (v0.67.14, developer 14.12.2026: "Bug or Idea? in About").
+"""Bug or idea? Report one from Settings → About.
 
 Builds the link to a new GitHub issue with the right form already chosen and the facts a report
 needs filled in: Compago version, operating system and app language. Nothing personal goes in.

@@ -9,7 +9,7 @@ from compago.i18n import tr
 # Leading verbs people naturally type; they don't change WHAT is meant.
 VERBS = ("starte ", "start ", "öffne ", "oeffne ", "open ", "los ")
 TOP_KINDS = ("workspace", "feature")      # these win ties against single items
-MORE_KINDS = ("idea", "file", "post")             # Phase 55: notes, lists, inbox, goals … are gone from the app
+MORE_KINDS = ("idea", "file", "post")             # Notes, lists, inbox, goals … are gone from the app
 ITEM_KINDS = ("project", "task", "event") + MORE_KINDS   # workspace data, opened in their feature
 CREATE_KINDS = ("create_task", "create_idea", "create_project")
 FILTERS = {            # "idee: solar" only finds ideas

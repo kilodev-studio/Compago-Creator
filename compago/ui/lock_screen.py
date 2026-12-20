@@ -5,8 +5,7 @@ wait (30 s, doubling up to 15 min – see storage/auth_store.py); the wait is st
 restarting the app does not skip it. "Passwort vergessen?" switches the field to the
 one-time recovery key, which removes the password.
 
-Since Phase 44 (developer, 04.12.2026: "die Begrüßung nur beim Login, bei der Passwort-Eingabe")
-the card greets by name and shows one quote in the app's language each time it appears –
+The card greets by name and shows one quote in the app's language each time it appears –
 unless "Begrüßung" is switched off in Einstellungen.
 
 Note: this guards the app window, it does not encrypt the database file.
@@ -84,7 +83,7 @@ class LockScreen(QWidget):
         outer = QVBoxLayout(self)
         outer.setSpacing(4)
         outer.addStretch(1)
-        self.clock_block = ClockBlock(step=12)          # v0.63.2: dot matrix or classic (Darstellung)
+        self.clock_block = ClockBlock(step=12)          # Dot matrix or classic (Darstellung)
         self.clock, self.date = self.clock_block.classic, self.clock_block.caption
         outer.addWidget(self.clock_block, alignment=Qt.AlignHCenter)
         outer.addSpacing(30)
@@ -97,7 +96,7 @@ class LockScreen(QWidget):
         layout = QVBoxLayout(self.card)
         layout.setContentsMargins(36, 30, 36, 26)
         layout.setSpacing(12)
-        self.wordmark = brand.Wordmark(mark_size=64)       # the Compago logo (Figma, 03.12.2026)
+        self.wordmark = brand.Wordmark(mark_size=64)       # the Compago logo
         layout.addWidget(self.wordmark, alignment=Qt.AlignHCenter)
         self.title = _label(tr("Gesperrt"), "subtitle")
         layout.addWidget(self.title)

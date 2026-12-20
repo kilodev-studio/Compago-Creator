@@ -1,4 +1,4 @@
-"""Phase 44: the greeting and a quote appear only at login – on the lock screen card.
+"""The greeting and a quote appear only at login – on the lock screen card.
 
 Sam, 04.12.2026: "mach die Begrüßung aber nur beim Login, also bei der Passwort-Eingabe".
 Home shows no greeting card any more. Passwords here live only in temporary test databases.

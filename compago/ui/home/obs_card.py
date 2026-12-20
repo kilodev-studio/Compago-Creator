@@ -1,4 +1,4 @@
-"""Phase 61: "OBS Studio" on Home – record, pause, go live and switch scenes from Compago.
+""""OBS Studio" on Home – record, pause, go live and switch scenes from Compago.
 
 Talks to OBS through integrations/obs.py in a worker thread; the card asks OBS for its state every
 2 seconds while it is visible and never waits itself. A finished recording becomes a notification
@@ -61,7 +61,7 @@ class ObsCard(Card):
         self.scene_grid.setContentsMargins(0, 0, 0, 0)
         self.scene_grid.setSpacing(6)
         self.body.addWidget(self.scene_host)
-        # Phase 62: the last recording goes straight to the editing program
+        # The last recording goes straight to the editing program
         last = QHBoxLayout()
         last.setContentsMargins(0, 0, 0, 0)
         last.setSpacing(8)

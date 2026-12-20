@@ -1,4 +1,4 @@
-"""Phase 2: Projekte, Aufgaben (views/edit) and Listen pages, headless, temporary database."""
+"""Projekte, Aufgaben (views/edit) and Listen pages, headless, temporary database."""
 
 import os
 import tempfile

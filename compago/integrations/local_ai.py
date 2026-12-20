@@ -1,4 +1,4 @@
-"""Lokale KI über Ollama (Phase 57, 07.12.2026: "can u use local models?" – "yes").
+"""Lokale KI über Ollama.
 
 Ollama (ollama.com) runs open models on the creator's own PC and listens on localhost:11434.
 Nothing leaves the PC and nothing costs money; the drafts are weaker than Claude's. Compago
@@ -60,7 +60,7 @@ def clean(text):
 
 
 def chat_messages(messages, model, tools=None, opener=_open):
-    """One step of a chat with tools (v0.63): the model's message dict (content, maybe tool_calls).
+    """One step of a chat with tools: the model's message dict (content, maybe tool_calls).
     Raises LocalError."""
     body = {"model": model, "stream": False, "messages": messages, "options": {"temperature": 0.3}}
     if tools:

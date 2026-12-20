@@ -1,4 +1,4 @@
-"""App password (Phase 32): storage, onboarding field, lock screen and settings dialog.
+"""App password: storage, onboarding field, lock screen and settings dialog.
 
 Every test uses its own temporary database – the real one is never touched.
 """

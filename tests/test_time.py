@@ -1,4 +1,4 @@
-"""Phase 18: Time Tracker (store, report rules, page, Home chip)."""
+"""Time Tracker (store, report rules, page, Home chip)."""
 
 import os
 import tempfile

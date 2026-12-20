@@ -1,4 +1,4 @@
-"""Phase 55: the creator data - posts, platform numbers, profiles, platform rules."""
+"""The creator data - posts, platform numbers, profiles, platform rules."""
 
 import tempfile
 import unittest

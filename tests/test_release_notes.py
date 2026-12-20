@@ -1,4 +1,4 @@
-"""v0.67.7: every version ships its update note in all seven languages (developer, 13.12.2026)."""
+"""Every version ships its update note in all seven languages."""
 
 import json
 import os

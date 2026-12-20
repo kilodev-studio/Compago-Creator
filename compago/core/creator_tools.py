@@ -1,4 +1,4 @@
-"""Werkzeuge for creators (Phase 55): text checks, title templates, descriptions, hashtag sets.
+"""Werkzeuge for creators: text checks, title templates, descriptions, hashtag sets.
 
 Everything here runs locally and is plain rules and templates - no AI, no guessing about what
 will perform. The page says so. Pure functions, no Qt, so they are easy to test.

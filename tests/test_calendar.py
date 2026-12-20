@@ -1,4 +1,4 @@
-"""Phase 7: Kalender (rules, store, page), temporary databases."""
+"""Kalender (rules, store, page), temporary databases."""
 
 import os
 import tempfile
@@ -123,7 +123,7 @@ class CalendarPageTest(unittest.TestCase):
 
     def test_home_shows_todays_events(self):
         event_store.add_event("Call", self.today.isoformat(), self.db, start_time="15:00")
-        board = self.window.home.dashboard                     # Phase 55: "Creator" comes first; "Heute" is on Standard
+        board = self.window.home.dashboard                     # "Creator" comes first; "Heute" is on Standard
         board.switch([b["name"] for b in board.state["boards"]].index("Standard"))
         self.shell.show_view("tasks")
         self.shell.show_view("home")

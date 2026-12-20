@@ -39,7 +39,7 @@ from compago import APP_NAME
 
 COLUMNS = 4
 NARROW = 1060
-MIN_CONTENT = 480                 # v0.67.1: was 760; a window snapped to a third is ~560 here
+MIN_CONTENT = 480                 # Was 760; a window snapped to a third is ~560 here
 NARROW_PAGE = 640                 # below this the page margins shrink (window snapped to a third)
 RECENT_KEY = "recent_commands"
 RECENT_MAX = 6
@@ -200,7 +200,7 @@ class HomeView(QWidget):
             new = button(tr("+  Neuer Workspace"), "newWorkspace", opens_window=True)
             new.setMinimumHeight(64)
             new.clicked.connect(self.new_workspace)
-            # v0.64.1: inset like the glass cards (their shadow margin), so the edges line up
+            # Inset like the glass cards (their shadow margin), so the edges line up
             tile = QWidget()
             box = QVBoxLayout(tile)
             m = theme.GLASS_SHADOW_PX

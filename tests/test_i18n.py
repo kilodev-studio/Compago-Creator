@@ -1,4 +1,4 @@
-"""Phase 39: languages. German is the source; the other languages are lookup tables."""
+"""Languages. German is the source; the other languages are lookup tables."""
 
 import ast
 import os
@@ -25,7 +25,7 @@ def _fields(text):
 
 def _wrapped_literals():
     """Every tr("…") literal in the code: (file, line, text)."""
-    for path in ROOT.rglob("*.py"):                          # v0.59.2: YouTube-Studio (creator/) is checked too
+    for path in ROOT.rglob("*.py"):                          # YouTube-Studio (creator/) is checked too
         tree = ast.parse(path.read_text(encoding="utf-8-sig"))
         for node in ast.walk(tree):
             if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "tr"

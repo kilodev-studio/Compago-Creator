@@ -1,4 +1,4 @@
-"""Phase 25: Home as a customizable dashboard (checklist part 1)."""
+"""Home as a customizable dashboard (checklist part 1)."""
 
 import os
 import tempfile
@@ -63,7 +63,7 @@ class BoardTest(unittest.TestCase):
         profile_store.save_profile("Sam", "Kreativ", "Test", self.db)
         # the board mechanics are tested on the classic view (Home before Phase 34)
         settings_store.set(KEY, {"active": 0, "boards": [rules.new_board("Standard", "Klassisch")]}, self.db)
-        settings_store.set("dashboards_phase55", True, self.db)   # Phase 55: no Creator view here
+        settings_store.set("dashboards_phase55", True, self.db)   # No Creator view here
         settings_store.set(UPGRADED_KEY, True, self.db)
         self.open()
 
@@ -118,7 +118,7 @@ class BoardTest(unittest.TestCase):
         self.assertEqual(self.types(), expected + ["system"])
         self.assertTrue(self.board.board["widgets"][0]["tall"])
         self.board.reset_board()
-        self.assertEqual(self.types()[0], "next_up")       # the new standard (Phase 34)
+        self.assertEqual(self.types()[0], "next_up")       # the new standard
 
     def test_drop_event_reorders(self):
         ids = [w["id"] for w in self.board.board["widgets"]]
@@ -239,7 +239,7 @@ class BoardTest(unittest.TestCase):
         self.window.close()
         app.processEvents()
         settings_store.set(KEY, {"boards": "kaputt"}, self.db)
-        settings_store.set("dashboards_phase55", True, self.db)   # Phase 55: no Creator view here
+        settings_store.set("dashboards_phase55", True, self.db)   # No Creator view here
         self.open()
         self.assertEqual(self.types()[0], "hero")                    # Phase 55/58: the default starts with "Creator"
 

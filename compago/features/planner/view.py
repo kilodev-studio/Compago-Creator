@@ -1,4 +1,4 @@
-"""Content-Planer (Phase 55): every post for every platform, from the idea to online.
+"""Content-Planer: every post for every platform, from the idea to online.
 
 Two views of the same posts: the board (one column per status) and the schedule (by date:
 overdue, today, this week, later, without a date). A post is edited in one dialog that checks the
@@ -94,7 +94,7 @@ class PostCard(QFrame):
 
 
 class StatusColumn(GlassFrame):
-    """One stage of the board. v0.68 "Charakter": a lane, not a tub – no surface of its own, only a
+    """One stage of the board: a lane, not a tub – no surface of its own, only a
     hairline under its name and a faint rule on the right, like the bins of an editing program. The
     posts are the only surfaces on the board."""
 
@@ -215,7 +215,7 @@ class PostDialog(FormDialog):
             save.setEnabled(bool(self.title.text().strip()))
 
     def suggest_time(self, now=None):
-        """Phase 60: fill in the next good date and time for the chosen platform."""
+        """Fill in the next good date and time for the chosen platform."""
         result = best_time.for_platform(self._db, self.platform.currentData())
         best = result.get("best")
         if not best:
@@ -276,17 +276,17 @@ class PlannerView(FeaturePage):
         bar.addWidget(self.new_button)
         self.body.addLayout(bar)
 
-        # v0.68 "Charakter": the Takt – the same week track as on Home, so the week looks the same
+        # The same week track as on Home, so the week looks the same
         # wherever it appears
-        from ...ui.widgets.charts import TaktTrack
-        takt_row = QHBoxLayout()
-        takt_row.setSpacing(16)
-        self.takt_stamp = label("", "taktStamp")
-        self.takt_stamp.setFixedWidth(64)
-        takt_row.addWidget(self.takt_stamp, 0, Qt.AlignTop)
-        self.takt = TaktTrack(compact=True)
-        takt_row.addWidget(self.takt, 1)
-        self.body.addLayout(takt_row)
+        from ...ui.widgets.charts import WeekTrack
+        week_row = QHBoxLayout()
+        week_row.setSpacing(16)
+        self.week_stamp = label("", "weekStamp")
+        self.week_stamp.setFixedWidth(64)
+        week_row.addWidget(self.week_stamp, 0, Qt.AlignTop)
+        self.week_track = WeekTrack(compact=True)
+        week_row.addWidget(self.week_track, 1)
+        self.body.addLayout(week_row)
 
         self.stack = QStackedWidget()
         board = QWidget()
@@ -319,18 +319,18 @@ class PlannerView(FeaturePage):
             col.count_label.setText(str(len(groups[key])))
         self._fill_schedule(posts)
         stats = post_store.week_stats(self._db)
-        self._fill_takt()
+        self._fill_week()
         self.info_label.setText(tr("{n} Beiträge · diese Woche {w} geplant", n=len(posts), w=stats["planned"]))
 
-    def _fill_takt(self):
+    def _fill_week(self):
         from datetime import datetime
         from ...core import dates
         today = date.today()
         monday = today - timedelta(days=today.weekday())
         days = post_store.week_track(self._db, today, platform=self.platform_filter)
         now = datetime.now()
-        self.takt_stamp.setText(tr("KW {kw}").format(kw=today.isocalendar()[1]))
-        self.takt.set_week(days, today.weekday(), now.hour * 60 + now.minute,
+        self.week_stamp.setText(tr("KW {kw}").format(kw=today.isocalendar()[1]))
+        self.week_track.set_week(days, today.weekday(), now.hour * 60 + now.minute,
                            [f"{dates.WEEKDAYS_SHORT[i]} {(monday + timedelta(days=i)).day:02d}" for i in range(7)])
 
     def _card(self, post, show_status=False):

@@ -1,4 +1,4 @@
-"""Phase 55: Content-Planer page."""
+"""Content-Planer page."""
 
 import os
 import tempfile

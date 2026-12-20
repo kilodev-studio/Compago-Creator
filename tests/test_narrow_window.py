@@ -1,4 +1,4 @@
-"""v0.67.1: pages fit a window snapped to a third of a Full-HD screen (640 px wide)."""
+"""Pages fit a window snapped to a third of a Full-HD screen (640 px wide)."""
 
 import os
 import unittest

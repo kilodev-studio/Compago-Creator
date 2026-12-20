@@ -1,4 +1,4 @@
-"""Phase 10: Focus Mode (rules, store, page, shell integration)."""
+"""Focus Mode (rules, store, page, shell integration)."""
 
 import os
 import tempfile

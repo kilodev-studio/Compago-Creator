@@ -1,4 +1,4 @@
-"""v0.59.2: the YouTube-Studio page speaks the app language (Sam's app runs in English and the
+"""The YouTube-Studio page speaks the app language (Sam's app runs in English and the
 page was still all German)."""
 
 import importlib

@@ -425,7 +425,7 @@ TEXTS = {
     "Guten Tag": ("Good afternoon", "Buenas tardes", "Bonjour", "Buon pomeriggio", "Boa tarde", "İyi günler"),
     "Guten Abend": ("Good evening", "Buenas noches", "Bonsoir", "Buonasera", "Boa noite", "İyi akşamlar"),
     "Klicken oder Esc zum Schließen": ("Click or Esc to close", "Haz clic o Esc para cerrar", "Clic ou Échap pour fermer", "Clic o Esc per chiudere", "Clique ou Esc para fechar", "Kapatmak için tıkla veya Esc"),
-    # --- first start (v0.64.2)
+    # --- first start
     "Richte dein Studio ein": ("Set up your studio", "Configura tu estudio", "Configure ton studio", "Configura il tuo studio", "Configure seu estúdio", "Stüdyonu kur"),
     "Ein Name reicht. Alles andere kannst du später ändern.": ("A name is enough. You can change everything else later.", "Basta con un nombre. Todo lo demás lo puedes cambiar después.", "Un nom suffit. Tu pourras modifier tout le reste plus tard.", "Basta un nome. Tutto il resto puoi cambiarlo dopo.", "Um nome basta. Todo o resto você pode mudar depois.", "Bir isim yeterli. Geri kalan her şeyi sonra değiştirebilirsin."),
     "Schritt {n} von {total}": ("Step {n} of {total}", "Paso {n} de {total}", "Étape {n} sur {total}", "Passo {n} di {total}", "Passo {n} de {total}", "Adım {n} / {total}"),
@@ -441,7 +441,7 @@ TEXTS = {
     "+{n} in den letzten 30 Tagen": ("+{n} in the last 30 days", "+{n} en los últimos 30 días", "+{n} ces 30 derniers jours", "+{n} negli ultimi 30 giorni", "+{n} nos últimos 30 dias", "Son 30 günde +{n}"),
     "Beiträge geplant": ("posts planned", "publicaciones planificadas", "publications prévues", "post pianificati", "posts planejados", "gönderi planlandı"),
     "Gesamt": ("Total", "Total", "Total", "Totale", "Total", "Toplam"),
-    # v0.67.14: Fehler oder Idee? (Settings → About)
+    # Fehler oder Idee? (Settings → About)
     "Fehler oder Idee?": ("Bug or idea?", "¿Un error o una idea?", "Un bug ou une idée ?", "Un bug o un'idea?",
                           "Um erro ou uma ideia?", "Hata mı, fikir mi?"),
     "Sag uns, was hakt oder was fehlt. Es öffnet sich GitHub, Version und System sind schon eingetragen.": (

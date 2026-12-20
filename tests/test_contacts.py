@@ -1,4 +1,4 @@
-"""Phase 20: Personal CRM (store, reminders, page)."""
+"""Personal CRM (store, reminders, page)."""
 
 import os
 import tempfile

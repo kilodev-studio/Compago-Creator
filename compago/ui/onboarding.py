@@ -39,7 +39,7 @@ TOTAL_STEPS = 3                  # occupation, goals, summary
 def _label(text, name, wrap=False):
     label = QLabel(text)
     label.setObjectName(name)
-    label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)      # v0.64.2: a left-aligned column
+    label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)      # A left-aligned column
     label.setWordWrap(wrap)
     return label
 
@@ -138,9 +138,9 @@ class OnboardingFlow(QWidget):
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
-        # Phase 40: the language comes first, so everything after it (and the starter
+        # The language comes first, so everything after it (and the starter
         # workspaces) is in that language. Texts load at start, hence the restart.
-        # v0.64.2: the box itself sits bottom left on the start page (main_window places it).
+        # The box itself sits bottom left on the start page (main_window places it).
         self.language_box = QComboBox()
         for code, name in i18n.LANGUAGES.items():
             self.language_box.addItem(name, code)

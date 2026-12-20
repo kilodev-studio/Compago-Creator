@@ -1,4 +1,4 @@
-"""Posts of the Content-Planer (Phase 55): one piece of content for one platform.
+"""Posts of the Content-Planer: one piece of content for one platform.
 
 A post moves idea → script → production → editing → scheduled → published and can carry a date,
 a time, the caption, hashtags, the link once it is online and a project. Nothing is sent to any
@@ -134,7 +134,7 @@ def week_stats(db_path=None, today=None):
 
 
 def week_track(db_path=None, today=None, platform=None):
-    """v0.68 "Takt": this week's posts per day, Monday first – 7 lists of (status, title, time).
+    """This week's posts per day, Monday first – 7 lists of (status, title, time).
     status is "published" or "planned" (everything not yet out counts as planned)."""
     today = today or date.today()
     monday = today - timedelta(days=today.weekday())

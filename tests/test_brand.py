@@ -1,4 +1,4 @@
-"""Phase 35: the Compago mark (from Sam's Figma logo) and where it appears."""
+"""The Compago mark (from Sam's Figma logo) and where it appears."""
 
 import os
 import tempfile

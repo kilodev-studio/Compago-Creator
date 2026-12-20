@@ -1,4 +1,4 @@
-"""Phase 41: build a clean Compago package to send to someone else.
+"""Build a clean Compago package to send to someone else.
 
     python tools/make_release.py            -> dist/Compago-Creator-v0.45.0-beta.zip (version from compago/__init__.py)
 
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from compago import version_label, version_tag  # noqa: E402
 INCLUDE = ["main.py", "requirements.txt", "compago"]
-SKIP_DIRS = {"__pycache__", ".git", ".venv", "venv", "dist"}           # Phase 55: creator ships again (YouTube-Studio)
+SKIP_DIRS = {"__pycache__", ".git", ".venv", "venv", "dist"}           # Creator ships again (YouTube-Studio)
 SKIP_FILES = ["*.pyc", "*.pyo", "*.db", "*.db-*", "*.sqlite*", "*.log", "*.bak", ".env", "*.env", "*.key",
               "*.pem", "secrets*", "token*", "*.tmp", ".DS_Store", "Thumbs.db", "desktop.ini"]
 TOP = "Compago"

@@ -1,4 +1,4 @@
-"""Phase 19: Decision Log + Research Center (store + pages)."""
+"""Decision Log + Research Center (store + pages)."""
 
 import os
 import tempfile

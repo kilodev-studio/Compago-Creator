@@ -1,4 +1,4 @@
-"""Smooth scrolling everywhere (Phase 37, user wish: "das Scrollen ist irgendwie doof").
+"""Smooth scrolling everywhere.
 
 Qt jumps a whole wheel step (3 lines) at once. Here a wheel step only moves a *target*;
 the scroll bar glides towards it on the shared frame clock (monitor refresh rate,

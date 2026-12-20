@@ -1,4 +1,4 @@
-"""Phase 31: YouTube connection against a local fake Google (never the real one)."""
+"""YouTube connection against a local fake Google (never the real one)."""
 
 import json
 import os
@@ -92,7 +92,7 @@ class ConnectTest(_Connected):
         self.assertAlmostEqual(t["engagement"], (8 + 2 + 1) * 28 / t["views"] * 100)
         self.assertEqual(len(store.ranking(channel_id, str(start), str(end), self.db)), 60)
         self.assertNotIn(b"refresh-1", secrets.path(self.db).read_bytes())
-        # Phase 55: the sync also writes today's channel numbers into Analytics
+        # The sync also writes today's channel numbers into Analytics
         rows = stats_store.history("youtube", self.db)
         self.assertEqual([(r["day"], r["followers"], r["views"], r["note"]) for r in rows],
                          [(TODAY.isoformat(), 1234, 98765, "YouTube-Sync")])
@@ -179,7 +179,7 @@ if __name__ == "__main__":
 
 
 class TokenErrorTest(unittest.TestCase):
-    """v0.63.1: Google answers 401 for a wrong client secret too – that is not an expired sign-in."""
+    """Google answers 401 for a wrong client secret too – that is not an expired sign-in."""
 
     def answer(self, status, payload):
         import http.server, threading
@@ -215,8 +215,7 @@ class TokenErrorTest(unittest.TestCase):
 
 
 class FailedFirstSyncTest(_Connected):
-    """v0.65.3 (developer: "bei analytics steht alles connected bei youtube studio steht aber" Nicht
-    verbunden): both pages read youtube.state(); a failed first sync is shown, kept and not repeated
+    """Both pages read youtube.state(); a failed first sync is shown, kept and not repeated
     at once."""
 
     def _fail_reports(self):
@@ -263,7 +262,7 @@ class FailedFirstSyncTest(_Connected):
 
 
 class TotalViewsTest(_Connected):
-    """v0.69.1 (developer: "die zahlen stimmen irgendwie nie über ein"): the head showed YouTube's public
+    """The head showed YouTube's public
     counter (6018) while "Letzte 28 Tage" added up Analytics days (6604). Both now come from Analytics."""
 
     def test_total_comes_from_analytics_since_the_first_day(self):

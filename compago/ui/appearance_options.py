@@ -51,7 +51,7 @@ OPTIONS = [
     _s("glas", "highlight", tr("Lichtkante"), 1.0, 0, 3), _s("glas", "shadow", tr("Schatten"), 1.0, 0, 3),
     _s("glas", "radius", tr("Ecken der Karten"), 22, 4, 36, False),
     _s("glas", "button_radius", tr("Ecken der Knöpfe"), 1.0, 0.2, 1.0),
-    # Phase 53 (developer: "give it round edges"): one factor for every corner, 100 % = the old look
+    # One factor for every corner, 100 % = the old look
     _s("glas", "round", tr("Rundung aller Ecken"), 1.35, 0.5, 2.0),
 
     Option("hintergrund", "wallpaper", tr("Bild"), "image", "", tip=tr("Die Datei bleibt, wo sie ist")),

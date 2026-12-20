@@ -1,6 +1,6 @@
-"""Aufnahme-Wächter (Phase 49): watch the PC while a recording program runs.
+"""Aufnahme-Wächter: watch the PC while a recording program runs.
 
-Developer, 05.12.2026: "Aufnahme-Wächter … baue das ein" – warn when too little space is free
+Warns when too little space is free
 for the recording or the graphics card gets too hot.
 
 OBS does not tell other programs whether it is recording without an extra connection

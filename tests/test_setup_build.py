@@ -1,4 +1,4 @@
-"""Phase 51: pieces of the Setup build that do not need PyInstaller or Inno Setup."""
+"""Pieces of the Setup build that do not need PyInstaller or Inno Setup."""
 
 import struct
 import sys
@@ -37,10 +37,10 @@ class SetupBuildTest(unittest.TestCase):
         self.assertIn("ExpandConstant('{app}')", iss)                    # removes only its own autostart
         self.assertNotIn("reg.exe", iss)
         spec = (ROOT / "tools" / "compago.spec").read_text(encoding="utf-8")
-        self.assertNotIn("compago.features.creator", spec)                  # v0.59.1: YouTube-Studio ships
+        self.assertNotIn("compago.features.creator", spec)                  # YouTube-Studio ships
 
     def test_every_page_module_goes_into_the_setup(self):
-        """v0.59.1: each page the rail can open must be importable in the packed app (not excluded)."""
+        """Each page the rail can open must be importable in the packed app (not excluded)."""
         import ast
         spec = (ROOT / "tools" / "compago.spec").read_text(encoding="utf-8")
         excluded = ast.literal_eval(spec.split("excludes=")[1].split("]")[0] + "]")

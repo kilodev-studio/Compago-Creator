@@ -1,4 +1,4 @@
-"""Phase 4: global search in the command bar and the Heute/Projekte cards on Home."""
+"""Global search in the command bar and the Heute/Projekte cards on Home."""
 
 import os
 import tempfile
@@ -26,7 +26,7 @@ def classic_home(db):
     from compago.storage import settings_store
     board = {"name": "Standard", "widgets": [dashboard.widget("tasks", 6, 1), dashboard.widget("projects", 6, 2)]}
     settings_store.set("dashboards", {"active": 0, "boards": [board]}, db)
-    settings_store.set("dashboards_phase55", True, db)   # Phase 55: no Creator view here
+    settings_store.set("dashboards_phase55", True, db)   # No Creator view here
     settings_store.set("dashboards_phase34", True, db)
 TODAY = date.today().isoformat()
 

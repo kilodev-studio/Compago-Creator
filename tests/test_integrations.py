@@ -1,4 +1,4 @@
-"""Phase 55: Integrationen page - profiles per platform, honest status, YouTube entry."""
+"""Integrationen page - profiles per platform, honest status, YouTube entry."""
 
 import os
 import tempfile
@@ -53,7 +53,7 @@ class IntegrationsTest(unittest.TestCase):
         self.assertEqual(self.page.info_label.text(), "1 von 9 eingerichtet")
 
     def test_typing_then_clicking_open_works_like_a_person_does(self):
-        """Sam (06.12.2026, "this doesnt work"): type a name, click "Profil öffnen" at once."""
+        """Type a name, click "Profil öffnen" at once."""
         self.page.resize(1300, 700)
         self.page.show()
         card = self.page.cards["instagram"]

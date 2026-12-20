@@ -60,8 +60,8 @@ ERROR_HEX = "#FF5A5F"       # empty-field flash
 # the Compago wordmark: IBM Plex Mono Medium in Figma; Windows fallbacks if it is not installed
 BRAND_FAMILY = '"IBM Plex Mono", "Cascadia Mono", "JetBrains Mono", Consolas, monospace'
 MONO_FAMILY = (f'"{opt("mono")}", ' if opt("mono") else '') + '"Geist Mono", "JetBrains Mono", Consolas, monospace'
-TALLY_HEX = "#FF453A"            # v0.68: the red tally light – "now" (playhead, today in the calendar)
-MONO = "Geist Mono"                 # v0.68: the timecode voice (dates, times, counts), bundled
+TALLY_HEX = "#FF453A"            # The red tally light – "now" (playhead, today in the calendar)
+MONO = "Geist Mono"                 # The timecode voice (dates, times, counts), bundled
 
 # Glass in the stylesheet (controls): translucent white on top of a glass panel
 _BTN, _HOV = _rgb(opt("button") or "#FFFFFF"), _rgb(opt("hover") or "#FFFFFF")
@@ -82,7 +82,7 @@ TOOLTIP_LINE = _T.get("tooltip_line", "#3A3A40")
 BG = QColor(BG_HEX)
 BASE = BG
 PANEL = QColor(PANEL_HEX)
-# v0.66.0 (P4): content cards are matte – the panel colour, under the style's faint tint (on the
+# Content cards are matte – the panel colour, under the style's faint tint (on the
 # dark styles that gives about #262628, the surface every contrast check here is made against)
 MATTE = QColor(PANEL_HEX)
 TEXT = QColor(TEXT_HEX)
@@ -100,7 +100,7 @@ def with_alpha(color, alpha):
     return c
 
 
-# Phase 54 (developer: "add an grey/white design choice too"): a light base turns every faint
+# A light base turns every faint
 # white line and hover (made for dark glass) into a faint dark one
 LIGHT = QColor(BG_HEX).lightnessF() > 0.5
 INK_RGB = (22, 24, 28)
@@ -129,7 +129,7 @@ if _T.get("blobs"):                 # a preset's own scene: "#RRGGBB:alpha" or "
                                  int(c.split(":")[1])) for c in _T["blobs"]]
 BACKDROP_ANIMATED = bool(_T.get("animated", True))   # off: a still scene (less CPU, calmer)
 REDUCED_MOTION = bool(_T.get("reduced_motion", False))
-BACKDROP_FPS = 8                    # feature pages (Phase 33: they drift too; measured ~8–10 % CPU)
+BACKDROP_FPS = 8                    # feature pages
 BACKDROP_FPS_HOME = 12
 BACKDROP_FPS_START = 20             # start and lock screen: one card – smooth, measured ~15 % CPU at 1600×960
                                     # that 5 frames/s look smooth – and each frame repaints
@@ -139,18 +139,18 @@ BACKDROP_DOT_SPACING = 26                  # blurred away behind it (frosted eff
 BLUR_FACTOR = int(_T.get("blur", 10))  # blur: render at 1/10 size, scale up smoothly
 
 # --- Glass panels (ui/glass.py) --------------------------------------------
-ROUND = float(opt("round"))                     # Phase 53: rounder corners everywhere
+ROUND = float(opt("round"))                     # Rounder corners everywhere
 # the card slider is an exact pixel value; left at its default, the cards follow the rounding.
-# v0.66.0 (P5): medium – cards 22 px, the window 16 px (was 30 and 22)
+# Medium – cards 22 px, the window 16 px (was 30 and 22)
 CARD_RADIUS_BASE, WINDOW_RADIUS_BASE = 16, 12
 GLASS_RADIUS = opt("radius") if opt("radius") != _options.DEFAULTS["radius"] else round(CARD_RADIUS_BASE * ROUND)
 # Matt-Glas: the window lets the desktop shimmer through (only where Windows can blur it,
 # see titlebar.see_through_supported; MainWindow decides once at start)
-# Windows "Transparenzeffekte" off (v0.66.0, P4): the glass turns milky like the system's own
+# Windows "Transparenzeffekte" off: the glass turns milky like the system's own
 from ..system import desktop as _desktop
 SYSTEM_TRANSPARENCY = _desktop.transparency_enabled()
 SEE_THROUGH = bool(_T.get("see_through", False)) and SYSTEM_TRANSPARENCY
-# Phase 53c (developer: "bitte runde die software an sich"): the window itself, much rounder
+# The window itself, much rounder
 # than the small Windows 11 corner (8 px). 0 = square (the user wants sharp corners).
 WINDOW_RADIUS = round(WINDOW_RADIUS_BASE * ROUND) if ROUND >= 1.0 else 0
 SEE_THROUGH_ALPHA = 150                         # how much of the own dark base stays
@@ -177,7 +177,7 @@ MOTION_SPEED, MOTION_AMOUNT = opt("speed"), opt("amount")
 GRAPH_COLORS = {k: opt(f"graph_{k}") for k in ("note", "project", "task") if opt(f"graph_{k}")}
 GRAPH_EDGE_HEX = opt("graph_edge") or "#FFFFFF"
 
-# --- Type scale (v0.66.0, Apple-Design-Recherche P1) ---------------------------------------
+# --- Type scale ---------------------------------------
 # Named sizes modelled on Apple's text styles, in pixels for Windows (Windows text looks smaller
 # than macOS points at 100 %). Every font size in the stylesheet and in QPainter code comes from
 # here. New hierarchy only through the weight ("emphasized"), never through a new size. Nothing is
@@ -220,7 +220,7 @@ def style_for(size):
 
 # --- Tracking (P1): letter spacing by size -------------------------------------------------
 # Geist has no optical size axis, so small text is opened up and big text tightened by hand.
-# v0.68 (Senior-Designer-Handbuch, Kap. 8): never negative up to 14 px. The SF-Pro values we had
+# Never negative up to 14 px. The SF-Pro values we had
 # (13 px -0.08, 14 px -0.15) made running text muddy under ClearType; tightening starts at 16 px.
 # Values in pixels (QFont.AbsoluteSpacing); sizes between two points are interpolated.
 TRACKING = ((11, 0.1), (12, 0.05), (14, 0.0), (16, -0.1), (19, -0.25), (24, -0.4),
@@ -332,7 +332,7 @@ QLabel#status {{
     font-weight: 600;
     color: {ACCENT_HEX};
 }}
-/* ===== first start (v0.64.2): dot field left, a plain column right ===== */
+/* ===== first start: dot field left, a plain column right ===== */
 QWidget#startPage {{
     background: {BG_HEX};
 }}
@@ -365,7 +365,7 @@ QLabel#fieldLabel {{
     font-weight: 500;
     color: {TEXT_HEX};
 }}
-QWidget#startPanel QLineEdit, QWidget#startPanel QPlainTextEdit {{   /* v0.64.4 unslop: controls radius 10, 44 tall */
+QWidget#startPanel QLineEdit, QWidget#startPanel QPlainTextEdit {{   /* controls radius 10, 44 tall */
     background: rgba(255, 255, 255, 9);
     border: 1px solid rgba(255, 255, 255, 18);
     border-radius: 12px;
@@ -524,9 +524,9 @@ QPushButton#railButton {{
     font-weight: 400;
     color: {MUTED_HEX};
 }}
-QPushButton#railButton[wide="true"] {{    /* v0.65.6: icon and name, like the Finder sidebar */
+QPushButton#railButton[wide="true"] {{    /* icon and name, like the Finder sidebar */
     text-align: left;
-    padding-left: 9px;                      /* v0.67.8: measured: the icon lands on its narrow pixel */
+    padding-left: 9px;                      /* measured: the icon lands on its narrow pixel */
     font-size: {px("callout")}px;
     color: {TEXT_HEX};
 }}
@@ -548,7 +548,7 @@ QPushButton#railToggle {{
 QPushButton#railToggle:hover {{
     background: rgba(255, 255, 255, 14);
 }}
-QPushButton#railButton:hover {{          /* v0.67.11: the rail paints its own soft hover capsule */
+QPushButton#railButton:hover {{          /* the rail paints its own soft hover capsule */
     background: transparent;
 }}
 QPushButton#railButton:checked {{        /* the lit pill behind it is painted by the rail (it glides) */
@@ -588,7 +588,7 @@ QLabel#lockDate {{
     font-size: {px("body")}px;
     color: {MUTED_HEX};
 }}
-QLabel#brandTagline {{              /* v0.64.0: "The app grows with you" */
+QLabel#brandTagline {{              /* "The app grows with you" */
     font-size: {px("body")}px;
     color: {MUTED_HEX};
 }}
@@ -620,7 +620,7 @@ QLabel#dim {{
     font-size: {px("callout")}px;
     color: {DIM_HEX};
 }}
-QLabel#versionTag {{               /* v0.54.2: the version, small, bottom right of the window */
+QLabel#versionTag {{               /* the version, small, bottom right of the window */
     font-size: {px("caption")}px;
     color: {DIM_HEX};
     background: transparent;
@@ -649,7 +649,7 @@ QLabel#stageTitle {{
     font-weight: 500;
     color: {TEXT_HEX};
 }}
-QLabel#stageCount {{                  /* v0.68: counts in the timecode voice */
+QLabel#stageCount {{                  /* counts in the timecode voice */
     font-family: {MONO_FAMILY};
     font-size: {px("subhead")}px;
     color: {TINY_HEX};
@@ -808,7 +808,7 @@ QMessageBox QPushButton, QInputDialog QPushButton {{
     border-radius: 16px;
     font-size: {px("callout")}px;
 }}
-/* v0.66.0 (P4): one accent button per view – in a message box only the default answer is
+/* one accent button per view – in a message box only the default answer is
    the accent, "Nein" / "Abbrechen" are calm glass */
 QMessageBox QPushButton:!default, QInputDialog QPushButton:!default {{
     background: {GLASS_CTRL};
@@ -889,7 +889,7 @@ QLabel#bigQuestion {{
     font-weight: 500;
 }}
 
-QLabel#wsIcon {{                       /* v0.68: a plain tile, the symbol carries the colour */
+QLabel#wsIcon {{                       /* a plain tile, the symbol carries the colour */
     background: rgba(255, 255, 255, 10);
     border: none;
     border-radius: 14px;
@@ -941,7 +941,7 @@ QLabel#wsActive {{
     font-size: {px("subhead")}px;
     color: {MUTED_HEX};
 }}
-QPushButton#wsStart {{                  /* v0.68: quiet – four loud buttons in a row had no leader */
+QPushButton#wsStart {{                  /* quiet – four loud buttons in a row had no leader */
     background: transparent;
     border: 1px solid {GLASS_DIVIDER};
     border-radius: 12px;
@@ -973,7 +973,7 @@ QPushButton#moreButton:hover {{
     color: {TEXT_HEX};
     background: {GLASS_CTRL_HOVER};
 }}
-QPushButton#newWorkspace {{            /* v0.64.1: solid hairline – Qt draws a dashed one square under a round fill */
+QPushButton#newWorkspace {{            /* solid hairline – Qt draws a dashed one square under a round fill */
     background: rgba(255, 255, 255, 6);
     border: 1px solid rgba(255, 255, 255, 22);
     border-radius: {min(GLASS_RADIUS, 31)}px;
@@ -987,7 +987,7 @@ QPushButton#newWorkspace:hover {{
     color: {TEXT_HEX};
 }}
 
-/* ===================== Einstellungen (Phase 38) ===================== */
+/* ===================== Einstellungen ===================== */
 QPushButton#settingsNav {{               /* the sections on the left */
     background: transparent;
     border: 1px solid transparent;
@@ -1031,7 +1031,7 @@ QLabel#sectionLabel {{
     font-weight: 600;
     color: {TEXT_HEX};
 }}
-QPushButton#stepRow {{                 /* v0.65.1: "Erste Schritte" as a list, not a wall of pills */
+QPushButton#stepRow {{                 /* "Erste Schritte" as a list, not a wall of pills */
     background: transparent;
     border: none;
     border-radius: 10px;
@@ -1080,7 +1080,7 @@ QFrame#divider {{
 }}
 
 /* startup greeting card (floating glass, painted by ui/glass.py) */
-QLabel#greetingMeta {{                 /* v0.65.1: no tracking, normal case */
+QLabel#greetingMeta {{                 /* no tracking, normal case */
     font-size: {px("subhead")}px;
     font-weight: 600;
     color: {LABEL_HEX};
@@ -1205,7 +1205,7 @@ QLabel#rowMeta {{
     font-size: {px("subhead")}px;
     color: {MUTED_HEX};
 }}
-QLabel#chatUser {{                    /* v0.63 KI-Chat: what the creator wrote */
+QLabel#chatUser {{                    /* what the creator wrote */
     font-size: {px("callout")}px;
     padding: 6px 2px 0 60px;
 }}
@@ -1251,7 +1251,7 @@ QProgressBar {{
     text-align: center;
     color: transparent;
 }}
-QProgressBar::chunk {{                 /* v0.65.1: a bar that brightens toward its end */
+QProgressBar::chunk {{                 /* a bar that brightens toward its end */
     background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 rgba({ACCENT_RGB}, 150), stop:1 {BRIGHT_HEX});
     border-radius: 3px;
 }}
@@ -1355,23 +1355,23 @@ QLabel#calWeekday {{
     color: {TINY_HEX};
     padding-bottom: 2px;
 }}
-QLabel#taktStamp {{                    /* v0.68 Takt: the timecode voice */
+QLabel#weekStamp {{                    /* the timecode voice */
     font-family: {MONO_FAMILY};
     font-size: {px("subhead")}px;
     color: {TINY_HEX};
 }}
-QLabel#taktFigure {{
+QLabel#weekFigure {{
     font-size: {px("display")}px;
     font-weight: 400;
     letter-spacing: {tracking(px("display"))}px;
     color: {TEXT_HEX};
 }}
-QLabel#taktUnit {{
+QLabel#weekUnit {{
     font-size: {px("body")}px;
     color: {MUTED_HEX};
     padding-bottom: 6px;
 }}
-QLabel#taktLine {{
+QLabel#weekLine {{
     font-size: {px("body")}px;
     color: {MUTED_HEX};
 }}
@@ -1385,13 +1385,13 @@ QFrame#dayCell {{
 QFrame#dayCell[other="true"] {{
     background: transparent;
 }}
-QFrame#dayCell[today="true"] {{         /* v0.65.3: the red circle marks today, the cell stays calm */
+QFrame#dayCell[today="true"] {{         /* the red circle marks today, the cell stays calm */
     background: rgba(255, 255, 255, 14);
 }}
 QFrame#dayCell[selected="true"] {{
     background: rgba(255, 255, 255, 22);
 }}
-QLabel#emptyTitle {{                   /* v0.65.3: an empty list, Apple style */
+QLabel#emptyTitle {{                   /* an empty list, Apple style */
     font-size: {px("title3")}px;
     font-weight: 600;
     color: {TEXT_HEX};
@@ -1402,7 +1402,7 @@ QLabel#emptyText {{
     color: {MUTED_HEX};
     background: transparent;
 }}
-QLabel#dayNumber[today="true"] {{      /* v0.65.3: Apple Calendar's red circle */
+QLabel#dayNumber[today="true"] {{      /* Apple Calendar's red circle */
     background: #FF453A;
     color: #FFFFFF;
     border-radius: 12px;
@@ -1605,7 +1605,7 @@ if not opt("letter"):
     STYLESHEET = re.sub(r"([^{}]+)\{([^}]*)\}", _track_block, STYLESHEET)
 
 # --- pixel fonts (Monocraft): every size on the font's pixel grid ----------------------------
-# v0.63.2: Monocraft at 13 px or 20 px looked smeared and uneven – its pixels fell between the
+# Monocraft at 13 px or 20 px looked smeared and uneven – its pixels fell between the
 # screen's pixels. Sizes now snap to the grid (9, 18, 27 … px at 100 %), letter spacing becomes
 # whole pixels. Rules that set another family (wordmark, code font) keep their sizes.
 PIXEL_GRID = _fonts.grid(opt("font"))

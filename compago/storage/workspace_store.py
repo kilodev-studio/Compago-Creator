@@ -10,7 +10,7 @@ from compago.i18n import tr
 
 from .database import connect, now
 
-# Phase 40: the very first workspaces fit what the user said they do ("Was machst du?").
+# The very first workspaces fit what the user said they do ("Was machst du?").
 # The names are German keys; they are stored in the language chosen at the first start.
 STARTER_SETS = {
     "schule": ["Lernen", "Abgaben", "Recherche", "Fokus"],
@@ -149,7 +149,7 @@ def _refresh_subtitle(conn, workspace_id):
                  (subtitle_for(names), workspace_id))
 
 
-# --- work modes (Phase 34): a workspace can belong to a project, track time, start focus --------
+# --- work modes: a workspace can belong to a project, track time, start focus --------
 def set_link(workspace_id, project_id=None, track_time=True, focus_minutes=None, db_path=None):
     """Project (None = none), time tracking on/off, focus minutes (None/0 = no focus session)."""
     with closing(connect(db_path)) as conn, conn:

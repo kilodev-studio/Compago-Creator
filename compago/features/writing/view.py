@@ -1,6 +1,6 @@
-"""Werkzeuge (Phase 55/56): helpers for writing posts.
+"""Werkzeuge: helpers for writing posts.
 
-Phase 56 (07.12.2026, "yes lets connect AI in the tools tab to help the user"): the first chip is
+The first chip is
 the KI-Assistent – Claude writes titles, a description, a Shorts script, captions per platform and
 video ideas, with the creator's own Anthropic key (integrations/claude_ai.py). The other four tools
 stay local, plain rules and templates: Text-Check, Titel, Beschreibung, Hashtags.
@@ -187,7 +187,7 @@ class LocalAiDialog(FormDialog):
 
 
 class ToolsView(FeaturePage):
-    # v0.69.0: what the assistant did that only the window can do (focus timer, a page, a file);
+    # What the assistant did that only the window can do (focus timer, a page, a file);
     # the shell carries it out (ai_agent.Request)
     assistant_request = Signal(object)
 
@@ -231,7 +231,7 @@ class ToolsView(FeaturePage):
         self.stack.setCurrentWidget(self.pages[key])
         self.mode = key
 
-    # --- KI-Chat (v0.63): the assistant can look at everything; v0.69.0: with permission it acts ------
+    # --- KI-Chat: the assistant can look at everything; with permission it acts --------------
     CHAT_EXAMPLES = (tr("Was steht diese Woche an?"), tr("Wie entwickeln sich meine Zahlen?"),
                      tr("Starte 25 Minuten Fokus"))
     CHAT_EXAMPLE_READ = tr("Wie viel Fokus hatte ich diese Woche?")
@@ -411,7 +411,7 @@ class ToolsView(FeaturePage):
         QTimer.singleShot(0, bar, lambda: bar.setValue(bar.maximum()))
         return row
 
-    # --- KI-Assistent (Phase 56) -----------------------------------------------------------
+    # --- KI-Assistent -----------------------------------------------------------
     def _build_assistant(self, page):
         row = QHBoxLayout(page)
         row.setContentsMargins(0, 0, 0, 0)

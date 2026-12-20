@@ -157,7 +157,7 @@ class CreatorView(FeaturePage):
         """Google's page opens; Compago waits in the background for the answer."""
         if self._sign_in is not None:
             return self._sign_in
-        if self._job is not None:                    # v0.65.3: a running sync would swallow the sign-in's answer
+        if self._job is not None:                    # A running sync would swallow the sign-in's answer
             self._say(tr("Moment – gerade wird aktualisiert. Danach noch einmal versuchen."))
             return None
         try:
@@ -350,7 +350,7 @@ class CreatorView(FeaturePage):
 
     # ------------------------------------------------------------------ data
     def refresh(self):
-        now = youtube.state(self._db)                # the same answer Integrationen gets (v0.65.3)
+        now = youtube.state(self._db)                # the same answer Integrationen gets
         self.channel_id, self.channel = now["channel_id"], now["channel"]
         self.stack.setCurrentIndex(1 if self.channel_id else 0)
         if not self.channel_id:
@@ -386,7 +386,7 @@ class CreatorView(FeaturePage):
         self.avatar.setPixmap(pix) if pix else self.avatar.setText("")
         self.channel_name.setText(c["title"] or "–")
         subs = tr("verborgen") if c["hidden_subscribers"] else number(c["subscribers"])
-        # v0.69.1: the same count as the tiles below (Analytics); YouTube's public counter only as a hint
+        # The same count as the tiles below (Analytics); YouTube's public counter only as a hint
         total = youtube.total_views(self.channel_id, self._db)
         self.channel_meta.setText(
             f"{c['custom_url'] or ''}   ·   "

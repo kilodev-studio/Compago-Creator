@@ -1,7 +1,7 @@
-"""App symbols (v0.65.3): Phosphor Icons, bundled as SVG (MIT, compago/assets/symbols).
+"""App symbols: Phosphor Icons, bundled as SVG (MIT, compago/assets/symbols).
 
 Like SF Symbols on Apple systems: one consistent line style everywhere, and the filled version
-for the thing that is selected. Kilian (12.12.2026): "wie bei Apple".
+for the thing that is selected.
 """
 
 from pathlib import Path
@@ -19,7 +19,7 @@ FEATURES = {"home": "house", "ideas": "lightbulb", "planner": "kanban", "files":
             "quickstart": "lightning", "appearance": "palette", "history": "clock-counter-clockwise",
             "backup": "shield-check", "settings": "gear-six"}
 
-# v0.65.5: a workspace gets a symbol from what its name says (letter as before when nothing fits)
+# A workspace gets a symbol from what its name says (letter as before when nothing fits)
 WORKSPACE_WORDS = (("aufnahm", "video-camera"), ("record", "video-camera"), ("dreh", "video-camera"),
                    ("schnitt", "scissors"), ("edit", "scissors"), ("cut", "scissors"),
                    ("upload", "upload-simple"), ("hochlad", "upload-simple"), ("fokus", "target"),
@@ -93,7 +93,7 @@ def pixmap(name, px, color, filled=False):
 
 
 def empty_state(view, name, title, text=""):
-    """v0.65.3: an empty list shows a calm symbol, a title and one line (Apple's ContentUnavailableView)
+    """An empty list shows a calm symbol, a title and one line (Apple's ContentUnavailableView)
     instead of a big empty box. Follows the list's model by itself."""
     from PySide6.QtCore import QObject, QEvent, Qt
     from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget

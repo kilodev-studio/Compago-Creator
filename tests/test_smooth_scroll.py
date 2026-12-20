@@ -1,4 +1,4 @@
-"""Phase 37: smooth scrolling everywhere (ui/smooth_scroll.py, wired through ui/live.py)."""
+"""Smooth scrolling everywhere (ui/smooth_scroll.py, wired through ui/live.py)."""
 
 import os
 import time
@@ -26,7 +26,7 @@ def wheel(widget, notches=-1, modifiers=Qt.NoModifier):
 
 def run(seconds=0.6, limit=5.0):
     """Process events for at least `seconds`, then until every glide has finished.
-    v0.54.3: a fixed 0.6 s was flaky – on a busy machine (first font/style load) only one
+    A fixed 0.6 s was flaky – on a busy machine (first font/style load) only one
     frame got through and the bar stood at 8 px instead of 100. Wait on the result instead."""
     start = time.perf_counter()
     while True:

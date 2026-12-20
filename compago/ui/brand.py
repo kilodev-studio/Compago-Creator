@@ -1,4 +1,4 @@
-"""The Compago mark (Figma "Compago · Technisch und Salbeigrün", 03.12.2026).
+"""The Compago mark.
 
 Painted with QPainter from the exact Figma geometry in brand_shapes.py: the light link, the
 dark link and its sage dot raster (clipped to the dark link, as the Figma mask does). Sharp
@@ -27,7 +27,7 @@ from . import theme
 from compago import APP_NAME
 
 NAME = APP_NAME
-TAGLINE = "Die App wächst mit dir"           # v0.64.0, translated with tr() where it is shown
+TAGLINE = "Die App wächst mit dir"           # Translated with tr() where it is shown
 SAGE = shapes.LIGHT_COLOR                   # #D5E3BE – the Compago accent
 SAGE_BG = "#0B0E0B"                         # the Figma background
 # the mark's own box inside the Figma frame (both links together)

@@ -1,4 +1,4 @@
-"""Phase 22: backups, restore, health check, restart (checklist parts 15 and 16)."""
+"""Backups, restore, health check, restart (checklist parts 15 and 16)."""
 
 import os
 import sqlite3

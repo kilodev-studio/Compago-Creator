@@ -1,4 +1,4 @@
-"""v0.65: where secrets are kept on Linux and macOS (system key store, else a private file)."""
+"""Where secrets are kept on Linux and macOS (system key store, else a private file)."""
 
 import os
 import stat

@@ -9,7 +9,7 @@ import re
 from importlib import resources
 
 SLOTS = ("morning", "day", "evening")
-QUOTES_FILE = "compago_quotes_multilingual.json"     # Phase 43: 150 quotes × 7 languages
+QUOTES_FILE = "compago_quotes_multilingual.json"     # 150 quotes × 7 languages
 # language -> (open, close, inner open, inner close): the quotation marks each language uses
 MARKS = {"de": ("„", "“", "‚", "‘"), "en": ("“", "”", "‘", "’"), "es": ("«", "»", "“", "”"),
          "fr": ("« ", " »", "“", "”"), "it": ("«", "»", "“", "”"), "pt": ("“", "”", "‘", "’"),

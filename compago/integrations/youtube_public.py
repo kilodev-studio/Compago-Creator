@@ -1,4 +1,4 @@
-"""YouTube's public numbers with a plain API key (Phase 55, 06.12.2026).
+"""YouTube's public numbers with a plain API key.
 
 The developer entered his channel name and expected numbers ("im trying it doesnt work"). The full
 connection (youtube.py) needs an OAuth client and a consent screen. This is the short way:
@@ -83,7 +83,7 @@ def fetch(handle, key, request=_request):
 
 
 def fetch_uploads(uploads, key, request=_request, limit=50):
-    """v0.60: the latest uploads with publish time and public numbers – 2 requests (2 quota units).
+    """The latest uploads with publish time and public numbers – 2 requests (2 quota units).
     [{"id", "title", "published_at", "views", "likes", "comments"}]"""
     url = BASE + "playlistItems?" + urllib.parse.urlencode(
         {"part": "contentDetails", "playlistId": uploads, "maxResults": limit, "key": key})
@@ -135,7 +135,7 @@ def due(db_path=None, now=None):
     now = now if now is not None else time.time()
     last = settings_store.get(LAST, 0, db_path) or 0
     tried = settings_store.get(TRIED, 0, db_path) or 0
-    fresh_need = not settings_store.get(CHANNEL, None, db_path)     # v0.60: uploads never read yet
+    fresh_need = not settings_store.get(CHANNEL, None, db_path)     # Uploads never read yet
     return (now - last >= DAILY or fresh_need) and now - tried >= RETRY
 
 

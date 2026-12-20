@@ -2,7 +2,7 @@
 
 Windows: one value under HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run – the
 normal place for per-user autostart (also listed in Task Manager → Autostart).
-Linux (v0.65): a `compago.desktop` file in ~/.config/autostart – the freedesktop standard that
+Linux: a `compago.desktop` file in ~/.config/autostart – the freedesktop standard that
 GNOME, KDE, Xfce and Cinnamon read.
 No admin rights; turning it off removes the value/file again. Only the user's switch calls
 `set_enabled`.

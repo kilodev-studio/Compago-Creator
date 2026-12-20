@@ -1,4 +1,4 @@
-"""Best time to post (Phase 60, 08.12.2026 – the developer picked it from the list: "best time to post").
+"""Best time to post.
 
 Learns only from the creator's own numbers, nothing is guessed:
 - YouTube: the channel's latest uploads with their publish time and views (read with the public

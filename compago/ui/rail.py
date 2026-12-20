@@ -17,11 +17,11 @@ from compago import APP_NAME
 RAIL_WIDTH = 76
 CAPSULE_X = 10        # gap between the window edge and the glass capsule
 ICON_PX = 40          # drawn at 2x for sharpness, shown at 20 px
-WIDE_WIDTH = 232      # v0.65.6: the sidebar with names (like the Finder/Mail sidebar)
+WIDE_WIDTH = 232      # The sidebar with names (like the Finder/Mail sidebar)
 WIDE_MS = 260
-PEEK_DELAY_MS = 220   # v0.67.5: the mouse rests this long on the narrow rail before it opens
-HOVER_ALPHA = 20      # v0.67.11: the soft capsule under the mouse (the chosen pill is 22..52)
-LIFT_PX = 1.5         # v0.67.10: icon and name rise this far under the mouse (open rail only)
+PEEK_DELAY_MS = 220   # The mouse rests this long on the narrow rail before it opens
+HOVER_ALPHA = 20      # The soft capsule under the mouse (the chosen pill is 22..52)
+LIFT_PX = 1.5         # Icon and name rise this far under the mouse (open rail only)
 
 
 def _icon(draw):
@@ -34,11 +34,11 @@ def _icon(draw):
         pix.fill(Qt.transparent)
         p = QPainter(pix)
         p.setRenderHint(QPainter.Antialiasing)
-        # v0.65.3: the chosen page shows the filled symbol, the others the line one (like SF Symbols)
+        # The chosen page shows the filled symbol, the others the line one (like SF Symbols)
         (getattr(draw, "filled", draw) if state == QIcon.On else draw)(p, ICON_PX, color)
         p.end()
         icon.addPixmap(pix, QIcon.Normal, state)
-        if state == QIcon.Off:                   # v0.67.11: under the mouse the grey icon brightens
+        if state == QIcon.Off:                   # Under the mouse the grey icon brightens
             lit = QPixmap(ICON_PX, ICON_PX)
             lit.fill(Qt.transparent)
             p = QPainter(lit)
@@ -96,13 +96,13 @@ class _Icons(QWidget):
         p.setRenderHint(QPainter.Antialiasing)
         p.setPen(QPen(theme.ink(80), 1))
         p.setBrush(QBrush(fill))
-        r = box.height() / 2 * theme.opt("button_radius") if theme.ROUND >= 1.0 else 14   # Phase 53b: a round pill
+        r = box.height() / 2 * theme.opt("button_radius") if theme.ROUND >= 1.0 else 14   # A round pill
         p.drawRoundedRect(box, r, r)
 
 
 def _column_line(line, length):
     """A thin line as wide as a button with the visible part centred, so it stays in the icon
-    column when the rail opens (v0.67.6)."""
+    column when the rail opens."""
     line.setFixedSize(40, 1)
     side = (40 - length) // 2
     line.setStyleSheet(f"margin-left: {side}px; margin-right: {side}px;")
@@ -112,11 +112,11 @@ class _RailButton(QPushButton):
     """A rail entry. v0.67.8: the icon no longer grows under the mouse – with the rail open,
     a bigger icon pushed the name aside and looked like a jump.
 
-    v0.67.10: with the rail open, the icon and its name rise a little under the mouse, like the
+    With the rail open, the icon and its name rise a little under the mouse, like the
     lift of an Apple sidebar row. Only the drawing moves (never the layout), the background
     stays where it is, and a press lets the row sink back.
 
-    v0.67.11 (developer: "hover feedback in der Leiste"): under the mouse a soft capsule fades
+    Under the mouse a soft capsule fades
     in behind the row and the grey icon brightens to the text colour – narrow and open rail
     alike. Both come and go on a spring; nothing rises from below, nothing moves sideways."""
     base = 18.0
@@ -239,9 +239,9 @@ class Rail(QFrame):
     security_requested = Signal()           # "Passwortschutz …"
     lock_requested = Signal()               # "Jetzt sperren" (Ctrl+L)
     customize_requested = Signal()
-    settings_requested = Signal()           # "Einstellungen …" (Phase 38)
-    expanded_changed = Signal(bool)         # v0.65.6: the user showed or hid the names
-    docked_width_changed = Signal(int)      # v0.67.5: the room the page has to leave (not the peek)
+    settings_requested = Signal()           # "Einstellungen …"
+    expanded_changed = Signal(bool)         # The user showed or hid the names
+    docked_width_changed = Signal(int)      # The room the page has to leave (not the peek)
 
     def __init__(self, features=(), parent=None):
         super().__init__(parent)
@@ -251,7 +251,7 @@ class Rail(QFrame):
         layout.setContentsMargins(CAPSULE_X + 6, 26, CAPSULE_X + 2, 26)
         layout.setSpacing(12)
 
-        self.logo = brand.MarkLabel(40)             # the Compago mark (Figma, 03.12.2026)
+        self.logo = brand.MarkLabel(40)             # the Compago mark
         self.logo.setAccessibleName(APP_NAME)
         self._logo_gap = self._column(layout, self.logo)
         layout.addSpacing(18)
@@ -277,7 +277,7 @@ class Rail(QFrame):
         self.buttons = {}
         self.names = {}
         self.expanded = False
-        # v0.67.5: with the mouse on the narrow rail it opens over the page (names shown), and
+        # With the mouse on the narrow rail it opens over the page (names shown), and
         # closes again when the mouse leaves; the page does not move
         self.peeking = False
         self._peek_timer = QTimer(self)
@@ -291,14 +291,14 @@ class Rail(QFrame):
         entries += [(f.id, f.title, f.draw_icon) for f in features]   # one icon per feature
         self._draws = {}
         self.pillars = {f.id: f.pillar for f in features}
-        self.group_lines = []                  # Phase 55: lines between Erstellen / Verwalten / Wachsen
+        self.group_lines = []                  # Lines between Erstellen / Verwalten / Wachsen
         for key, tip, draw in entries:
             draw = symbols.for_feature(key) or draw
             btn = _RailButton()
             btn.setObjectName("railButton")
-            make_pill(btn)                       # Phase 53b: round rail buttons
+            make_pill(btn)                       # Round rail buttons
             btn.setCursor(Qt.PointingHandCursor)
-            btn.setAccessibleName(tip)           # v0.67.8: no tooltip, the open rail shows the name
+            btn.setAccessibleName(tip)           # No tooltip, the open rail shows the name
             btn.setIcon(_icon(draw))
             self._draws[key] = draw
             self.names[key] = tr("Home") if key == "home" else tip
@@ -354,14 +354,14 @@ class Rail(QFrame):
         painter = QPainter(self)
         capsule = QRectF(self.rect()).adjusted(CAPSULE_X, 12, -CAPSULE_X + 4, -12)
         if not self.expanded and self.width() > theme.opt("rail_width"):
-            # v0.67.8: opened over the page – a solid base first, so no strip of the page
+            # Opened over the page – a solid base first, so no strip of the page
             # shows through at the edge (the glass only knows the backdrop, not the page)
             painter.setRenderHint(QPainter.Antialiasing)
             painter.setPen(Qt.NoPen)
             painter.setBrush(theme.BG)
             r = min(capsule.width() / 2, 28.0)
             painter.drawRoundedRect(capsule, r, r)
-        paint_glass(painter, self, rect=capsule, radius=min(capsule.width() / 2, 28.0),   # v0.65.6: wide = a panel
+        paint_glass(painter, self, rect=capsule, radius=min(capsule.width() / 2, 28.0),   # Wide = a panel
                     tint=self._tint())
 
     def _tint(self):
@@ -402,7 +402,7 @@ class Rail(QFrame):
                 self.group_lines.append(line)
                 index += 1
             if group != previous and PILLARS.get(group):
-                head = label(PILLARS[group], "railSection")      # v0.65.6: a section title, like the Finder
+                head = label(PILLARS[group], "railSection")      # A section title, like the Finder
                 head.setProperty("wide_only", True)
                 self._layout.insertWidget(index, head)
                 self.group_lines.append(head)
@@ -420,7 +420,7 @@ class Rail(QFrame):
         self.divider.setVisible(bool(pinned and rest))
         self._apply_wide()
 
-    # ---- v0.65.6: the sidebar with names (Strg+Alt+S, the button above the profile) ----
+    # ---- The sidebar with names (Strg+Alt+S, the button above the profile) ----
     def set_expanded(self, on, animate=True):
         on = bool(on)
         if on == self.expanded:
@@ -448,11 +448,11 @@ class Rail(QFrame):
         if not self.peeking:
             self.docked_width_changed.emit(round(value))
 
-    # ---- v0.67.5: open over the page while the mouse is on the rail ----
+    # ---- Open over the page while the mouse is on the rail ----
     def enterEvent(self, event):
         super().enterEvent(event)
         if not self.expanded and not self.peeking:
-            self.set_peek(True)                  # v0.67.6: at once, no waiting
+            self.set_peek(True)                  # At once, no waiting
 
     def leaveEvent(self, event):
         super().leaveEvent(event)
@@ -480,7 +480,7 @@ class Rail(QFrame):
             if not on:
                 closed()
 
-    # ---- v0.67.6: every icon keeps its place whether the rail is narrow, peeking or wide ----
+    # ---- Every icon keeps its place whether the rail is narrow, peeking or wide ----
     def _column(self, layout, widget):
         row = QHBoxLayout()
         row.setContentsMargins(0, 0, 0, 0)
@@ -524,7 +524,7 @@ class Rail(QFrame):
             else:
                 btn.setFixedWidth(40)
             self._layout.setAlignment(btn, Qt.Alignment() if wide else Qt.AlignLeft)
-        # v0.67.6: section titles only in the pinned wide sidebar; while it only peeks open,
+        # Section titles only in the pinned wide sidebar; while it only peeks open,
         # nothing is added above the icons, so they do not jump up and down
         for item in self.group_lines:
             item.setVisible(bool(item.property("wide_only")) == self.expanded)

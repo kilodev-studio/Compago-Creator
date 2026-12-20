@@ -1,4 +1,4 @@
-"""v0.67.10: in the open sidebar, icon and name rise a little under the mouse (like Apple)."""
+"""In the open sidebar, icon and name rise a little under the mouse (like Apple)."""
 
 import os
 import time

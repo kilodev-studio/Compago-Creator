@@ -10,7 +10,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-CATEGORIES = {                    # Phase 55: creator media first (the order of the Mediathek list)
+CATEGORIES = {                    # Creator media first (the order of the Mediathek list)
     "Videos": {".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v", ".wmv", ".mts", ".m2ts", ".mxf", ".braw", ".r3d"},
     "Bilder": {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif", ".tiff", ".heic", ".psd", ".svg",
                ".raw", ".cr2", ".cr3", ".nef", ".arw", ".dng", ".afphoto", ".xcf", ".kra", ".ai"},

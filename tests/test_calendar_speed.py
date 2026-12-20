@@ -1,4 +1,4 @@
-"""v0.67.11: the app stuttered "here and there", most of all on the calendar (temporary databases).
+"""The app stuttered "here and there", most of all on the calendar (temporary databases).
 
 - every drift step of the backdrop repaints the whole window; where that costs too much the
   drift slows down or stands still (measured per page)

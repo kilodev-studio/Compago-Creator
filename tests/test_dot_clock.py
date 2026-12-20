@@ -1,4 +1,4 @@
-"""v0.63.2: dot-matrix clock on the lock and start screen (Darstellung → Schrift → Uhr)."""
+"""Dot-matrix clock on the lock and start screen (Darstellung → Schrift → Uhr)."""
 
 import os
 import tempfile

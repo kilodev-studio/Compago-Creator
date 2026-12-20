@@ -1,4 +1,4 @@
-"""v0.67.14: "Fehler oder Idee?" in Settings → About opens a prefilled GitHub issue."""
+""""Fehler oder Idee?" in Settings → About opens a prefilled GitHub issue."""
 
 from urllib.parse import parse_qs, urlparse
 

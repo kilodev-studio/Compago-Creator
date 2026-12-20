@@ -300,7 +300,7 @@ TEXTS = {
     "Eine Überschrift über die ganze Breite": ("A heading across the full width", "Un título a todo el ancho", "Un titre sur toute la largeur", "Un titolo su tutta la larghezza", "Um título em toda a largura", "Tam genişlikte bir başlık"),
     "Voll": ("Full", "Completo", "Plein", "Intero", "Inteiro", "Tam"),
     "Noch leer – Apps hinzufügen": ("Still empty – add apps", "Aún vacío – añade apps", "Encore vide – ajoute des apps", "Ancora vuoto – aggiungi app", "Ainda vazio – adicione apps", "Hâlâ boş – uygulama ekle"),
-    # v0.68 "Charakter": the Takt
+    # The Takt
     "KW {kw}": ("Wk {kw}", "Sem. {kw}", "Sem. {kw}", "Sett. {kw}", "Sem. {kw}", "{kw}. hafta"),
     "Beiträge diese Woche": ("posts this week", "publicaciones esta semana", "publications cette semaine", "post questa settimana", "posts esta semana", "bu haftaki gönderi"),
     "Die Spur ist leer. Plane den ersten Beitrag, er erscheint hier als Clip.": ("The track is empty. Plan your first post and it appears here as a clip.", "La pista está vacía. Planifica tu primera publicación y aparecerá aquí como un clip.", "La piste est vide. Planifie ta première publication, elle apparaîtra ici comme un clip.", "La traccia è vuota. Pianifica il primo post e apparirà qui come una clip.", "A faixa está vazia. Planeje o primeiro post e ele aparece aqui como um clipe.", "Parça boş. İlk gönderini planla, burada klip olarak görünür."),

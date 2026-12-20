@@ -1,4 +1,4 @@
-"""Phase 13: Dateien (rules, collection store, page). Works only inside temp folders."""
+"""Dateien (rules, collection store, page). Works only inside temp folders."""
 
 import os
 import tempfile

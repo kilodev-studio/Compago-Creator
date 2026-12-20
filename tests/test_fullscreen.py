@@ -1,4 +1,4 @@
-"""Phase 46: F11 switches full screen on and off; leaving it restores maximized if it was."""
+"""F11 switches full screen on and off; leaving it restores maximized if it was."""
 
 import os
 import tempfile
@@ -50,7 +50,7 @@ class FullscreenTest(unittest.TestCase):
         self.assertTrue(self.w.isMaximized())
 
     def test_title_bar(self):
-        """Phase 50: own title bar – hidden in F11 full screen, ‹ › follow the page history."""
+        """Own title bar – hidden in F11 full screen, ‹ › follow the page history."""
         bar = self.w.titlebar
         self.assertTrue(bar.isVisible())
         self.w.toggle_fullscreen()

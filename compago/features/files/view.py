@@ -77,7 +77,7 @@ class FilesView(FeaturePage):
         self.places = QListWidget()
         self.places.setObjectName("sideList")
         self.places.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        # Phase 55: the collection (creator media first) above the folders of the PC
+        # The collection (creator media first) above the folders of the PC
         for text, key in ((tr("Alle Medien"), "alle"), (tr("Favoriten"), "favoriten"),
                           (tr("Zuletzt geöffnet"), "recent")):
             self._place(text, ("collection", key))

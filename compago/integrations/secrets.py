@@ -3,7 +3,7 @@
 - Windows: encrypted with DPAPI. Only the same Windows user on the same PC can decrypt them.
   The file lives next to the database (`secrets.bin`) and is not part of the database, so
   backups don't carry it.
-- Linux and macOS (v0.65): the whole set is one entry in the system's key store – the Secret
+- Linux and macOS: the whole set is one entry in the system's key store – the Secret
   Service on Linux (GNOME Keyring, KWallet), the Keychain on macOS – through `keyring`.
   Only for the real database (db_path None); tests with their own database never touch it.
 - Without a key store (a Linux without GNOME Keyring/KWallet, tests): `secrets.bin`, only

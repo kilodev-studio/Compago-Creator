@@ -1,4 +1,4 @@
-"""v0.64.0: every chart uses the shared widgets of ui/widgets/charts.py (one style)."""
+"""Every chart uses the shared widgets of ui/widgets/charts.py (one style)."""
 
 import ast
 import os

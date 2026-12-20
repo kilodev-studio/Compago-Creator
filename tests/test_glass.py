@@ -66,7 +66,7 @@ class GlassTest(unittest.TestCase):
             panels = window.findChildren(GlassFrame)
             self.assertGreater(len(panels), 8)                 # cards, rail-free glass …
             for _ in range(100):                               # the drift waits for running
-                if not motion.busy():                          # transitions (Phase 32); real paints
+                if not motion.busy():                          # transitions; real paints
                     break                                      # while waiting may blur, so count after
                 QTest.qWait(20)
             window.grab()                                      # paints every panel
@@ -87,7 +87,7 @@ class GlassTest(unittest.TestCase):
             self.assertTrue(window.backdrop.is_running())       # Home: drifting
             home_interval = window.backdrop._timer.interval()
             window.shell.show_view("tasks")
-            self.assertTrue(window.backdrop.is_running())       # Phase 33: pages drift too …
+            self.assertTrue(window.backdrop.is_running())       # Pages drift too …
             self.assertGreater(window.backdrop._timer.interval(), home_interval)   # … but slower
             window.shell.show_view("home")
             self.assertTrue(window.backdrop.is_running())
@@ -101,7 +101,7 @@ class GlassTest(unittest.TestCase):
                      "GLASS_EDGE_TOP", "GLASS_EDGE_BOTTOM", "GLASS_SPECULAR", "GLASS_SHADOW",
                      "BACKDROP_BLOBS", "BACKDROP_FPS", "BLUR_FACTOR", "FROSTED_WHITE"):
             self.assertTrue(hasattr(theme, name), name)
-        self.assertEqual(theme.GLASS_RADIUS, 22)            # v0.66.0: 16 px × 135 % (P5, medium)
+        self.assertEqual(theme.GLASS_RADIUS, 22)            # 16 px × 135 % (P5, medium)
         self.assertLessEqual(theme.BACKDROP_FPS, 20)
         self.assertRegex(theme.ACCENT_HEX, r"^#[0-9A-Fa-f]{6}$")   # depends on the preset
 
@@ -123,7 +123,7 @@ class GlassTest(unittest.TestCase):
 
 
 class SmoothBackdropTest(unittest.TestCase):
-    """Phase 36 (Sam: the background looked "verpixelt")."""
+    """Phase 36."""
 
     def tearDown(self):
         appearance.apply(appearance.DEFAULTS)

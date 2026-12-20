@@ -1,4 +1,4 @@
-"""Phase 53b (developer: "the buttons needs to be rounded"): every button as a real pill.
+"""Every button as a real pill.
 
 Qt stylesheets cannot say "half the height", and a radius larger than half the height makes
 Qt draw NO rounding at all. So each button gets its own small rule with exactly

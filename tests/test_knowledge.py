@@ -1,4 +1,4 @@
-"""Phase 28: ideas, links between modules, history, task extras."""
+"""Ideas, links between modules, history, task extras."""
 
 import os
 import tempfile

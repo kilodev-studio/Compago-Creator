@@ -1,4 +1,4 @@
-"""v0.67.7: update notes in all seven languages of the app.
+"""Update notes in all seven languages of the app.
 
 Every version has docs/release-notes/vX.Y.Z.json with one short text per language
 ({"de": ..., "en": ..., "es": ..., "fr": ..., "it": ..., "pt": ..., "tr": ...}).
@@ -46,7 +46,7 @@ REPO = "https://github.com/kilodev-studio/Compago-Creator"
 SETUP = "Compago-Creator-Setup.exe"
 APPIMAGE = "Compago-Creator-x86_64.AppImage"
 PAGE = "https://kilodev-studio.github.io/Compago-Creator/"      # site/, published by .github/workflows/pages.yml
-# v0.67.9 (developer, 14.12.2026: a friend got a headache from all the files): one line per
+# One line per
 # language that says which single file to take
 HOW_TO = {
     "de": "Zum Installieren nur **{setup}** (Windows) oder **{appimage}** (Linux) laden. Python oder andere Programme brauchst du nicht. Die Dateien latest.json sind nur für automatische Updates.",
@@ -78,7 +78,7 @@ def github_body(version=__version__):
 
 
 if __name__ == "__main__":
-    # v0.68.1: Windows writes a redirected stdout in its ANSI code page and fails on the emoji
+    # Windows writes a redirected stdout in its ANSI code page and fails on the emoji
     sys.stdout.reconfigure(encoding="utf-8")
     args = sys.argv[1:]
     if not args or args[0] != "body":

@@ -1,6 +1,6 @@
 """How Compago is started again (restart, Windows autostart) – from source or installed.
 
-Phase 51: the Setup installs a packed Compago.exe (PyInstaller) without Python. There
+The Setup installs a packed Compago.exe (PyInstaller) without Python. There
 `sys.frozen` is set and the exe itself is the program; from source it is pythonw + main.py.
 """
 

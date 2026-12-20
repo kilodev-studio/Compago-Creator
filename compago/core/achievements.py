@@ -1,6 +1,6 @@
-"""Serien und Erfolge (Phase 47): a streak of days with a finished task, and milestones.
+"""Serien und Erfolge: a streak of days with a finished task, and milestones.
 
-Developer, 05.12.2026: "Serien-Zähler und Erfolge … baue das alles ein". Pure counting from the
+Pure counting from the
 database plus one settings entry that remembers when each milestone was reached, so a
 milestone stays reached (it is based on the *longest* streak and on totals that only grow).
 

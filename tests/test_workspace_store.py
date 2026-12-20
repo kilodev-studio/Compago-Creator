@@ -18,7 +18,7 @@ class WorkspaceStoreTest(unittest.TestCase):
     def test_seeds_four_empty_defaults_once(self):
         self.assertTrue(ws.ensure_defaults(self.db))
         spaces = ws.list_workspaces(self.db)
-        # Phase 40: no profile yet -> the general set, not the creator one
+        # No profile yet -> the general set, not the creator one
         self.assertEqual([s["name"] for s in spaces], ["Tagesstart", "Tiefe Arbeit", "Lernen", "Fokus"])
         self.assertTrue(all(s["items"] == [] for s in spaces))
         self.assertEqual(spaces[0]["subtitle"], ws.EMPTY_SUBTITLE)

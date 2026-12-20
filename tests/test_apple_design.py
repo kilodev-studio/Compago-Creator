@@ -1,4 +1,4 @@
-"""v0.66.0: the Apple design priorities 1-6 (docs: Compago - Apple-Design-Recherche, section 11)."""
+"""The Apple design priorities 1-6 ."""
 
 import importlib
 import os
@@ -47,7 +47,7 @@ class TypeScaleTest(unittest.TestCase):
     def test_named_tokens(self):
         self.assertEqual((theme.px("body"), theme.line_px("body")), (14, 20))
         self.assertEqual(theme.px("caption"), theme.MIN_PX)
-        # v0.68 (Senior-Designer-Handbuch Kap. 8): nothing heavier than 600, titles 500
+        # Nothing heavier than 600, titles 500
         self.assertEqual(theme.weight("headline"), 500)
         self.assertEqual(theme.weight("body", emphasized=True), 500)
         self.assertLessEqual(max(max(v[2], v[3]) for v in theme.TYPE.values()), 600)
@@ -76,7 +76,7 @@ class TrackingTest(unittest.TestCase):
 
     def test_values_from_the_report(self):
         self.assertEqual(theme.tracking(11, "Geist"), 0.1)
-        # v0.68: never negative up to 14 px (ClearType), tightening starts at 16 px
+        # Never negative up to 14 px (ClearType), tightening starts at 16 px
         for size in (11, 12, 13, 14):
             self.assertGreaterEqual(theme.tracking(size, "Geist"), 0.0)
         self.assertLess(theme.tracking(16, "Geist"), 0.0)

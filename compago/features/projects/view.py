@@ -90,7 +90,7 @@ class ProjectCard(GlassFrame):
     menu_requested = Signal(int, object)
 
     def __init__(self, project):
-        super().__init__()                  # v0.66.0: the card radius (P5)
+        super().__init__()                  # The card radius (P5)
         self.setObjectName("projectCard")
         self.project = project
         self.setCursor(Qt.PointingHandCursor)
@@ -640,7 +640,7 @@ class ProjectsView(FeaturePage):
         return project_store.list_projects(self._db, archived=archived)
 
     def _fill_grid(self):
-        # v0.68.1: 150 cards cost 130–150 ms to build and lay out – after one ticked-off task the whole
+        # 150 cards cost 130–150 ms to build and lay out – after one ticked-off task the whole
         # grid was built again. Same projects in the same order on the same day: only the cards whose
         # project changed are replaced, in their cell.
         projects = self._projects()
@@ -661,7 +661,7 @@ class ProjectsView(FeaturePage):
         self._shown = (dates.today(), projects) if projects else None
         while self.grid.count():
             old = self.grid.takeAt(0).widget()
-            old.hide()                      # v0.67.11: until it is deleted it would still be painted
+            old.hide()                      # Until it is deleted it would still be painted
             old.deleteLater()
         self.cards = {}
         if not projects:

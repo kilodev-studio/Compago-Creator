@@ -192,7 +192,7 @@ class IdeasView(FeaturePage):
             self.list.addItem(item)
         self.info_label.setText(tr("1 Idee") if len(ideas) == 1 else tr("{n} Ideen", n=len(ideas)))
         self.empty.setText("" if shown else tr("Hier ist noch keine Idee."))
-        self.empty.setVisible(False)                 # v0.65.3: the empty state in the list says it
+        self.empty.setVisible(False)                 # The empty state in the list says it
 
     def open_item(self, idea_id):
         i = store.get_item(idea_id, self._db)

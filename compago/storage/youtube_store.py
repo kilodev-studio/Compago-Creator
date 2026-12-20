@@ -181,7 +181,7 @@ def uploads_per_week(video_rows, weeks=26, today=None):
     return list(out.items())
 
 
-# --- public uploads (v0.60, best time to post) --------------------------------------------
+# --- public uploads --------------------------------------------
 PUBLIC_FIELDS = ("title", "published_at", "views", "likes", "comments")
 
 

@@ -1,4 +1,4 @@
-"""Phase 59: updates inside the app – check, download with checksum, start the Setup silently."""
+"""Updates inside the app – check, download with checksum, start the Setup silently."""
 
 import hashlib
 import io

@@ -1,4 +1,4 @@
-"""Phase 23: subtasks, repeating tasks, Kanban board; parallel database writes."""
+"""Subtasks, repeating tasks, Kanban board; parallel database writes."""
 
 import os
 import tempfile

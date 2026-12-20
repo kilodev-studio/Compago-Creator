@@ -1,4 +1,4 @@
-"""v0.62.4: bundled fonts (Monocraft) are registered and offered first in Appearance → Font."""
+"""Bundled fonts (Monocraft) are registered and offered first in Appearance → Font."""
 
 import os
 import tempfile
@@ -44,7 +44,7 @@ class BundledFontTest(unittest.TestCase):
             page = AppearanceView(Path(tmp) / "t.db")
             combos = [c for c in page.findChildren(QComboBox) if c.findData("Monocraft") >= 0]
             self.assertTrue(combos)
-            for combo in combos:                       # v0.65.1: Geist, Monocraft, Unbounded; v0.68: + Geist Mono
+            for combo in combos:                       # Geist, Monocraft, Unbounded; v0.68: + Geist Mono
                 bundled = [combo.itemData(i) for i in (1, 2, 3, 4)]
                 self.assertEqual(sorted(bundled), ["Geist", "Geist Mono", "Monocraft", "Unbounded"])
                 i = combo.findData("Monocraft")
@@ -59,7 +59,7 @@ FALLBACK_OK = set("↗↘↕↳↺↻≤⋯─└■▴▸▾◂☐☑⚙⚠✓�
 
 
 class PixelGridTest(unittest.TestCase):
-    """v0.63.2: Monocraft stays sharp – sizes on its 9 px grid, real bold, no tiny ⋯."""
+    """Monocraft stays sharp – sizes on its 9 px grid, real bold, no tiny ⋯."""
 
     def tearDown(self):
         from compago.ui import appearance

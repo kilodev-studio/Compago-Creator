@@ -1,4 +1,4 @@
-"""Phase 60: best time to post – learned from the creator's own posts (Sam: "best time to post")."""
+"""Best time to post – learned from the creator's own posts."""
 
 import os
 import tempfile

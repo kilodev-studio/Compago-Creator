@@ -1,4 +1,4 @@
-"""v0.67.0: glass bends light at its rim, materializes when it appears, and lights up under the pointer."""
+"""Glass bends light at its rim, materializes when it appears, and lights up under the pointer."""
 
 import os
 import time
@@ -82,7 +82,7 @@ class MaterializeTest(unittest.TestCase):
 
 class PointerLightTest(unittest.TestCase):
     def test_only_start_page_cards_light_up(self):
-        # v0.67.4: the light follows the pointer only on the start page (Home)
+        # The light follows the pointer only on the start page (Home)
         class HomeView(QWidget):
             pass
         with mock.patch.object(glass.theme, "GLASS_FLAT", False):

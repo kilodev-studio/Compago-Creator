@@ -1,4 +1,4 @@
-"""Languages (Phase 39): German is the source, every other language is a lookup table.
+"""Languages: German is the source, every other language is a lookup table.
 
     from compago.i18n import t
     t("Einstellungen")                        -> "Settings" when English is chosen
@@ -61,7 +61,7 @@ def tr_in(code, text, **values):
 
 
 def saved(db_path=None):
-    """The chosen language. v0.64.4 (Kilian: "in English für die Base"): a new install starts in
+    """The chosen language. A new install starts in
     English; someone who set Compago up before without ever picking a language keeps German."""
     from ..storage import profile_store, settings_store
     try:

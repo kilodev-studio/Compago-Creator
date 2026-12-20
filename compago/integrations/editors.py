@@ -1,4 +1,4 @@
-"""Video editing programs (Phase 62, 08.12.2026 – the developer: "and video cutting services").
+"""Video editing programs.
 
 Compago does not cut videos itself. It finds the editors installed on this PC and hands a
 recording over: DaVinci Resolve, Premiere Pro, CapCut, Filmora, VEGAS Pro, Shotcut, Kdenlive,
@@ -23,7 +23,7 @@ VIDEO = (".mp4", ".mkv", ".mov", ".avi", ".flv", ".webm", ".m4v", ".ts")
 class Editor:
     def __init__(self, id, name, patterns, takes_file, other=()):       # noqa: A002
         self.id, self.name, self.patterns, self.takes_file = id, name, patterns, takes_file
-        self.other = list(other)        # v0.65: Linux/macOS – command names, Flatpak ids, fixed paths
+        self.other = list(other)        # Linux/macOS – command names, Flatpak ids, fixed paths
 
 
 def _roots():

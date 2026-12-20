@@ -1,4 +1,4 @@
-"""OBS Studio remote control (Phase 61, 08.12.2026 – the developer: "and connect OBS").
+"""OBS Studio remote control.
 
 OBS 28 and newer has a remote control built in: the obs-websocket server (OBS → Werkzeuge →
 WebSocket-Server-Einstellungen). Compago talks to it on this PC (127.0.0.1:4455 by default):

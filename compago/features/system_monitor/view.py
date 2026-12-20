@@ -28,7 +28,7 @@ INTERVALS = [(1000, "1 s"), (2000, "2 s"), (5000, "5 s")]
 
 class Sparkline(charts.Sparkline):
     """A small live history (the last HISTORY samples, new ones come in from the right):
-    0 … maximum, or automatic for rates (maximum 0). The shared sparkline (v0.64.0)."""
+    0 … maximum, or automatic for rates (maximum 0). The shared sparkline."""
 
     def __init__(self, maximum=100.0, color=None):
         super().__init__(color=color, maximum=maximum or None, window=HISTORY, height=None)

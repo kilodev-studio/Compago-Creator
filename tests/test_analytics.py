@@ -1,4 +1,4 @@
-"""Phase 55: Analytics page - numbers per platform, history, goal."""
+"""Analytics page - numbers per platform, history, goal."""
 
 import os
 import tempfile
@@ -61,7 +61,7 @@ class AnalyticsTest(unittest.TestCase):
         dialog.deleteLater()
 
     def test_dialog_takes_billions(self):
-        """v0.59.1: editing a row with 6.1 billion views crashed (QSpinBox ends at 2.1 billion)."""
+        """Editing a row with 6.1 billion views crashed (QSpinBox ends at 2.1 billion)."""
         dialog = NumbersDialog("youtube", {"day": "2026-12-07", "views": 6_127_900_000, "followers": 5_800_000})
         self.assertEqual(dialog.fields["views"].text(), "6.127.900.000")
         dialog.fields["views"].setText("6.200.000.000")

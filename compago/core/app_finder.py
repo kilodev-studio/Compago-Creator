@@ -21,7 +21,7 @@ PROGRAMS = {
     "shotcut": ("Shotcut", [r"Shotcut\shotcut.exe"]),
     "photoshop": ("Photoshop", [r"Adobe\Adobe Photoshop*\Photoshop.exe"]),
     "vscode": ("Visual Studio Code", [r"Microsoft VS Code\Code.exe", r"Programs\Microsoft VS Code\Code.exe"]),
-    # Phase 40: programs for the non-creator starter workspaces
+    # Programs for the non-creator starter workspaces
     "chrome": ("Google Chrome", [r"Google\Chrome\Application\chrome.exe"]),
     "edge": ("Microsoft Edge", [r"Microsoft\Edge\Application\msedge.exe"]),
     "firefox": ("Firefox", [r"Mozilla Firefox\firefox.exe"]),

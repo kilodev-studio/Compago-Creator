@@ -1,6 +1,6 @@
-"""Every chart of Compago in one style (v0.64.0).
+"""Every chart of Compago in one style.
 
-Developer, 10.12.2026, with a reference picture: "nutze bitte für graphs die hier". The look:
+The look:
 small grey label, big figure, a change line in green or red; under it thin, softly curved lines,
 each series in its own clear colour (the accent leads), almost no fill, very faint horizontal grid
 lines, small quiet axis labels, no frame. A comparison series may hang mirrored in grey under the
@@ -15,7 +15,7 @@ New charts use the widgets of this module – nothing paints its own axes any mo
     BarChart      vertical bars, the highlighted one in the accent
     RankBars      horizontal thin bars: name · bar · value
     Sparkline     a tiny line without axes (tiles, system monitor)
-    TaktTrack     v0.68 signature: the week as a timeline track of segments with a playhead
+    WeekTrack     the signature: the week as a timeline track of segments with a playhead
 """
 
 import math
@@ -315,7 +315,7 @@ class LineChart(_DrawIn, QWidget):
     def _layout(self):
         keys, days = self._xs()
         values = [y for _, pts in self.series for _, y in pts]
-        if self.ghost:                                      # v0.68: the comparison shares the scale
+        if self.ghost:                                      # The comparison shares the scale
             values = values + [v for _, v in self.ghost if v is not None]
         if self.goal is not None and values and min(values) <= self.goal <= max(values) * 1.6:
             values = values + [self.goal]
@@ -325,7 +325,7 @@ class LineChart(_DrawIn, QWidget):
         bottom, top, step = nice_scale(low, high)
         fm = QFontMetrics(axis_font(self))                  # room for the widest y label
         left = max(fm.horizontalAdvance(short_number(v, step)) for v in (bottom, top, top - step)) + 12
-        ghost_h = 0     # v0.68 "Ruhe": no mirrored band under the axis any more (it ran into the dates)
+        ghost_h = 0     # No mirrored band under the axis any more (it ran into the dates)
         area = QRectF(left, 14, self.width() - left - 10, self.height() - 14 - 26 - ghost_h)
         return keys, days, bottom, top, step, area, ghost_h
 
@@ -401,7 +401,7 @@ class LineChart(_DrawIn, QWidget):
 
         p.save()
         p.setClipRect(QRectF(0, 0, area.left() + area.width() * self.progress + 3, self.height()))
-        if self.ghost:            # v0.68 "Ruhe": the period before as a dashed grey line on the same scale
+        if self.ghost:            # The period before as a dashed grey line on the same scale
             g_keys = [k for k, _ in self.ghost]
             pts = []
             for i, (k, v) in enumerate(self.ghost):
@@ -717,9 +717,9 @@ class Sparkline(_DrawIn, QWidget):
         p.end()
 
 
-# ------------------------------------------------------------------ Takt (v0.68 signature)
-class TaktTrack(_DrawIn, QWidget):
-    """Compago's signature ("Takt", Senior-Designer-Handbuch Kap. 4): one week as a track in an
+# ------------------------------------------------------------------ week track
+class WeekTrack(_DrawIn, QWidget):
+    """Compago's signature: one week as a track in an
     editing timeline. Seven lanes, Monday to Sunday; every post of a day is a clip on its lane –
     filled = published, outlined = planned, dashed grey = planned but the day has passed. An empty
     lane is a free day. A thin red playhead (the tally light of a camera) stands at "now".
@@ -846,8 +846,8 @@ class TaktTrack(_DrawIn, QWidget):
         p.end()
 
 
-class TaktLegend(QWidget):
-    """The key under a TaktTrack: a filled clip, an outlined clip, the playhead – painted, so it looks
+class WeekLegend(QWidget):
+    """The key under a WeekTrack: a filled clip, an outlined clip, the playhead – painted, so it looks
     the same in every font (pixel fonts lack such box glyphs)."""
 
     def __init__(self, parent=None):
@@ -900,4 +900,4 @@ def card_header_row(header, *extra):
 
 
 __all__ = ["ChartHeader", "LineChart", "BarChart", "RankBars", "Sparkline", "series_colors", "smooth_path",
-           "nice_scale", "short_number", "full_number", "date_label", "UP_HEX", "DOWN_HEX", "TaktTrack", "TaktLegend"]
+           "nice_scale", "short_number", "full_number", "date_label", "UP_HEX", "DOWN_HEX", "WeekTrack", "WeekLegend"]

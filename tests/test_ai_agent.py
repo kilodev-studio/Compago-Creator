@@ -1,4 +1,4 @@
-"""v0.63: the AI chat can read Compago's data and add things – with Claude and with a local model."""
+"""The AI chat can read Compago's data and add things – with Claude and with a local model."""
 
 import io
 import json
@@ -58,7 +58,7 @@ class ToolsTest(Base):
         self.assertTrue(ai_agent.WRITES <= set(names))
 
     def test_no_tool_deletes_by_itself(self):
-        """v0.69.0: delete_item only asks; the creator's click deletes (ai_agent.confirm)."""
+        """Delete_item only asks; the creator's click deletes (ai_agent.confirm)."""
         tid = task_store.add_task("Weg damit", self.db)
         data, request = ai_agent.run_tool("delete_item", {"kind": "task", "id": tid}, self.db)
         self.assertTrue(data["waiting_for_confirmation"])
@@ -166,7 +166,7 @@ class ClaudeChatTest(Base):
 
 class LocalChatTest(Base):
     def test_ollama_only_looks_even_with_the_permission(self):
-        """v0.69.0: acting is for Claude only; a local model gets the reading tools and a refusal."""
+        """Acting is for Claude only; a local model gets the reading tools and a refusal."""
         claude_ai.set_provider("local", self.db)
         ai_agent.set_may_act(True, self.db)
         answers = [{"message": {"role": "assistant", "content": "",
@@ -194,7 +194,7 @@ class LocalChatTest(Base):
 
 
 class PermissionTest(Base):
-    """v0.69.0: the assistant acts only when the creator switched it on (off by default)."""
+    """The assistant acts only when the creator switched it on (off by default)."""
 
     def test_off_by_default_and_then_only_reading_tools(self):
         self.assertFalse(ai_agent.may_act(self.db))
@@ -227,7 +227,7 @@ class PermissionTest(Base):
 
 
 class ActTest(Base):
-    """v0.69.0: Kilian's list – project, notes, focus timer, numbers, Mediathek, tasks."""
+    """Acting: project, notes, focus timer, numbers, Mediathek, tasks."""
 
     def test_project_and_a_note_in_it(self):
         from compago.storage import note_store, project_store

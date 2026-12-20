@@ -1,4 +1,4 @@
-"""Phase 26: no lag (process scan, cached glass, graph) and the animations."""
+"""No lag (process scan, cached glass, graph) and the animations."""
 
 import os
 import tempfile
@@ -144,7 +144,7 @@ class MotionTest(_Window):
         self.assertEqual(self.shell.current_key(), "tasks")
 
     def test_reduced_motion_turns_movement_into_a_fade(self):
-        """v0.66.0 (P3): "Weniger Bewegung" – a page only fades in, nothing moves or springs."""
+        """"Weniger Bewegung" – a page only fades in, nothing moves or springs."""
         theme.REDUCED_MOTION = True
         self.shell.show_view("ideas")
         covers = self.covers()
@@ -256,7 +256,7 @@ class MotionTest(_Window):
             self.assertLess(picture.pixelColor(double).lightness(), 120)
 
     def test_arrived_parts_are_live_at_once(self):
-        """v0.65.4: a part that has arrived is handed back to the real page (no 1 s wait)."""
+        """A part that has arrived is handed back to the real page (no 1 s wait)."""
         task_store.add_task("A", self.db)
         self.shell.show_view("time")
         for _ in range(60):
@@ -278,7 +278,7 @@ class MotionTest(_Window):
         self.assertFalse(motion.busy())
 
     def test_pointer_on_a_card_hands_it_over_early(self):
-        """v0.67.13: a card under the pointer shows its real (hovered) self as soon as it is nearly there."""
+        """A card under the pointer shows its real (hovered) self as soon as it is nearly there."""
         task_store.add_task("A", self.db)
         self.shell.show_view("time")
         for _ in range(60):
@@ -295,7 +295,7 @@ class MotionTest(_Window):
         self.assertIn(step, cover.handed)
 
     def test_sidebar_pages_are_built_while_idle(self):
-        """v0.67.13: the first opening of a page does not build it any more."""
+        """The first opening of a page does not build it any more."""
         self.shell._last_input = 0.0
         for _ in range(40):
             self.shell._prewarm_next()
@@ -357,7 +357,7 @@ class MotionTest(_Window):
                                           "item_type": None, "item_id": None})
         toast = self.shell.toast
         self.assertTrue(toast.isVisible())
-        end = toast.parentWidget().width() - toast.width() - 20          # v0.65.3: top right
+        end = toast.parentWidget().width() - toast.width() - 20          # Top right
         for _ in range(60):
             QTest.qWait(20)
             if toast.x() == end:
@@ -372,7 +372,7 @@ class MotionTest(_Window):
         self.assertIsInstance(toast.pos(), QPoint)
 
     def test_toast_x_closes_without_opening_and_hover_keeps_it(self):
-        # v0.54.3: the card lies over the page, so it needs a way out that opens nothing
+        # The card lies over the page, so it needs a way out that opens nothing
         self.shell._notification_created({"id": 2, "category": "aufgabe", "title": "T", "body": "B",
                                           "item_type": None, "item_id": None})
         toast = self.shell.toast

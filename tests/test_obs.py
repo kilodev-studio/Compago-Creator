@@ -1,4 +1,4 @@
-"""Phase 61: OBS remote control (Sam: "and connect OBS"). A small fake OBS speaks the real
+"""OBS remote control. A small fake OBS speaks the real
 obs-websocket 5 protocol over a real WebSocket on 127.0.0.1, with the password challenge."""
 
 import base64

@@ -155,7 +155,7 @@ def _rounded(w, h, dpr, radius, fill, line=None):
 class DayCell(QWidget):
     """One day: number, entries and "+ n weitere", all painted in one go.
 
-    v0.67.11: a cell used to be a styled QFrame with a QLabel per entry – 42 frames and up to
+    A cell used to be a styled QFrame with a QLabel per entry – 42 frames and up to
     170 labels in the month view. Every drift step of the backdrop repaints the page under it,
     and the style sheet made that the most expensive repaint in the app (21 ms at 1600 × 1000,
     a visible hitch 8 times a second). Painted here it looks the same and costs a fraction.
@@ -190,7 +190,7 @@ class DayCell(QWidget):
         base = QFont(self.font())
         self.f_entry = QFont(base)
         self.f_entry.setPixelSize(theme.px("subhead"))
-        # v0.68: day numbers in the timecode voice (Geist Mono), never bold
+        # Day numbers in the timecode voice (Geist Mono), never bold
         self.f_head = theme.font("subhead", weight_=400, family=theme.MONO)
         self.f_today = theme.font("subhead", weight_=500, family=theme.MONO)
         self.f_more = QFont(base)
@@ -263,7 +263,7 @@ class DayCell(QWidget):
 
     def _paint(self, p):
         p.setRenderHint(QPainter.Antialiasing)
-        # v0.68 "Charakter": 42 filled tiles were a wall. Now a hairline frame only; other months
+        # 42 filled tiles were a wall. Now a hairline frame only; other months
         # fade out, today is marked by the red tally circle alone, a selection gets a soft fill.
         fill = 22 if self.property("selected") else 0
         line = None if self.property("other") else _rgba(theme.GLASS_DIVIDER)
@@ -491,7 +491,7 @@ class CalendarView(FeaturePage):
     def _rebuild(self):
         if self.content is not None:
             self.surface_layout.removeWidget(self.content)
-            self.content.hide()                 # v0.67.11: gone at once, not after the next paint
+            self.content.hide()                 # Gone at once, not after the next paint
             self.content.deleteLater()
         self.cells = {}
         self.content = QWidget()
@@ -500,7 +500,7 @@ class CalendarView(FeaturePage):
             grid.setSpacing(6)
             grid.setContentsMargins(0, 0, 0, 0)
             for i, name in enumerate(cal.WEEKDAYS):
-                head = label(name[:2], "calWeekday")         # v0.68: quiet, left, like the day numbers
+                head = label(name[:2], "calWeekday")         # Quiet, left, like the day numbers
                 head.setContentsMargins(DayCell.PAD_X, 0, 0, 0)
                 grid.addWidget(head, 0, i, Qt.AlignLeft | Qt.AlignBottom)
             for w, week in enumerate(cal.month_grid(self.current.year, self.current.month)):

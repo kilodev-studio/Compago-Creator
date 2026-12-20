@@ -1,4 +1,4 @@
-"""What differs between Windows, Linux and macOS – in one place (v0.65, Linux release).
+"""What differs between Windows, Linux and macOS – in one place.
 
 - `data_dir()`: where Compago keeps its data (database, backups, secrets).
 - `open_path()`: open a file, folder or program like a double-click.
@@ -166,7 +166,7 @@ def _personalize(name):
 
 
 def transparency_enabled():
-    """Windows → Personalisierung → Farben → "Transparenzeffekte" (v0.66.0, P4). Off: Compago's
+    """Windows → Personalisierung → Farben → "Transparenzeffekte". Off: Compago's
     glass turns milky (solid) like the system's own. Other systems: on."""
     return _personalize("EnableTransparency") != 0
 

@@ -1,4 +1,4 @@
-"""v0.65: build the Linux download – one AppImage file, no Python and no installing needed.
+"""Build the Linux download – one AppImage file, no Python and no installing needed.
 
     python tools/make_appimage.py [--appimagetool PATH]
         -> dist/Compago-Creator-x86_64.AppImage
@@ -60,7 +60,7 @@ def desktop_entry():
 
 
 def appimage_name():
-    return f"Compago-Creator-{ARCH}.AppImage"          # v0.67.9: same name for every version (stable link)
+    return f"Compago-Creator-{ARCH}.AppImage"          # Same name for every version (stable link)
 
 
 def make_icon(path, size=256):
@@ -129,7 +129,7 @@ def write_feed(appimage, out=None, notes=None):
     """latest-linux.json next to the AppImage – what the Linux app's updater reads
     (compago.UPDATE_FEED_LINUX). Same fields as latest.json for Windows."""
     from make_setup import changelog_line
-    from release_notes import feed_fields                    # v0.67.7: notes in all seven languages
+    from release_notes import feed_fields                    # Notes in all seven languages
     fields = feed_fields(fallback=changelog_line())
     if notes is not None:
         fields["notes"] = notes

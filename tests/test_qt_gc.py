@@ -1,4 +1,4 @@
-"""v0.65: Python's cycle collector runs on the GUI thread only (a widget freed by a worker
+"""Python's cycle collector runs on the GUI thread only (a widget freed by a worker
 thread's collection crashed the Linux test run in GitHub Actions)."""
 
 import gc

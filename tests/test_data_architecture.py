@@ -1,4 +1,4 @@
-"""Phase 1 (P0 data architecture): migrations and the shared entity stores.
+"""Migrations and the shared entity stores.
 
 Everything runs on temporary databases.
 """

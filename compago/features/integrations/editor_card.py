@@ -1,4 +1,4 @@
-"""Phase 62: "Videoschnitt" on the Integrations page – which editing program gets the recordings."""
+""""Videoschnitt" on the Integrations page – which editing program gets the recordings."""
 
 import sys
 

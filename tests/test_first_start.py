@@ -1,4 +1,4 @@
-"""Phase 40: the very first start – starter workspaces, first goal, language, "Erste Schritte"."""
+"""The very first start – starter workspaces, first goal, language, "Erste Schritte"."""
 
 import os
 import tempfile

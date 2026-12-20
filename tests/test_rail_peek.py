@@ -1,4 +1,4 @@
-"""v0.67.5: the narrow sidebar opens over the page while the mouse is on it."""
+"""The narrow sidebar opens over the page while the mouse is on it."""
 
 import os
 import unittest
@@ -34,7 +34,7 @@ class RailPeekTest(unittest.TestCase):
         self.assertEqual(self.rail.buttons["tasks"].text(), "")
 
     def test_icons_keep_their_place(self):
-        # v0.67.6: nothing jumps sideways or up and down when the rail opens
+        # Nothing jumps sideways or up and down when the rail opens
         self.rail.resize(self.rail.width(), 800)
         self.rail.show()
         app.processEvents()
@@ -45,7 +45,7 @@ class RailPeekTest(unittest.TestCase):
         self.assertEqual(before, after)
 
     def test_no_tooltip_doubles_the_name(self):
-        # v0.67.8: the open rail shows the name; a black tooltip with the same text is gone
+        # The open rail shows the name; a black tooltip with the same text is gone
         for key, btn in self.rail.buttons.items():
             self.assertEqual(btn.toolTip(), "")
             self.assertTrue(btn.accessibleName())

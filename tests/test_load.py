@@ -1,4 +1,4 @@
-"""Load tests: lots of data in every module (Sam's wish: "tests with a full graph / full system").
+"""Load tests: lots of data in every module.
 
 Everything runs on a temporary database. The big timing run is tools/load_report.py
 (writes docs/PERFORMANCE.md); these tests make sure the fixes for its slow spots stay in.

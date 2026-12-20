@@ -46,8 +46,8 @@ class MainWindow(QMainWindow):
         self.setAttribute(Qt.WA_DeleteOnClose)
         self.setWindowTitle(APP_NAME)
         self.resize(1440, 900)
-        self.setMinimumSize(640, 560)          # v0.67.1: Snap in thirds on Full HD
-        # Phase 50: our own black title bar instead of the grey Windows one (Snap etc. stay,
+        self.setMinimumSize(640, 560)          # Snap in thirds on Full HD
+        # Our own black title bar instead of the grey Windows one (Snap etc. stay,
         # see ui/titlebar.py)
         self.setWindowFlag(Qt.FramelessWindowHint, True)
         self._frame_installed = False
@@ -55,7 +55,7 @@ class MainWindow(QMainWindow):
         from . import appearance
         saved, custom = appearance.load(db_path)
         appearance.apply(saved, None, custom)
-        # v0.66.0 (P6): "System" follows the system's light / dark switch while Compago runs
+        # "System" follows the system's light / dark switch while Compago runs
         from PySide6.QtGui import QGuiApplication
         hints = QGuiApplication.styleHints()
         if hasattr(hints, "colorSchemeChanged"):
@@ -63,8 +63,8 @@ class MainWindow(QMainWindow):
         # Phase 53 Matt-Glas: a see-through window must be made so before it is created;
         # switching the style later takes effect at the next start
         self.see_through = theme.SEE_THROUGH and titlebar.see_through_supported()
-        # Phase 53c: a transparent window background, so the corners can be cut round
-        # v0.54.1: not with Matt-Glas: there the frosted desktop is drawn by Windows (with its own
+        # A transparent window background, so the corners can be cut round
+        # Not with Matt-Glas: there the frosted desktop is drawn by Windows (with its own
         # round corner), and a second, rounder corner of ours inside it looked broken
         self.rounded = titlebar.native_frames() and bool(theme.WINDOW_RADIUS) and not self.see_through
         if self.see_through or self.rounded:
@@ -86,7 +86,7 @@ class MainWindow(QMainWindow):
         self.titlebar = TitleBar(self)
         layers.addWidget(self.titlebar)
         layers.addWidget(self.screens)
-        # v0.54.2 (developer: "ein kleines v.- unten in die ecke damit man sieht welche version man hat")
+        # The version, small in the bottom-right corner, so everyone sees which one they have
         self.version_tag = QLabel(version_label(), self.backdrop)
         self.version_tag.setObjectName("versionTag")
         self.version_tag.setAttribute(Qt.WA_TransparentForMouseEvents)
@@ -112,12 +112,12 @@ class MainWindow(QMainWindow):
         self._before_lock = None                 # the screen to return to after unlocking
         self.security_dialog = self.recovery_dialog = None
         QShortcut(QKeySequence("Ctrl+L"), self).activated.connect(self.lock)
-        # Phase 46: F11 switches full screen on and off (also on the lock screen)
+        # F11 switches full screen on and off (also on the lock screen)
         self._was_maximized = False
         fullscreen = QShortcut(QKeySequence(Qt.Key_F11), self)
         fullscreen.setContext(Qt.ApplicationShortcut)
         fullscreen.activated.connect(self.toggle_fullscreen)
-        # Einstellungen (Phase 38): auto lock after idle time, close to the notification area
+        # Einstellungen: auto lock after idle time, close to the notification area
         self.prefs = user_settings.load(db_path)
         self.shell.settings_changed.connect(self._prefs_changed)
         self._quitting = False
@@ -125,16 +125,16 @@ class MainWindow(QMainWindow):
         self.idle_timer.setInterval(15_000)               # one cheap Windows call every 15 s
         self.idle_timer.timeout.connect(self.check_idle)
         self.idle_timer.start()
-        live.attach_all(self)                    # magnetic push buttons everywhere (Phase 33)
+        live.attach_all(self)                    # magnetic push buttons everywhere
         # Phase 48/49: Desktop-Overlay and Aufnahme-Wächter (both follow Einstellungen → Allgemein)
         self.overlay = None
         self.guard = RecordingGuard(self.prefs, self)
         self.guard.alert.connect(self.shell.notifier.notify)
         self.guard.status.connect(self._recording_status)
         self._recording_text = ""
-        from .update_panel import check_on_start          # Phase 59: a newer version → one notification
+        from .update_panel import check_on_start          # A newer version → one notification
         self._update_timer = check_on_start(self, db_path)
-        QTimer.singleShot(12000, lambda: _youtube_daily(db_path))   # v0.59: the history grows by itself
+        QTimer.singleShot(12000, lambda: _youtube_daily(db_path))   # The history grows by itself
 
         profile = profile_store.load_profile(db_path)
         if auth_store.has_password(db_path):
@@ -147,7 +147,7 @@ class MainWindow(QMainWindow):
 
     def _build_welcome(self):
         """The first start as a split screen: the questions on the left, on the right a preview of
-        the numbers Compago follows, drawn in dots (v0.64.2 → v0.64.4, unslop pass 12.12.2026)."""
+        the numbers Compago follows, drawn in dots."""
         page = QWidget()
         page.setObjectName("startPage")
         page.setAttribute(Qt.WA_StyledBackground)
@@ -190,11 +190,11 @@ class MainWindow(QMainWindow):
         """First start, or "Profil neu einrichten" (answers prefilled)."""
         self.onboarding.start(profile_store.load_profile(self._db_path))
         self.screens.setCurrentWidget(self.welcome)
-        self.backdrop.set_animated(False)        # v0.64.2: the start page is opaque, nothing to animate
+        self.backdrop.set_animated(False)        # The start page is opaque, nothing to animate
         self._enter_welcome()
 
     def _enter_welcome(self):
-        """v0.64.4: one entrance – the form fades and rises 20 px, slowly while the preview widgets build up."""
+        """One entrance – the form fades and rises 20 px, slowly while the preview widgets build up."""
         self.dot_field.play()
         if theme.REDUCED_MOTION:
             return
@@ -342,7 +342,7 @@ class MainWindow(QMainWindow):
         tag.move(self.backdrop.width() - tag.width() - inset, self.backdrop.height() - tag.height() - 6)
         tag.raise_()
 
-    # --- own title bar (Phase 50) --------------------------------------------------
+    # --- own title bar --------------------------------------------------
     def showEvent(self, event):
         super().showEvent(event)
         if not self._frame_installed:
@@ -367,7 +367,7 @@ class MainWindow(QMainWindow):
     def toggle_fullscreen(self):
         """F11: full screen on / off; leaving it returns to maximized if the window was."""
         # Own flag: a frameless window that fills the screen when maximized is also reported
-        # as "full screen" by Qt, so isFullScreen() alone cannot tell F11 from □ (Phase 50).
+        # as "full screen" by Qt, so isFullScreen() alone cannot tell F11 from □.
         if self.in_fullscreen():
             self._fullscreen = False
             self.showMaximized() if self._was_maximized else self.showNormal()
@@ -442,12 +442,12 @@ class MainWindow(QMainWindow):
         self.screens.setCurrentWidget(self.shell)
         self.backdrop.set_fps(theme.BACKDROP_FPS_HOME if self.shell.current_key() == "home"
                               else theme.BACKDROP_FPS, self.shell.current_key())
-        # Phase 44: no greeting card on Home any more – the lock screen greets at login.
+        # No greeting card on Home any more – the lock screen greets at login.
         self.apply_helpers()                     # Phase 48/49: overlay + recording guard
 
 
 def _youtube_daily(db_path=None):
-    """v0.59 (developer: "there are no graphs" – one entry only): fetch today's public YouTube numbers
+    """Fetch today's public YouTube numbers
     once a day after the start, not only when Analytics is open, so the history fills up."""
     import threading
     from ..integrations import youtube, youtube_public

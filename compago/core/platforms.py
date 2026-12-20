@@ -1,4 +1,4 @@
-"""The social platforms Compago knows (Phase 55, creator focus).
+"""The social platforms Compago knows.
 
 Plain data, no network: a name, a colour for dots and charts, a link pattern for the profile
 and text limits as guide values (the platforms change them now and then; Compago only warns,

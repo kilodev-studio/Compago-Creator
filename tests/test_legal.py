@@ -1,4 +1,4 @@
-"""v0.54.2: Einstellungen -> Rechtliches (Sam: "in jeder sprache mit einem neuen legal tab")."""
+"""Einstellungen -> Rechtliches."""
 
 import unittest
 
