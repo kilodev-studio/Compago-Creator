@@ -22,7 +22,7 @@ it, keep ideas and projects together, track your channel numbers and write title
 descriptions, with AI help if you want it. It can also start OBS recordings and open your video
 editor. It works offline and keeps your data on your own PC. Runs on Windows and Linux.
 
-> Status: **v0.69.1 Beta** (Windows 10/11 and Linux). The app is available in German, English,
+> Status: **v0.70.0 Beta** (Windows 10/11 and Linux). The app is available in German, English,
 > Spanish, French, Italian, Portuguese and Turkish.
 
 ![Home page with the studio dashboard](docs/screenshots/home.png)
