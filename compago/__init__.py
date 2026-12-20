@@ -1,7 +1,6 @@
 """Compago - a desktop dashboard for content creators and their PC."""
 
-# One version for
-# everything – the Über card, the package name and the git tag. Every larger change (a phase)
+# One version for everything – the Über card, the package name and the git tag. Every larger change (a phase)
 # raises the middle number (0.45 -> 0.46), small fixes the last (0.45.0 -> 0.45.1).
 # The middle number matches the phase: v0.45 = Phase 45. Until a first stable version: "Beta".
 __version__ = "0.69.1"
@@ -17,6 +16,11 @@ UPDATE_FEED = "https://github.com/kilodev-studio/Compago-Creator/releases/latest
 # The Linux AppImage has its own feed in the same release (written by the GitHub workflow
 # .github/workflows/linux.yml), so the Windows feed and the Windows build stay as they are.
 UPDATE_FEED_LINUX = "https://github.com/kilodev-studio/Compago-Creator/releases/latest/download/latest-linux.json"
+# Ed25519 public keys (base64, 32 bytes) that may sign a feed. Every feed comes with a signature
+# next to it (latest.json.sig); the app installs nothing whose feed is not signed by one of these.
+# The private key never enters this repository: tools/sign_update.py makes it on the developer's
+# PC and prints the public key to paste here. Two entries are allowed while a key is replaced.
+UPDATE_KEYS = ()
 
 
 def version_label():

@@ -1,5 +1,6 @@
 """Updates inside the app – check, download with checksum, start the Setup silently."""
 
+import base64
 import hashlib
 import io
 import json
@@ -19,9 +20,27 @@ from compago.storage import notification_store                     # noqa: E402
 from compago.ui import update_panel                                # noqa: E402
 from compago.ui.qt import application                              # noqa: E402
 
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey  # noqa: E402
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat     # noqa: E402
+
 app = application()
 FEED = "https://updates.example.com/compago/latest.json"
 SETUP = b"MZ fake setup " * 1000
+SIGNER = Ed25519PrivateKey.generate()
+PUBLIC = base64.b64encode(SIGNER.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)).decode()
+_keys = mock.patch.object(updater, "UPDATE_KEYS", (PUBLIC,))
+
+
+def setUpModule():
+    _keys.start()
+
+
+def tearDownModule():
+    _keys.stop()
+
+
+def sign(data, key=SIGNER):
+    return base64.b64encode(key.sign(data)).decode()
 
 
 def bump(version, by=1):
@@ -32,14 +51,22 @@ def bump(version, by=1):
 class FakeServer:
     """Answers the feed and the Setup like a web server would."""
 
-    def __init__(self, version=None, sha=None, file="Compago-Creator-Setup-vX-beta.exe", body=SETUP):
+    def __init__(self, version=None, sha=None, file="Compago-Creator-Setup-vX-beta.exe", body=SETUP, signer=SIGNER):
         self.feed = {"version": version or bump(__version__), "file": file, "size": len(body),
                      "sha256": sha or hashlib.sha256(body).hexdigest(), "notes": "Neu: Updates in der App"}
-        self.body, self.urls = body, []
+        self.body, self.urls, self.signer, self.tamper = body, [], signer, None
 
     def __call__(self, url, timeout=15):
         self.urls.append(url)
-        data = json.dumps(self.feed).encode() if url.endswith(".json") else self.body
+        feed = json.dumps(self.feed).encode()
+        if url.endswith(".json.sig"):
+            if self.signer is None:
+                raise OSError("404")
+            data = sign(feed, self.signer).encode()
+        elif url.endswith(".json"):
+            data = self.tamper or feed
+        else:
+            data = self.body
         answer = io.BytesIO(data)
         answer.headers = {"Content-Length": str(len(data))}
         return answer
@@ -73,6 +100,48 @@ class CheckTest(unittest.TestCase):
                     mock.patch.dict(os.environ, {}, clear=False):          # Linux reads its own feed
                 os.environ.pop("COMPAGO_UPDATE_FEED", None)
                 updater.check()
+
+    def test_signature_lies_next_to_the_feed(self):
+        self.assertEqual(updater.signature_url(FEED), FEED + ".sig")
+        server = FakeServer()
+        updater.check(FEED, opener=server)
+        self.assertEqual(server.urls, [FEED, FEED + ".sig"])
+
+    def test_unsigned_feed_is_refused(self):
+        with self.assertRaises(updater.UpdateError):
+            updater.check(FEED, opener=FakeServer(signer=None))
+
+    def test_feed_signed_by_another_key_is_refused(self):
+        with self.assertRaises(updater.UpdateError):
+            updater.check(FEED, opener=FakeServer(signer=Ed25519PrivateKey.generate()))
+
+    def test_changed_feed_is_refused(self):
+        """Someone who can upload files swaps the Setup and its checksum, but cannot sign."""
+        server = FakeServer()
+        evil = dict(server.feed, sha256=hashlib.sha256(b"evil").hexdigest())
+        server.tamper = json.dumps(evil).encode()
+        with self.assertRaises(updater.UpdateError):
+            updater.check(FEED, opener=server)
+
+    def test_no_keys_means_no_update(self):
+        with mock.patch.object(updater, "UPDATE_KEYS", ()):
+            with self.assertRaises(updater.UpdateError):
+                updater.check(FEED, opener=FakeServer())
+
+    def test_verify(self):
+        data = b'{"version": "9.9.9"}'
+        self.assertTrue(updater.verify(data, sign(data), (PUBLIC,)))
+        self.assertFalse(updater.verify(data + b" ", sign(data), (PUBLIC,)))
+        self.assertFalse(updater.verify(data, "not base64!", (PUBLIC,)))
+        self.assertFalse(updater.verify(data, "", (PUBLIC,)))
+        self.assertTrue(updater.verify(data, sign(data), ("broken", PUBLIC)))   # a second key during a change
+
+    def test_installed_app_ignores_test_overrides(self):
+        with mock.patch.object(sys, "frozen", True, create=True), \
+                mock.patch.dict(os.environ, {"COMPAGO_UPDATE_FEED": "http://127.0.0.1:9/latest.json"}):
+            self.assertTrue(updater.feed_url().startswith("https://"))
+            with self.assertRaises(updater.UpdateError):
+                updater.check("http://127.0.0.1:9/latest.json", opener=FakeServer())
 
     def test_offline_is_a_readable_error(self):
         def offline(url, timeout=15):

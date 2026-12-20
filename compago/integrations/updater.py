@@ -9,12 +9,19 @@ How it works:
   %APPDATA%\\Compago is never touched. Afterwards Compago starts again by itself.
 - Only https addresses (or this PC, for tests) are accepted; a file whose checksum does not
   match is deleted and never started.
+- The checksum alone only proves the download is complete, not who made it: whoever could
+  upload a Setup could upload a matching latest.json too. So every feed is signed (Ed25519) on
+  the developer's PC with a key that never leaves it, the signature sits next to the feed
+  (latest.json.sig) and Compago checks it against the public keys in compago.UPDATE_KEYS before
+  it trusts a single field of the feed.
 - Linux: the release also carries `latest-linux.json` and the AppImage. Compago downloads
   the new AppImage, checks it the same way, puts it in place of the running one ($APPIMAGE) and
   starts it. Data in ~/.local/share/Compago is never touched.
 No Qt here (runs in a worker thread).
 """
 
+import base64
+import binascii
 import hashlib
 import json
 import os
@@ -26,7 +33,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-from .. import UPDATE_FEED, UPDATE_FEED_LINUX, __version__
+from .. import UPDATE_FEED, UPDATE_FEED_LINUX, UPDATE_KEYS, __version__
 from ..i18n import tr
 from ..storage import settings_store
 
@@ -56,7 +63,10 @@ def linux():
 
 
 def feed_url():
-    return os.environ.get("COMPAGO_UPDATE_FEED") or (UPDATE_FEED_LINUX if linux() else UPDATE_FEED)
+    """The feed to read. COMPAGO_UPDATE_FEED (tests, staging) only counts when Compago runs from
+    the source; the installed app always reads the real feed."""
+    override = None if getattr(sys, "frozen", False) else os.environ.get("COMPAGO_UPDATE_FEED")
+    return override or (UPDATE_FEED_LINUX if linux() else UPDATE_FEED)
 
 
 def auto_check(db_path=None):
@@ -69,7 +79,34 @@ def set_auto_check(on, db_path=None):
 
 def _allowed(url):
     u = urlparse(url)
-    return u.scheme == "https" or (u.scheme == "http" and u.hostname in ("127.0.0.1", "localhost"))
+    if u.scheme == "https":
+        return True
+    local = u.scheme == "http" and u.hostname in ("127.0.0.1", "localhost")
+    return local and not getattr(sys, "frozen", False)          # plain http only for tests from source
+
+
+def signature_url(feed):
+    """Where the signature of a feed lies: right next to it (…/latest.json.sig)."""
+    path = urlparse(feed).path
+    return urljoin(feed, os.path.basename(path) + ".sig")
+
+
+def verify(data, signature, keys=None):
+    """True when `signature` (base64 text) is an Ed25519 signature of the bytes `data` by one of
+    `keys` (base64 public keys, default compago.UPDATE_KEYS)."""
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    try:
+        sig = base64.b64decode(signature.strip(), validate=True)
+    except (binascii.Error, ValueError, AttributeError):
+        return False
+    for key in (UPDATE_KEYS if keys is None else keys):
+        try:
+            Ed25519PublicKey.from_public_bytes(base64.b64decode(key)).verify(sig, data)
+            return True
+        except (InvalidSignature, ValueError, binascii.Error):
+            continue
+    return False
 
 
 def _open(url, timeout=15):
@@ -77,7 +114,7 @@ def _open(url, timeout=15):
     return urllib.request.urlopen(req, timeout=timeout)            # noqa: S310 (scheme checked by _allowed)
 
 
-def check(url=None, opener=_open):
+def check(url=None, opener=_open, keys=None):
     """The newer release as a dict, or None when this version is the newest. Raises UpdateError."""
     url = url or feed_url()
     if not url:
@@ -86,9 +123,23 @@ def check(url=None, opener=_open):
         raise UpdateError(tr("Die Update-Adresse ist nicht sicher (nur https)."))
     try:
         with opener(url) as answer:
-            info = json.loads(answer.read(64 * 1024).decode("utf-8"))
-    except (OSError, ValueError):
+            raw = answer.read(64 * 1024)
+    except OSError:
         raise UpdateError(tr("Keine Verbindung zum Update-Server. Ist das Internet an?")) from None
+    try:
+        with opener(signature_url(url)) as answer:
+            signature = answer.read(1024).decode("ascii", "replace")
+    except OSError:
+        signature = ""
+    if not verify(raw, signature, keys):
+        raise UpdateError(tr("Das Update ist nicht von Compago signiert und wird nicht installiert. "
+                             "Versuch es später noch einmal."))
+    try:
+        info = json.loads(raw.decode("utf-8"))
+    except ValueError:
+        raise UpdateError(tr("Die Update-Information ist beschädigt.")) from None
+    if not isinstance(info, dict):
+        raise UpdateError(tr("Die Update-Information ist beschädigt."))
     version = str(info.get("version", ""))
     sha = str(info.get("sha256", "")).lower()
     if not VERSION.match(version) or not re.fullmatch(r"[0-9a-f]{64}", sha) or not info.get("file"):
@@ -200,4 +251,4 @@ def install_command(setup_path, app_exe=None):
 
 
 __all__ = ["UpdateError", "AUTO_KEY", "SKIP_KEY", "parse", "newer", "feed_url", "auto_check", "set_auto_check",
-           "check", "download", "installed", "install_command", "appimage", "replace_appimage", "linux"]
+           "check", "verify", "signature_url", "download", "installed", "install_command", "appimage", "replace_appimage", "linux"]

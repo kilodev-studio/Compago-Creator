@@ -17,7 +17,8 @@ desktop.ini
 # Build output (PyInstaller, Inno Setup, release packer, update feed)
 dist/
 build/
-latest.json
+latest*.json
+latest*.json.sig
 
 # User data – never commit. Compago keeps it in %APPDATA%\Compago
 # (compago.db, backups\, fehler.log); copies can land here while testing.

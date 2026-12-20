@@ -147,6 +147,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not sys.platform.startswith("linux"):
         raise SystemExit("Die AppImage wird unter Linux gebaut (z. B. GitHub Actions, WSL2).")
+    import sign_update
+    sign_update.require_keys()                 # a build that could never update itself is refused
     tool = find_appimagetool(args.appimagetool)
     if not tool:
         raise SystemExit("appimagetool nicht gefunden: https://github.com/AppImage/appimagetool/releases")
@@ -154,6 +156,7 @@ def main(argv=None):
     appimage = make_appimage(appdir, tool)
     print(f"{appimage}  ({appimage.stat().st_size / 1e6:.1f} MB)")
     print(write_feed(appimage))
+    print("Die Signatur entsteht auf dem Release-PC: python tools/sign_update.py release <tag>")
 
 
 if __name__ == "__main__":

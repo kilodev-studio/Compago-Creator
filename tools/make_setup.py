@@ -119,7 +119,7 @@ def changelog_line(version=__version__):
 
 
 def write_feed(setup, out=None):
-    """Latest.json next to the Setup – what the app's updater reads. Upload both files
+    """latest.json next to the Setup – what the app's updater reads. Upload both files
     to the same folder of the update server (the address in compago.UPDATE_FEED)."""
     digest = hashlib.sha256(setup.read_bytes()).hexdigest()
     from release_notes import feed_fields                    # Notes in all seven languages
@@ -131,6 +131,11 @@ def write_feed(setup, out=None):
 
 
 if __name__ == "__main__":
+    import sign_update
+    sign_update.require_keys()                 # a build that could never update itself is refused
+    sign_update.load()                         # fail before the long build, not after it
     setup = build()
     print(f"{setup}  ({setup.stat().st_size / 1e6:.1f} MB)")
-    print(write_feed(setup))
+    feed = write_feed(setup)
+    print(feed)
+    print(sign_update.sign(feed))              # upload latest.json.sig together with latest.json

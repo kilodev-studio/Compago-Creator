@@ -13,8 +13,9 @@ There is also a download page you can send to friends, in all seven languages:
 **[kilodev-studio.github.io/Compago-Creator](https://kilodev-studio.github.io/Compago-Creator/)**.
 
 You only need that one file. No Python, no source code. After the first install Compago updates
-itself (*Settings → About Compago*). Windows may show a blue SmartScreen box because the Setup
-is not signed yet. Click *More info*, then *Run anyway*.
+itself (*Settings → About Compago*) and only installs updates that carry our signature. Windows
+may show a blue SmartScreen box because the Setup has no Windows code signature yet. Click
+*More info*, then *Run anyway*.
 
 Compago Creator is a desktop app for people who make videos and posts. You plan your uploads in
 it, keep ideas and projects together, track your channel numbers and write titles and
