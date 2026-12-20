@@ -42,10 +42,10 @@ def feed_fields(version=__version__, fallback=""):
     return {"notes": notes.get("de", fallback), "notes_i18n": notes}
 
 
-REPO = "https://github.com/kilian-lab/Compago-Creator"
+REPO = "https://github.com/kilodev-studio/Compago-Creator"
 SETUP = "Compago-Creator-Setup.exe"
 APPIMAGE = "Compago-Creator-x86_64.AppImage"
-PAGE = "https://kilian-lab.github.io/Compago-Creator/"      # site/, published by .github/workflows/pages.yml
+PAGE = "https://kilodev-studio.github.io/Compago-Creator/"      # site/, published by .github/workflows/pages.yml
 # v0.67.9 (developer, 14.12.2026: a friend got a headache from all the files): one line per
 # language that says which single file to take
 HOW_TO = {

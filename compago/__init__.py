@@ -13,10 +13,10 @@ STAGE = "beta"
 # COMPAGO_UPDATE_FEED overrides it (tests, staging).
 # v0.62.2: GitHub Releases. "latest" skips pre-releases, so releases are published as normal
 # ones (the app itself still says "Beta"). The Setup sits next to latest.json in the same release.
-UPDATE_FEED = "https://github.com/kilian-lab/Compago-Creator/releases/latest/download/latest.json"
+UPDATE_FEED = "https://github.com/kilodev-studio/Compago-Creator/releases/latest/download/latest.json"
 # v0.65: the Linux AppImage has its own feed in the same release (written by the GitHub workflow
 # .github/workflows/linux.yml), so the Windows feed and the Windows build stay as they are.
-UPDATE_FEED_LINUX = "https://github.com/kilian-lab/Compago-Creator/releases/latest/download/latest-linux.json"
+UPDATE_FEED_LINUX = "https://github.com/kilodev-studio/Compago-Creator/releases/latest/download/latest-linux.json"
 
 
 def version_label():

@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 
 from compago import __version__
 
-ISSUES = "https://github.com/kilian-lab/Compago-Creator/issues/new"
+ISSUES = "https://github.com/kilodev-studio/Compago-Creator/issues/new"
 TEMPLATES = {"bug": "bug.yml", "idea": "idea.yml"}
 
 

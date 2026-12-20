@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| **Windows 10/11** | [**Compago-Creator-Setup.exe**](https://github.com/kilian-lab/Compago-Creator/releases/latest/download/Compago-Creator-Setup.exe): download it and double-click |
-| **Linux** | [**Compago-Creator-x86_64.AppImage**](https://github.com/kilian-lab/Compago-Creator/releases/latest/download/Compago-Creator-x86_64.AppImage): make it executable, then double-click |
+| **Windows 10/11** | [**Compago-Creator-Setup.exe**](https://github.com/kilodev-studio/Compago-Creator/releases/latest/download/Compago-Creator-Setup.exe): download it and double-click |
+| **Linux** | [**Compago-Creator-x86_64.AppImage**](https://github.com/kilodev-studio/Compago-Creator/releases/latest/download/Compago-Creator-x86_64.AppImage): make it executable, then double-click |
 
 There is also a download page you can send to friends, in all seven languages:
-**[kilian-lab.github.io/Compago-Creator](https://kilian-lab.github.io/Compago-Creator/)**.
+**[kilodev-studio.github.io/Compago-Creator](https://kilodev-studio.github.io/Compago-Creator/)**.
 
 You only need that one file. No Python, no source code. After the first install Compago updates
 itself (*Settings → About Compago*). Windows may show a blue SmartScreen box because the Setup
@@ -85,13 +85,13 @@ All screenshots show demo data from a temporary database.
 ## Installation
 
 ### Option 1: Setup (recommended)
-Download [`Compago-Creator-Setup.exe`](https://github.com/kilian-lab/Compago-Creator/releases/latest/download/Compago-Creator-Setup.exe)
+Download [`Compago-Creator-Setup.exe`](https://github.com/kilodev-studio/Compago-Creator/releases/latest/download/Compago-Creator-Setup.exe)
 (always the newest version) and run it. No Python needed.
 The Setup is not code-signed yet, so Windows SmartScreen may warn you: click
 *More info → Run anyway*.
 
 ### Linux: AppImage
-Download [`Compago-Creator-x86_64.AppImage`](https://github.com/kilian-lab/Compago-Creator/releases/latest/download/Compago-Creator-x86_64.AppImage)
+Download [`Compago-Creator-x86_64.AppImage`](https://github.com/kilodev-studio/Compago-Creator/releases/latest/download/Compago-Creator-x86_64.AppImage)
 (always the newest version), make it executable and start it.
 No installing, no Python needed. Runs on 64-bit Linux with glibc 2.35 or newer (Ubuntu 22.04+,
 Debian 12+, Fedora 36+, Linux Mint 21+, openSUSE Leap 15.6+ and their relatives), on X11 and Wayland.
@@ -111,7 +111,7 @@ version (Premiere Pro, CapCut, Office …) are simply not offered.
 Requirements: Windows 10/11 or Linux, and Python 3.12.
 
 ```powershell
-git clone https://github.com/kilian-lab/Compago-Creator.git Compago
+git clone https://github.com/kilodev-studio/Compago-Creator.git Compago
 cd Compago
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt

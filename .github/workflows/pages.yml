@@ -1,4 +1,4 @@
-# The download page (site/) on GitHub Pages: https://kilian-lab.github.io/Compago-Creator/
+# The download page (site/) on GitHub Pages: https://kilodev-studio.github.io/Compago-Creator/
 # One big button per system, no code, no file lists (developer, 14.12.2026).
 # The buttons use the fixed links releases/latest/download/<name>, so a new release needs no change here.
 name: Download page
