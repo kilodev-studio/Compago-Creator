@@ -260,3 +260,45 @@ class FailedFirstSyncTest(_Connected):
         self.assertIn("Tageslimit", studio.status.text())
         self.assertIn("verbunden", integrations.cards["youtube"].status.text())
         self.assertIn("fehlgeschlagen", integrations.cards["youtube"].status.text())
+
+
+class TotalViewsTest(_Connected):
+    """v0.69.1 (developer: "die zahlen stimmen irgendwie nie über ein"): the head showed YouTube's public
+    counter (6018) while "Letzte 28 Tage" added up Analytics days (6604). Both now come from Analytics."""
+
+    def test_total_comes_from_analytics_since_the_first_day(self):
+        channel_id, _ = self.connect()
+        start, end = self.fake.total_range
+        self.assertEqual((start, end), (date(2024, 1, 1), date(2026, 12, 1)))
+        total = youtube.total_views(channel_id, self.db)
+        self.assertEqual(total, (end - start).days * 115)
+        last_28 = store.totals(store.days(channel_id, *store.period(28, TODAY), self.db))["views"]
+        self.assertGreaterEqual(total, last_28)                        # never less than a part of itself
+
+    def test_head_shows_the_same_count_as_the_tiles_and_names_the_public_one(self):
+        from PySide6.QtWidgets import QApplication
+        from compago.features.creator.view import CreatorView
+        QApplication.instance() or QApplication([])
+        channel_id, _ = self.connect()
+        studio = CreatorView(self.db)
+        shown = studio.channel_meta.text().replace(".", "").replace("\u202f", "").replace(",", "")
+        self.assertIn(str(youtube.total_views(channel_id, self.db)), shown)
+        self.assertIn("98", studio.channel_meta.toolTip())               # public counter 98.765 as a hint
+
+    def test_a_failing_total_does_not_break_the_sync(self):
+        report = youtube._report
+
+        def failing(session, start, end, dimension, *args, **kwargs):
+            if dimension is None:
+                raise GoogleError("quota", "Tageslimit")
+            return report(session, start, end, dimension, *args, **kwargs)
+        with mock.patch.object(youtube, "_report", failing):
+            channel_id, _ = self.connect()
+        self.assertIsNone(youtube.total_views(channel_id, self.db))
+        self.assertIsNotNone(youtube.last_sync(channel_id, self.db))
+
+    def test_disconnect_forgets_the_total(self):
+        channel_id, _ = self.connect()
+        with mock.patch.object(youtube, "revoke", return_value=True):
+            youtube.disconnect(channel_id, self.db)
+        self.assertIsNone(youtube.total_views(channel_id, self.db))

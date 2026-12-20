@@ -386,11 +386,17 @@ class CreatorView(FeaturePage):
         self.avatar.setPixmap(pix) if pix else self.avatar.setText("")
         self.channel_name.setText(c["title"] or "–")
         subs = tr("verborgen") if c["hidden_subscribers"] else number(c["subscribers"])
+        # v0.69.1: the same count as the tiles below (Analytics); YouTube's public counter only as a hint
+        total = youtube.total_views(self.channel_id, self._db)
         self.channel_meta.setText(
             f"{c['custom_url'] or ''}   ·   "
-            + tr("{subs} Abonnenten   ·   {views} Aufrufe   ·   {videos} Videos", subs=subs, views=number(c["views"]),
-                 videos=number(c["videos"]))
+            + tr("{subs} Abonnenten   ·   {views} Aufrufe   ·   {videos} Videos", subs=subs,
+                 views=number(c["views"] if total is None else total), videos=number(c["videos"]))
             + (f"   ·   {c['country']}" if c["country"] else ""))
+        self.channel_meta.setToolTip(
+            tr("Aufrufe gezählt wie in YouTube Studio, bis gestern. Der öffentliche Zähler auf deinem Kanal "
+               "zeigt {public}: YouTube aktualisiert ihn später und filtert anders.", public=number(c["views"]))
+            if total is not None and c["views"] is not None and total != c["views"] else "")
         last = youtube.last_sync(self.channel_id, self._db)
         self.info_label.setText(tr("Stand: {when}", when=f"{datetime.fromtimestamp(last):%d.%m. %H:%M}") if last
                                 else tr("Verbunden"))

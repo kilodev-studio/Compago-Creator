@@ -111,7 +111,10 @@ class FakeGoogle:
             return {"items": items}
         if path.endswith("/reports"):
             start, end = date.fromisoformat(q["startDate"]), date.fromisoformat(q["endDate"])
-            metrics, dim = q["metrics"].split(","), q["dimensions"]
+            metrics, dim = q["metrics"].split(","), q.get("dimensions")
+            if dim is None:                                   # one row for the whole range
+                self.total_range = (start, end)
+                return {"columnHeaders": [{"name": m} for m in metrics], "rows": [[(end - start).days * 115]]}
             heads = [{"name": dim}] + [{"name": m} for m in metrics]
             if dim == "day":
                 rows, day = [], start

@@ -22,6 +22,7 @@ ACTIVE = "youtube_active_channel"
 AUTO_SYNC_HOURS = 3
 RETRY_MINUTES = 30                            # a failed sync is not repeated on its own sooner (v0.65.3)
 HISTORY_DAYS = 730
+YOUTUBE_FIRST_DAY = date(2005, 2, 14)          # Analytics refuses an earlier startDate
 DAY_METRICS = "views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost,likes,comments,shares"
 VIDEO_METRICS = "views,estimatedMinutesWatched,averageViewDuration,likes,comments,shares"
 
@@ -114,6 +115,7 @@ def disconnect(channel_id, db_path=None):
         Path(path).unlink(missing_ok=True)
     store.forget_channel(channel_id, db_path)
     settings_store.set(f"youtube_error:{channel_id}", "", db_path)
+    settings_store.set(f"youtube_total_views:{channel_id}", None, db_path)
     return revoked
 
 
@@ -218,6 +220,7 @@ def _sync(channel_id, db_path=None, session=None, today=None):
     start = end - timedelta(days=HISTORY_DAYS - 1)
     rows = _report(session, start, end, "day", DAY_METRICS)
     store.save_days(channel_id, [_day(r) for r in rows], db_path)
+    _sync_total_views(session, channel_id, data, end, db_path)
     for days_back in (7, 28, 90, 365):
         sync_ranking(channel_id, *store.period(days_back, end), db_path, session)
     settings_store.set(f"youtube_synced:{channel_id}", time.time(), db_path)
@@ -239,9 +242,33 @@ def _to_analytics(stats, videos, db_path=None, today=None):
                        views=_number(stats.get("viewCount")), likes=total("likes"), comments=total("comments"))
 
 
+def total_views(channel_id, db_path=None):
+    """All views of the channel, counted like the Studio's other numbers (Analytics, up to yesterday).
+    None until a sync got it; then the page falls back to YouTube's public counter."""
+    return settings_store.get(f"youtube_total_views:{channel_id}", None, db_path)
+
+
+def _sync_total_views(session, channel_id, data, end, db_path=None):
+    """v0.69.1 (developer: "die zahlen stimmen irgendwie nie über ein"): the head showed the public
+    counter (Data API viewCount) while the tiles add up Analytics days. The two are separate systems at
+    Google: the public counter is refreshed later and filtered differently, so "Last 28 days" could show
+    more views than the whole channel. Now the head asks Analytics too, from the channel's first day."""
+    first = (data.get("snippet") or {}).get("publishedAt")
+    try:
+        start = date.fromisoformat(first[:10]) if first else YOUTUBE_FIRST_DAY
+    except ValueError:
+        start = YOUTUBE_FIRST_DAY
+    try:
+        rows = _report(session, max(start, YOUTUBE_FIRST_DAY), end, None, "views")
+    except GoogleError:
+        return                                     # the old number stays; the rest of the sync is fine
+    settings_store.set(f"youtube_total_views:{channel_id}", _number(rows[0].get("views")) if rows else 0, db_path)
+
+
 def _report(session, start, end, dimension, metrics, filters=None, sort=None, limit=None):
-    params = {"ids": "channel==MINE", "startDate": str(start), "endDate": str(end), "metrics": metrics,
-              "dimensions": dimension}
+    params = {"ids": "channel==MINE", "startDate": str(start), "endDate": str(end), "metrics": metrics}
+    if dimension:
+        params["dimensions"] = dimension
     if filters:
         params["filters"] = filters
     if sort:
