@@ -9,8 +9,7 @@ from unittest import mock
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from compago.core import files as rules                             # noqa: E402
-from compago.storage import (file_store, link_store, note_store,    # noqa: E402
-                             profile_store, project_store, tag_store)
+from compago.storage import (file_store, profile_store, project_store, tag_store)
 from compago.ui.main_window import MainWindow                       # noqa: E402
 from compago.ui.qt import application                               # noqa: E402
 

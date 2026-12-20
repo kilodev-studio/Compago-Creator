@@ -7,7 +7,6 @@ from PySide6.QtWidgets import QMessageBox
 
 from ...core import dates, launch
 from ...core import calendar as cal
-from ...core.task_views import is_overdue, is_today
 from ...storage import (activity_store, content_store, event_store, file_store, focus_store, launcher_store,
                         milestone_store, project_store, task_store)
 from ...storage.entities import LABEL

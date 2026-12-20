@@ -8,7 +8,6 @@ from pathlib import Path
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import Qt                                       # noqa: E402
 
 from compago.system import details, processes                       # noqa: E402
 from compago.storage import profile_store                           # noqa: E402

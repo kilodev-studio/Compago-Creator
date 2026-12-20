@@ -1,1 +1,1 @@
-﻿"""Schnellstart feature: open single programs, shortcuts or folders."""
+"""Schnellstart feature: open single programs, shortcuts or folders."""

@@ -68,54 +68,6 @@ def draw_folder(p: QPainter, s, color):
     p.drawRoundedRect(QRectF(s * 0.06, s * 0.28, s * 0.88, s * 0.56), s * 0.1, s * 0.1)
 
 
-def draw_lines(p: QPainter, s, color):
-    """Three bullet lines (lists)."""
-    p.setPen(QPen(color, s * 0.09, Qt.SolidLine, Qt.RoundCap))
-    for y in (0.26, 0.5, 0.74):
-        p.drawPoint(QPointF(s * 0.14, s * y))
-        p.drawLine(QPointF(s * 0.34, s * y), QPointF(s * 0.88, s * y))
-
-
-def draw_note(p: QPainter, s, color):
-    """A page with a folded corner and two text lines (notes)."""
-    p.setPen(Qt.NoPen)
-    p.setBrush(color)
-    p.drawPolygon(QPolygonF([QPointF(s * 0.16, s * 0.06), QPointF(s * 0.62, s * 0.06),
-                             QPointF(s * 0.86, s * 0.3), QPointF(s * 0.86, s * 0.94),
-                             QPointF(s * 0.16, s * 0.94)]))
-    p.setCompositionMode(QPainter.CompositionMode_Clear)
-    p.setPen(QPen(color, s * 0.07, Qt.SolidLine, Qt.RoundCap))
-    p.drawLine(QPointF(s * 0.3, s * 0.56), QPointF(s * 0.72, s * 0.56))
-    p.drawLine(QPointF(s * 0.3, s * 0.74), QPointF(s * 0.6, s * 0.74))
-    p.setCompositionMode(QPainter.CompositionMode_SourceOver)
-
-
-def draw_graph(p: QPainter, s, color):
-    """Three connected dots (graph)."""
-    p.setPen(QPen(color, s * 0.07))
-    pts = [QPointF(s * 0.22, s * 0.3), QPointF(s * 0.78, s * 0.22), QPointF(s * 0.5, s * 0.8)]
-    for i in range(3):
-        p.drawLine(pts[i], pts[(i + 1) % 3])
-    p.setPen(Qt.NoPen)
-    p.setBrush(color)
-    for pt, r in zip(pts, (0.14, 0.11, 0.16)):
-        p.drawEllipse(pt, s * r, s * r)
-
-
-def draw_tray(p: QPainter, s, color):
-    """An in-tray with an arrow dropping in (inbox)."""
-    pen = QPen(color, s * 0.08, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
-    p.setPen(pen)
-    p.setBrush(Qt.NoBrush)
-    p.drawPolyline(QPolygonF([QPointF(s * 0.08, s * 0.56), QPointF(s * 0.32, s * 0.56),
-                              QPointF(s * 0.4, s * 0.7), QPointF(s * 0.6, s * 0.7),
-                              QPointF(s * 0.68, s * 0.56), QPointF(s * 0.92, s * 0.56)]))
-    p.drawRoundedRect(QRectF(s * 0.08, s * 0.4, s * 0.84, s * 0.5), s * 0.1, s * 0.1)
-    p.drawLine(QPointF(s * 0.5, s * 0.06), QPointF(s * 0.5, s * 0.4))
-    p.drawPolyline(QPolygonF([QPointF(s * 0.38, s * 0.28), QPointF(s * 0.5, s * 0.4),
-                              QPointF(s * 0.62, s * 0.28)]))
-
-
 def draw_calendar(p: QPainter, s, color):
     """A calendar sheet with two rings and a grid of days."""
     p.setPen(QPen(color, s * 0.08, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
@@ -140,17 +92,6 @@ def draw_bell(p: QPainter, s, color):
                              QPointF(s * 0.1, s * 0.76), QPointF(s * 0.24, s * 0.62),
                              QPointF(s * 0.28, s * 0.24)]))
     p.drawEllipse(QPointF(s * 0.5, s * 0.86), s * 0.1, s * 0.08)
-
-
-def draw_sun(p: QPainter, s, color):
-    """A rising sun over a horizon (daily briefing)."""
-    p.setPen(QPen(color, s * 0.08, Qt.SolidLine, Qt.RoundCap))
-    p.drawLine(QPointF(s * 0.08, s * 0.74), QPointF(s * 0.92, s * 0.74))
-    for x1, y1, x2, y2 in ((0.5, 0.14, 0.5, 0.26), (0.18, 0.3, 0.26, 0.38), (0.82, 0.3, 0.74, 0.38)):
-        p.drawLine(QPointF(s * x1, s * y1), QPointF(s * x2, s * y2))
-    p.setPen(Qt.NoPen)
-    p.setBrush(color)
-    p.drawPie(QRectF(s * 0.26, s * 0.42, s * 0.48, s * 0.48), 0, 180 * 16)
 
 
 def draw_target(p: QPainter, s, color):
@@ -183,36 +124,6 @@ def draw_drawer(p: QPainter, s, color):
     p.drawRoundedRect(QRectF(s * 0.14, s * 0.26, s * 0.56, s * 0.66), s * 0.08, s * 0.08)
 
 
-def draw_flow(p: QPainter, s, color):
-    """Two boxes joined by an arrow (workflows)."""
-    p.setPen(QPen(color, s * 0.08, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
-    p.setBrush(Qt.NoBrush)
-    p.drawRoundedRect(QRectF(s * 0.06, s * 0.1, s * 0.36, s * 0.3), s * 0.06, s * 0.06)
-    p.drawRoundedRect(QRectF(s * 0.58, s * 0.6, s * 0.36, s * 0.3), s * 0.06, s * 0.06)
-    p.drawPolyline(QPolygonF([QPointF(s * 0.24, s * 0.4), QPointF(s * 0.24, s * 0.75),
-                              QPointF(s * 0.56, s * 0.75)]))
-    p.drawPolyline(QPolygonF([QPointF(s * 0.47, s * 0.66), QPointF(s * 0.56, s * 0.75),
-                              QPointF(s * 0.47, s * 0.84)]))
-
-
-def draw_bars(p: QPainter, s, color):
-    """Three bars of a chart (data center)."""
-    p.setPen(Qt.NoPen)
-    p.setBrush(color)
-    for x, top in ((0.12, 0.5), (0.4, 0.22), (0.68, 0.38)):
-        p.drawRoundedRect(QRectF(s * x, s * top, s * 0.2, s * (0.9 - top)), s * 0.05, s * 0.05)
-
-
-def draw_flag(p: QPainter, s, color):
-    """A flag on a pole (goals)."""
-    p.setPen(QPen(color, s * 0.08, Qt.SolidLine, Qt.RoundCap))
-    p.drawLine(QPointF(s * 0.22, s * 0.08), QPointF(s * 0.22, s * 0.94))
-    p.setPen(Qt.NoPen)
-    p.setBrush(color)
-    p.drawPolygon(QPolygonF([QPointF(s * 0.26, s * 0.1), QPointF(s * 0.86, s * 0.24),
-                             QPointF(s * 0.26, s * 0.5)]))
-
-
 def draw_stopwatch(p: QPainter, s, color):
     """A stopwatch (time tracker)."""
     p.setPen(QPen(color, s * 0.08, Qt.SolidLine, Qt.RoundCap))
@@ -221,34 +132,6 @@ def draw_stopwatch(p: QPainter, s, color):
     p.drawLine(QPointF(s * 0.42, s * 0.08), QPointF(s * 0.58, s * 0.08))
     p.drawLine(QPointF(s * 0.5, s * 0.56), QPointF(s * 0.5, s * 0.34))
     p.drawLine(QPointF(s * 0.5, s * 0.56), QPointF(s * 0.66, s * 0.64))
-
-
-def draw_scales(p: QPainter, s, color):
-    """A balance (decisions)."""
-    p.setPen(QPen(color, s * 0.08, Qt.SolidLine, Qt.RoundCap))
-    p.drawLine(QPointF(s * 0.5, s * 0.1), QPointF(s * 0.5, s * 0.88))
-    p.drawLine(QPointF(s * 0.14, s * 0.24), QPointF(s * 0.86, s * 0.24))
-    p.drawLine(QPointF(s * 0.3, s * 0.88), QPointF(s * 0.7, s * 0.88))
-    p.setPen(Qt.NoPen)
-    p.setBrush(color)
-    for x in (0.2, 0.8):
-        p.drawPie(QRectF(s * (x - 0.16), s * 0.3, s * 0.32, s * 0.3), 180 * 16, 180 * 16)
-
-
-def draw_lens(p: QPainter, s, color):
-    """A magnifying glass (research)."""
-    p.setPen(QPen(color, s * 0.09, Qt.SolidLine, Qt.RoundCap))
-    p.setBrush(Qt.NoBrush)
-    p.drawEllipse(QPointF(s * 0.42, s * 0.42), s * 0.27, s * 0.27)
-    p.drawLine(QPointF(s * 0.62, s * 0.62), QPointF(s * 0.88, s * 0.88))
-
-
-def draw_person(p: QPainter, s, color):
-    """Head and shoulders (contacts)."""
-    p.setPen(Qt.NoPen)
-    p.setBrush(color)
-    p.drawEllipse(QPointF(s * 0.5, s * 0.32), s * 0.18, s * 0.18)
-    p.drawPie(QRectF(s * 0.16, s * 0.56, s * 0.68, s * 0.7), 0, 180 * 16)
 
 
 def draw_palette(p: QPainter, s, color):

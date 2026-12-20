@@ -8,7 +8,6 @@ from pathlib import Path
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")   # no real window needed
 
 from PySide6.QtTest import QTest                         # noqa: E402
-from PySide6.QtWidgets import QApplication               # noqa: E402
 
 from compago.storage import profile_store                # noqa: E402
 from compago.ui.main_window import MainWindow            # noqa: E402

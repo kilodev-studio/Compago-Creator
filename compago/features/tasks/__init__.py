@@ -1,1 +1,1 @@
-﻿"""Aufgaben feature: simple to-dos."""
+"""Aufgaben feature: simple to-dos."""

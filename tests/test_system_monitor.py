@@ -5,7 +5,6 @@ import unittest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QCoreApplication  # noqa: E402
 
 from compago.system import gpu, monitor, processes  # noqa: E402
 

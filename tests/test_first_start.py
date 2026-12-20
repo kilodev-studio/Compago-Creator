@@ -9,7 +9,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from compago.core import dashboard as rules                          # noqa: E402
 from compago.core import first_steps                                 # noqa: E402
-from compago.storage import (focus_store, goal_store, project_store, settings_store, task_store,  # noqa: E402
+from compago.storage import (focus_store, project_store, settings_store, task_store,  # noqa: E402
                              workspace_store as ws)
 from compago.storage import profile_store                            # noqa: E402
 from compago.ui.home.dashboard_board import KEY                      # noqa: E402

@@ -2,7 +2,6 @@
 
 import os
 import tempfile
-import time
 import unittest
 from datetime import date
 from pathlib import Path

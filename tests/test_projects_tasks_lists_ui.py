@@ -13,7 +13,7 @@ from PySide6.QtTest import QTest                                    # noqa: E402
 from compago.core import task_views                                 # noqa: E402
 from compago.features.projects.dialog import ProjectDialog          # noqa: E402
 from compago.features.tasks.dialog import TaskDialog                # noqa: E402
-from compago.storage import (list_store, profile_store, project_store,  # noqa: E402
+from compago.storage import (profile_store, project_store,  # noqa: E402
                              tag_store, task_store)
 from compago.ui.main_window import MainWindow                       # noqa: E402
 from compago.ui.qt import application                               # noqa: E402

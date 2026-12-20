@@ -8,9 +8,8 @@ from pathlib import Path
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from compago.storage import activity_store, link_store, note_store   # noqa: E402
-from compago.storage import profile_store, project_store             # noqa: E402
+from compago.storage import project_store             # noqa: E402
 from compago.storage import record_store as store                    # noqa: E402
-from compago.ui.main_window import MainWindow                        # noqa: E402
 from compago.ui.qt import application                                # noqa: E402
 
 app = application()

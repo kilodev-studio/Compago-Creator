@@ -20,7 +20,7 @@ os.environ["COMPAGO_DB"] = str(DB)          # belt and braces: nothing may use t
 
 from PySide6.QtCore import QTimer                                     # noqa: E402
 
-from compago.storage import (event_store, inbox_store, link_store, list_store, note_store, profile_store,  # noqa: E402
+from compago.storage import (event_store, link_store, list_store, note_store, profile_store,  # noqa: E402
                              project_store, tag_store, task_store)
 from compago.ui.main_window import MainWindow                         # noqa: E402
 from compago.ui.qt import application                                 # noqa: E402
@@ -99,15 +99,6 @@ def seed():
     contact_store.add_follow_up(lena, "Briefing für Folge 3 schicken", DB, due_date=d(1))
     contact_store.link_project(lena, kanal, DB)
     contact_store.add_contact("Demo: Tom Graf", DB, company="Graf Media", kind="Kunde")
-    from compago.storage import dataset_store
-    dataset_store.add_dataset("Demo: Aufrufe pro Woche", [{"name": "Woche", "type": "date"},
-                              {"name": "Aufrufe", "type": "number"}, {"name": "Likes", "type": "number"}], DB,
-                              rows=[{"Woche": d(-7 * i), "Aufrufe": v, "Likes": l}
-                                    for i, (v, l) in enumerate([(1800, 140), (1500, 120), (1650, 98), (900, 70),
-                                                                (1200, 85), (700, 40)])])
-    inbox_store.capture("https://www.youtube.com/watch?v=solar-motor", DB, category="Kanal")
-    inbox_store.capture("Idee: Zeitraffer vom Löten", DB, category="Kanal")
-    inbox_store.capture("Mikrofon-Arm vergleichen: Rode PSA1 vs. Elgato", DB, source="Home")
     showcase(kanal, solar)
 
 
@@ -256,14 +247,6 @@ def main():
             fp.show_folder(demo)
             fp.select_path(str(demo / "Skript Folge 3.md"))
         shots = [(n, _files if n == "files" else a) for n, a in shots]
-    if "workflows" in shell.pages:
-        def _workflows():
-            shell.show_view("workflows")
-            wp = shell.pages["workflows"]
-            wp.from_template("Aufgabe bei neuem Projekt")
-            wp.from_template("Täglicher Überblick")
-            wp.run_now()
-        shots = [(n, _workflows if n == "workflows" else a) for n, a in shots]
     if "appearance" in shell.pages:
         def _preset(name):
             def go():

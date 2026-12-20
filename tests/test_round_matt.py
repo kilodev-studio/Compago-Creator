@@ -98,7 +98,6 @@ class PillTest(unittest.TestCase):
 
     def test_buttons_become_pills_and_follow_the_look(self):
         from PySide6.QtWidgets import QWidget
-        from compago.ui import pills
         from compago.ui.widgets.common import button
         host = QWidget()
         b = button("Einrichten", "ghostButton")

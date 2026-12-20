@@ -1,7 +1,7 @@
 """Fill a (temporary!) database with a LOT of realistic-looking test data – for load tests.
 
-Every module gets data: projects, tasks, notes with [[links]], lists, inbox, appointments,
-goals, contacts, decisions, sources, datasets, time entries, files, workflows.
+Every module gets data: projects, tasks, notes with [[links]], lists, appointments,
+goals, contacts, decisions, sources, time entries, files.
 Everything is clearly test data ("Last-Test …"). Never point this at the real database.
 """
 
@@ -10,16 +10,14 @@ import random
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from compago.storage import (contact_store, dataset_store, event_store, file_store, goal_store,
-                             inbox_store, link_store, list_store, note_store, project_store,
-                             record_store, task_store, time_store, workflow_store)
-from compago.core import workflows as wf_rules
+from compago.storage import (contact_store, event_store, file_store, goal_store, link_store, list_store,
+                             note_store, project_store, record_store, task_store, time_store)
 
-SIZES = {"small": dict(projects=20, tasks=300, notes=150, links_per_note=3, inbox=60, events=60,
-                       lists=10, items=10, goals=10, contacts=30, records=30, datasets=3, rows=200,
+SIZES = {"small": dict(projects=20, tasks=300, notes=150, links_per_note=3, events=60,
+                       lists=10, items=10, goals=10, contacts=30, records=30,
                        time=150, files=30),
-         "full": dict(projects=150, tasks=2000, notes=500, links_per_note=4, inbox=300, events=300,
-                      lists=40, items=20, goals=40, contacts=150, records=150, datasets=8, rows=1000,
+         "full": dict(projects=150, tasks=2000, notes=500, links_per_note=4, events=300,
+                      lists=40, items=20, goals=40, contacts=150, records=150,
                       time=800, files=150)}
 
 
@@ -56,9 +54,6 @@ def fill(db_path, size="full", seed=42, file_dir=None):
         body = "## Inhalt\n\n" + " ".join(f"Siehe [[{t}]]." for t in targets if t != title) + "\n\n- [ ] Punkt"
         notes.append(note_store.add_note(title, body, db_path, folder=f"Last/{i % 12}",
                                          project_id=rnd.choice(projects + [None] * 3)))
-    for i in range(n["inbox"]):
-        inbox_store.capture(rnd.choice([f"https://example.org/{i}", f"Idee: Last-Test Idee {i}",
-                                        f"Last-Test Text {i}"]), db_path)
     for i in range(n["events"]):
         event_store.add_event(f"Last-Test Termin {i}", d(rnd.randint(-30, 60)), db_path,
                               start_time=f"{rnd.randint(7, 20):02d}:{rnd.choice(['00', '30'])}",
@@ -83,11 +78,6 @@ def fill(db_path, size="full", seed=42, file_dir=None):
         record_store.add("decision", f"Last-Test Entscheidung {i}", db_path, context="Test")
         record_store.add("source", f"Last-Test Quelle {i}", db_path, url=f"https://example.org/s/{i}",
                          collection=f"Sammlung {i % 6}")
-    for i in range(n["datasets"]):
-        rows = [{"Datum": d(-k), "Wert": float(rnd.randint(0, 5000)), "Notiz": "x"} for k in range(n["rows"])]
-        dataset_store.add_dataset(f"Last-Test Daten {i}", [{"name": "Datum", "type": "date"},
-                                                           {"name": "Wert", "type": "number"},
-                                                           {"name": "Notiz", "type": "text"}], db_path, rows=rows)
     now = datetime.now().replace(microsecond=0)
     for i in range(n["time"]):
         start = now - timedelta(days=rnd.randint(0, 30), hours=rnd.randint(1, 10))
@@ -102,11 +92,9 @@ def fill(db_path, size="full", seed=42, file_dir=None):
             path.write_bytes(os.urandom(64) if i % 10 else b"same content")    # some duplicates
             file_store.add_file(path, db_path, project_id=rnd.choice(projects + [None]))
             file_count += 1
-    for name, trigger, config, steps in wf_rules.templates():
-        workflow_store.add_workflow(name, db_path, trigger, config, steps, enabled=False)
     for _ in range(n["notes"] // 4):                    # some manual cross-module links
         link_store.add_link("note", rnd.choice(notes), "task", rnd.choice(tasks), db_path=db_path)
-    return {"projects": len(projects), "tasks": len(tasks), "notes": len(notes), "inbox": n["inbox"],
+    return {"projects": len(projects), "tasks": len(tasks), "notes": len(notes),
             "events": n["events"], "lists": n["lists"], "goals": n["goals"], "contacts": n["contacts"],
-            "records": 2 * n["records"], "datasets": n["datasets"], "dataset_rows": n["datasets"] * n["rows"],
+            "records": 2 * n["records"],
             "time_entries": n["time"], "files": file_count, "links": len(link_store.all_links(db_path))}

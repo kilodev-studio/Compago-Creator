@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from compago import APP_NAME, __version__, version_label, version_tag  # noqa: E402
+from compago import APP_NAME, __version__, version_label  # noqa: E402
 
 BUILD = ROOT / "build"
 DIST = ROOT / "dist"

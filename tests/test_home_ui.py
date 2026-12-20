@@ -10,7 +10,6 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtCore import Qt                                       # noqa: E402
 from PySide6.QtTest import QTest                                    # noqa: E402
-from PySide6.QtWidgets import QApplication                          # noqa: E402
 
 from compago.storage import launcher_store, profile_store, workspace_store  # noqa: E402
 from compago.ui.home.workspace_card import status_text              # noqa: E402

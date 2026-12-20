@@ -1329,13 +1329,13 @@ QSplitter::handle {{
     width: 10px;
 }}
 """
-STYLESHEET += f"""
-QTreeWidget#sideList {{
+STYLESHEET += """
+QTreeWidget#sideList {
     show-decoration-selected: 0;
-}}
-QTreeWidget#sideList::branch:selected, QTreeWidget#sideList::branch:hover {{
+}
+QTreeWidget#sideList::branch:selected, QTreeWidget#sideList::branch:hover {
     background: transparent;
-}}
+}
 """
 STYLESHEET += """
 QTreeWidget#sideList::branch {

@@ -14,12 +14,11 @@ from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QGridLayout, 
                                QListWidgetItem, QMessageBox, QStackedWidget, QVBoxLayout, QWidget)
 
 from ...integrations import youtube
-from ...integrations.google import GoogleError
 from ...storage import content_store, project_store, template_store
 from ...storage import youtube_store as store
 from ...ui import motion
 from ...ui.widgets.common import Card, FeaturePage, button, de_number, label
-from ...ui.widgets.forms import DateField, project_combo
+from ...ui.widgets.forms import DateField
 from ...ui.widgets.thumbs import load_pixmap
 from ...ui.widgets.chart import Chart
 from .video_dialog import VideoDialog

@@ -278,6 +278,12 @@ class ActTest(Base):
         self.assertEqual(status["running"]["planned_minutes"], 25)
         self.assertEqual(ai_agent.run_tool("stop_focus", {}, self.db)[1].kind, "stop_focus")
 
+    def test_every_tool_has_exactly_one_handler(self):
+        names = {t["name"] for t in ai_agent.TOOLS}
+        self.assertEqual(set(ai_agent.READERS) | set(ai_agent.WRITERS), names)
+        self.assertFalse(set(ai_agent.READERS) & set(ai_agent.WRITERS))
+        self.assertEqual(set(ai_agent.WRITERS), ai_agent.WRITES)
+
     def test_programs_are_never_started_by_the_assistant(self):
         """A note could ask the assistant to start something; only media is ever played."""
         from compago.storage import file_store

@@ -1,7 +1,7 @@
-"""A tiny in-process event bus: stores announce what happened, workflows listen.
+"""A tiny in-process event bus: stores announce what happened, the UI listens.
 
 Stores call `emit("task_created", {...})` after their change is committed. Nobody has to
-listen (tests, scripts); the workflow runner subscribes while the app runs.
+listen (tests, scripts); notifier and overlay subscribe while the app runs.
 Events: task_created, task_completed, note_created, project_created,
 project_status_changed, inbox_captured.
 """

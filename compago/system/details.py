@@ -4,12 +4,11 @@ Nothing here is guessed: if Windows doesn't tell us a value, the function return
 and the page shows "–".
 """
 
-import os
 import platform
 import subprocess
 import sys
 import time
-from datetime import datetime, timedelta
+from datetime import datetime
 
 import psutil
 from compago.i18n import tr

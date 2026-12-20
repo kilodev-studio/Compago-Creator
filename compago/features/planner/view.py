@@ -11,7 +11,7 @@ from datetime import date, timedelta
 from PySide6.QtCore import QRegularExpression, Qt, Signal
 from PySide6.QtGui import QColor, QGuiApplication, QPainter, QPen, QRegularExpressionValidator
 from PySide6.QtWidgets import (QButtonGroup, QComboBox, QDialogButtonBox, QFrame, QHBoxLayout, QLineEdit, QMenu, QMessageBox,
-                               QPlainTextEdit, QScrollArea, QStackedWidget, QVBoxLayout, QWidget)
+                               QPlainTextEdit, QStackedWidget, QVBoxLayout, QWidget)
 
 from ...core import best_time, platforms
 from ...features.analytics.best_time_card import headline

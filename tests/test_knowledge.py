@@ -5,15 +5,13 @@ import tempfile
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from unittest import mock
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from compago.core import reminders                                    # noqa: E402
 from compago.features.ideas.view import IdeaDialog                   # noqa: E402
 from compago.features.tasks.dialog import TaskDialog                 # noqa: E402
-from compago.storage import (activity_store, content_store as cs, event_store, file_store,  # noqa: E402
-                             inbox_store, link_store, note_store as ns, profile_store, project_store,
+from compago.storage import (activity_store, content_store as cs, link_store, note_store as ns, profile_store, project_store,
                              tag_store, task_store as ts)
 from compago.ui.main_window import MainWindow                        # noqa: E402
 from compago.ui.qt import application                                # noqa: E402

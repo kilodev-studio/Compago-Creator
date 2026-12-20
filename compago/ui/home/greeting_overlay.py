@@ -9,7 +9,7 @@ Dismiss: click it, Esc, Ctrl+K (also focuses the command bar), or wait ~9 s.
 """
 
 from PySide6.QtCore import QEasingCurve, QPoint, QRect, Qt, QTimer, Signal
-from PySide6.QtWidgets import QGraphicsOpacityEffect, QHBoxLayout, QVBoxLayout
+from PySide6.QtWidgets import QGraphicsOpacityEffect, QVBoxLayout
 
 from .. import motion, theme
 from ..glass import GlassFrame, find_backdrop

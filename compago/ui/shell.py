@@ -74,7 +74,6 @@ class AppShell(QWidget):
         self.process_monitor = ProcessMonitor(self)
         self.network_monitor = NetworkMonitor(self)
 
-        from ..core import user_settings
         # Retired areas only when "Frühere Bereiche" is on (needs a restart)
         self.rail_features = rail_features()
         self.rail = Rail(self.rail_features)

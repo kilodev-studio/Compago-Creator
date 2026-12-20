@@ -9,7 +9,6 @@ from types import SimpleNamespace
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtWidgets import QApplication                          # noqa: E402
 
 from compago.storage import profile_store                           # noqa: E402
 from compago.system import network                                  # noqa: E402

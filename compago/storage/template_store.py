@@ -5,7 +5,6 @@ project, and can be exported to / imported from a JSON file. Applying only ever 
 """
 
 import json
-from datetime import date, timedelta
 
 from . import list_store, milestone_store, note_store, project_store, settings_store, task_store
 

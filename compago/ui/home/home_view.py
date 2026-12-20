@@ -17,7 +17,7 @@ from PySide6.QtWidgets import (QGridLayout, QHBoxLayout, QInputDialog, QMessageB
 
 from ...core import app_finder, launch
 from ...core.commands import ITEM_KINDS, Command, build_commands, item_commands
-from ...core import dates, user_settings
+from ...core import dates
 from ...core.dates import today
 from ...features import command_features
 from ...storage import (content_store, event_store, file_store, launcher_store, post_store, project_store,
@@ -259,7 +259,6 @@ class HomeView(QWidget):
 
     def refresh_look(self):
         """After an appearance change."""
-        d = theme.DENSITY
         side, top = self._margins()
         self._content.setContentsMargins(side, top, side, top)
         self.dashboard.refresh_look()

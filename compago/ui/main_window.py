@@ -10,7 +10,6 @@ New users see the welcome/onboarding; returning users go straight to Home
 (after the lock screen, if they set a password).
 """
 
-from datetime import datetime
 
 from PySide6.QtCore import QEasingCurve, QEvent, QProcess, Qt, QTimer, QVariantAnimation
 from PySide6.QtGui import QKeySequence, QShortcut
@@ -21,9 +20,9 @@ from .. import APP_NAME, version_label
 from ..core import user_settings
 from ..system import idle
 from ..system.recording_guard import RecordingGuard
-from ..storage import auth_store, profile_store, settings_store
+from ..storage import auth_store, profile_store
 from . import brand, glass, live, theme
-from .glass import Backdrop, GlassFrame
+from .glass import Backdrop
 from .dot_field import DotField
 from .lock_screen import LockScreen
 from . import titlebar
