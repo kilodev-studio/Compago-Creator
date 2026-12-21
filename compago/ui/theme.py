@@ -185,13 +185,13 @@ GRAPH_EDGE_HEX = opt("graph_edge") or "#FFFFFF"
 TYPE = {
     # name           px  line  weight  emphasized
     "display":      (40, 44, 400, 600),       # Unbounded: start screen, big brand moments
-    "large_title":  (30, 36, 500, 600),       # page titles
-    "title1":       (24, 30, 500, 600),
-    "title2":       (19, 24, 500, 600),
+    "large_title":  (30, 36, 600, 700),       # page titles
+    "title1":       (24, 30, 600, 700),
+    "title2":       (19, 24, 600, 700),
     "title3":       (16, 21, 500, 600),       # card and section titles
-    "headline":     (14, 19, 500, 600),
-    "body":         (14, 20, 400, 500),       # running text, buttons, fields
-    "callout":      (13, 18, 400, 500),
+    "headline":     (14, 19, 600, 700),
+    "body":         (14, 20, 400, 600),       # running text, buttons, fields
+    "callout":      (13, 18, 400, 600),
     "subhead":      (12, 16, 400, 500),
     "caption":      (11, 14, 500, 600),       # the smallest text there is
 }
@@ -220,10 +220,10 @@ def style_for(size):
 
 # --- Tracking (P1): letter spacing by size -------------------------------------------------
 # Geist has no optical size axis, so small text is opened up and big text tightened by hand.
-# Never negative up to 14 px. The SF-Pro values we had
-# (13 px -0.08, 14 px -0.15) made running text muddy under ClearType; tightening starts at 16 px.
+# Like SF Pro: from 13 px on the text closes up a little, big titles stay slightly negative
+# (about -1.5 % of the size). This tight, even rhythm is most of what reads as "Apple".
 # Values in pixels (QFont.AbsoluteSpacing); sizes between two points are interpolated.
-TRACKING = ((11, 0.1), (12, 0.05), (14, 0.0), (16, -0.1), (19, -0.25), (24, -0.4),
+TRACKING = ((11, 0.1), (12, 0.0), (13, -0.08), (14, -0.15), (16, -0.3), (19, -0.4), (24, -0.45),
             (30, -0.5), (40, -0.6))
 TRACKED_FAMILIES = ("Geist", "Inter")
 
@@ -513,7 +513,7 @@ QLabel#logo {{
     color: {BG_HEX};
     border-radius: 13px;
     font-size: {px("title2")}px;
-    font-weight: 500;
+    font-weight: 700;
 }}
 QPushButton#railButton {{
     background: transparent;
@@ -573,7 +573,7 @@ QPushButton#avatar[active="true"] {{       /* Einstellungen is open */
 
 QLabel#pageTitle {{
     font-size: {px("large_title")}px;
-    font-weight: 500;
+    font-weight: 600;
 }}
 QLabel#hello {{
     font-size: {px("large_title")}px;
@@ -598,7 +598,7 @@ QLabel#chartLabel {{                /* shared charts (widgets/charts.py): label 
 }}
 QLabel#chartFigure {{
     font-size: {px("large_title")}px;
-    font-weight: 500;
+    font-weight: 600;
     color: {BRIGHT_HEX if not LIGHT else TEXT_HEX};
 }}
 QLabel#chartChange {{
@@ -646,11 +646,10 @@ QLabel#bigMuted {{
 /* pipeline */
 QLabel#stageTitle {{
     font-size: {px("subhead")}px;
-    font-weight: 500;
+    font-weight: 600;
     color: {TEXT_HEX};
 }}
-QLabel#stageCount {{                  /* counts in the timecode voice */
-    font-family: {MONO_FAMILY};
+QLabel#stageCount {{                  /* counts: tabular figures in the text face */
     font-size: {px("subhead")}px;
     color: {TINY_HEX};
 }}
@@ -886,7 +885,7 @@ QLabel#greetingSmall {{
 }}
 QLabel#bigQuestion {{
     font-size: {px("large_title")}px;
-    font-weight: 500;
+    font-weight: 600;
 }}
 
 QLabel#wsIcon {{                       /* a plain tile, the symbol carries the colour */
@@ -894,7 +893,7 @@ QLabel#wsIcon {{                       /* a plain tile, the symbol carries the c
     border: none;
     border-radius: 14px;
     font-size: {px("title2")}px;
-    font-weight: 500;
+    font-weight: 600;
 }}
 QLabel#wsIcon[active="true"] {{
     background: {FROSTED_WHITE_HOVER};
@@ -903,7 +902,7 @@ QLabel#wsIcon[active="true"] {{
 }}
 QLabel#wsName {{
     font-size: {px("title3")}px;
-    font-weight: 500;
+    font-weight: 600;
 }}
 QLabel#wsItems {{
     font-size: {px("callout")}px;
@@ -915,7 +914,7 @@ QPushButton#nextTask {{                 /* "Jetzt dran": the task itself, big an
     text-align: left;
     padding: 2px 0;
     font-size: {px("title2")}px;
-    font-weight: 500;
+    font-weight: 600;
     color: {TEXT_HEX};
 }}
 QPushButton#nextTask:hover {{
@@ -947,7 +946,7 @@ QPushButton#wsStart {{                  /* quiet – four loud buttons in a row 
     border-radius: 12px;
     padding: 0;
     font-size: {px("callout")}px;
-    font-weight: 500;
+    font-weight: 600;
     color: {TEXT_HEX};
 }}
 QPushButton#wsStart:hover {{
@@ -966,7 +965,7 @@ QPushButton#moreButton {{
     border-radius: 13px;
     padding: 0;
     font-size: {px("title2")}px;
-    font-weight: 500;
+    font-weight: 600;
     color: {MUTED_HEX};
 }}
 QPushButton#moreButton:hover {{
@@ -1012,7 +1011,7 @@ QPushButton#settingsNav[glide="true"]:checked {{
 }}
 QLabel#statValue {{                      /* big numbers in "Deine Bilanz" */
     font-size: {px("title1")}px;
-    font-weight: 500;
+    font-weight: 600;
     color: {BRIGHT_HEX};
 }}
 QPushButton#colorDot {{                  /* avatar colour choice */
@@ -1087,7 +1086,7 @@ QLabel#greetingMeta {{                 /* no tracking, normal case */
 }}
 QLabel#greetingCaps {{
     font-size: {px("title2")}px;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 1.5px;
     color: {BRIGHT_HEX};
 }}
@@ -1230,7 +1229,7 @@ QLabel#priority {{
 }}
 QLabel#bigName {{
     font-size: {px("title1")}px;
-    font-weight: 500;
+    font-weight: 600;
 }}
 QLabel#bodyText {{
     font-size: {px("body")}px;
@@ -1305,7 +1304,7 @@ QLineEdit#noteTitle {{
     background: transparent;
     border: 1px solid transparent;
     font-size: {px("title1")}px;
-    font-weight: 500;
+    font-weight: 600;
     padding: 4px 6px;
 }}
 QLineEdit#noteTitle:focus {{
@@ -1350,13 +1349,11 @@ QPushButton#linkRow[warn="true"] {{
 """
 STYLESHEET += f"""
 QLabel#calWeekday {{
-    font-family: {MONO_FAMILY};
     font-size: {px("caption")}px;
     color: {TINY_HEX};
     padding-bottom: 2px;
 }}
-QLabel#weekStamp {{                    /* the timecode voice */
-    font-family: {MONO_FAMILY};
+QLabel#weekStamp {{                    /* the week stamp, in the text face */
     font-size: {px("subhead")}px;
     color: {TINY_HEX};
 }}

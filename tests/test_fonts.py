@@ -31,6 +31,15 @@ class BundledFontTest(unittest.TestCase):
         self.assertIn("Monocraft", QFontDatabase.families())
         self.assertEqual(QFontInfo(QFont("Monocraft")).family(), "Monocraft")
 
+    def test_geist_has_real_weights(self):
+        # Static files: Qt does not read weights from a variable font's axis, so 600 was Regular
+        # and 700 a fake bold. Each weight must be its own face, and only "Geist" is listed.
+        families = fonts.load()
+        self.assertIn("Geist", families)
+        self.assertFalse(any(f in families for f in fonts.HIDDEN))
+        styles = set(QFontDatabase.styles("Geist"))
+        self.assertTrue({"Regular", "Medium", "SemiBold", "Bold"} <= styles, styles)
+
     def test_load_is_done_once(self):
         self.assertEqual(fonts.load(), fonts.load())
 

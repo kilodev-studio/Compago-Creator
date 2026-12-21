@@ -17,6 +17,10 @@ LABELS = {"Monocraft": "Monocraft (Minecraft)", "Unbounded": "Unbounded (Compago
 # Only sizes that are whole multiples of 9 screen pixels put every pixel on the screen's
 # grid; 13 px or 20 px give strokes of 1 and 2 pixels side by side (uneven, smeared, "fake bold").
 PIXEL_GRID = {"Monocraft": 9}
+# Geist ships as static weights (Regular, Medium, SemiBold, Bold): Qt does not pick weights from a
+# variable font's axis, so 500/600 used to fall back to Regular and 700 was a fake bold. Some systems
+# also list the weights as their own families; those stay out of the font list.
+HIDDEN = {"Geist Medium", "Geist SemiBold", "Geist Bold"}
 # characters Monocraft does not have and what we show instead (Segoe UI would draw a tiny ⋯;
 # three bullets at one grid step fit the 26 px menu button and sit in the middle like ⋯)
 STAND_INS = {"Monocraft": {"⋯": "•••"}}
@@ -31,7 +35,7 @@ def load():
         for file in sorted(FOLDER.glob("*.[ot]tf")):
             font_id = QFontDatabase.addApplicationFont(str(file))
             for family in QFontDatabase.applicationFontFamilies(font_id) if font_id >= 0 else []:
-                if family not in families:
+                if family not in families and family not in HIDDEN:
                     families.append(family)
         _loaded = families
     return list(_loaded)

@@ -2,8 +2,8 @@
 
 Four widgets for the Creator view:
 - HeroCard: the week as a timeline track of posts with a playhead at now.
-- KpiCard: four tiles with numbers that count up and their change in words (no sparkline,
-  no pill); a tile lifts under the mouse.
+- KpiCard: four tiles with numbers that count up and their change in words; followers and views
+  carry their real 30-day curve beside the number. A tile lifts under the mouse.
 - GrowthChartCard: followers or views over 30 days as an area chart that draws itself in, with
   a crosshair and the value under the mouse.
 - PostMixCard: posts per platform as a ranked bar list.
@@ -176,15 +176,21 @@ class KpiTile(GlassFrame):
         super().__init__()
         self.set_hoverable()
         self.setCursor(Qt.PointingHandCursor)
-        # A figure card is a label, a number and its change with what it compares to.
-        # The sparkline is gone – under "5 published" it was a wave, not data.
+        # A figure card is a label, a number and its change with what it compares to. Where there is a
+        # real daily series (followers, views) its curve sits beside the number; counts get none.
         box = QVBoxLayout(self)
         box.setContentsMargins(20, 18, 20, 18)
         box.setSpacing(4)
         box.addWidget(label(title, "rowMeta"))
         box.addStretch()                 # The figure and its change sit together at the bottom
+        row = QHBoxLayout()
+        row.setSpacing(12)
         self.value = CountLabel()
-        box.addWidget(self.value)
+        row.addWidget(self.value, 0, Qt.AlignBottom)
+        self.spark = Sparkline(height=34)
+        self.spark.hide()
+        row.addWidget(self.spark, 1, Qt.AlignBottom)
+        box.addLayout(row)
         bottom = QHBoxLayout()
         bottom.setSpacing(6)
         self.badge = QLabel("")
@@ -206,6 +212,9 @@ class KpiTile(GlassFrame):
         self.badge.setStyleSheet(style)
         self.badge.setVisible(bool(text))
         self.note.setText(note)
+        self.spark.setVisible(len(series) > 1)
+        if len(series) > 1:
+            self.spark.set_values(series)
 
 
 class KpiCard(Card):
@@ -258,7 +267,8 @@ class KpiCard(Card):
                 continue
             values = [v for _, v in series]
             change = values[-1] - values[0] if len(values) > 1 else None
-            self.tiles[key].set(values[-1], change, note=tr("in 30 Tagen") if change else tr("letzte 30 Tage"))
+            self.tiles[key].set(values[-1], change, note=tr("in 30 Tagen") if change else tr("letzte 30 Tage"),
+                                series=values)
         published = weekly_posts(db_path, published_only=True)
         change = published[-1] - published[-2]
         self.tiles["published"].set(week["published"], change,

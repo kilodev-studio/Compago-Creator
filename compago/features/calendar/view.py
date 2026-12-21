@@ -191,8 +191,8 @@ class DayCell(QWidget):
         self.f_entry = QFont(base)
         self.f_entry.setPixelSize(theme.px("subhead"))
         # Day numbers in the timecode voice (Geist Mono), never bold
-        self.f_head = theme.font("subhead", weight_=400, family=theme.MONO)
-        self.f_today = theme.font("subhead", weight_=500, family=theme.MONO)
+        self.f_head = theme.font("subhead", weight_=400, tabular=True)
+        self.f_today = theme.font("subhead", weight_=500, tabular=True)
         self.f_more = QFont(base)
         self.f_more.setPixelSize(theme.px("callout"))
         self.row_h = QFontMetrics(self.f_entry).height() + 4          # 2 px padding above and below

@@ -783,7 +783,7 @@ class WeekTrack(_DrawIn, QWidget):
         p.setRenderHint(QPainter.Antialiasing)
         lanes, gap = self._lanes()
         accent = QColor(theme.ACCENT_HEX)
-        radius = 4 if self.compact else 6
+        radius = self.lane_h / 2                 # capsules: a day is a pill, like an Apple segmented track
         for i, lane in enumerate(lanes):
             past = self.today_index is not None and i < self.today_index
             p.setPen(Qt.NoPen)
@@ -802,7 +802,7 @@ class WeekTrack(_DrawIn, QWidget):
                 if grow <= 0:
                     continue
                 clip = QRectF(inner.left() + k * (cw + clip_gap), inner.top(), cw * grow, inner.height())
-                r = max(2.0, radius - 2)
+                r = min(radius - 3, clip.width() / 2)  # concentric with the lane
                 if status == "published":
                     p.setPen(Qt.NoPen)
                     p.setBrush(accent)
@@ -820,8 +820,8 @@ class WeekTrack(_DrawIn, QWidget):
                 p.setFont(axis_font(self, 11))
                 p.drawText(QRectF(inner.right() - cw, inner.top(), cw, inner.height()), Qt.AlignCenter,
                            f"+{len(posts) - self.MAX_CLIPS + 1}")
-        # day labels: timecode voice (Geist Mono), today in full text colour
-        font = theme.font("caption", weight_=400, family=theme.MONO)
+        # day labels in the text face with even figures, today in full text colour
+        font = theme.font("caption", weight_=400, tabular=True)
         p.setFont(font)
         for i, lane in enumerate(lanes):
             today = i == self.today_index
@@ -834,15 +834,11 @@ class WeekTrack(_DrawIn, QWidget):
             x = lane.left() + lane.width() * self.now
             tally = QColor(theme.TALLY_HEX)
             p.setPen(QPen(tally, 1.5))
-            p.drawLine(QPointF(x, 2), QPointF(x, lane.bottom() + 2))
-            head = QPainterPath()
-            head.moveTo(x - 4.5, 0)
-            head.lineTo(x + 4.5, 0)
-            head.lineTo(x, 5.5)
-            head.closeSubpath()
-            p.setPen(Qt.NoPen)
+            p.setPen(QPen(tally, 1.5, Qt.SolidLine, Qt.RoundCap))
+            p.drawLine(QPointF(x, 6), QPointF(x, lane.bottom() + 2))
+            p.setPen(Qt.NoPen)                   # a round scrubber knob on top of the line
             p.setBrush(tally)
-            p.drawPath(head)
+            p.drawEllipse(QPointF(x, 4), 4, 4)
         p.end()
 
 
@@ -857,23 +853,18 @@ class WeekLegend(QWidget):
     def paintEvent(self, event):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
-        font = theme.font("caption", weight_=400, family=theme.MONO)
+        font = theme.font("caption", weight_=400, tabular=True)
         p.setFont(font)
         fm = p.fontMetrics()
         accent, tally = QColor(theme.ACCENT_HEX), QColor(theme.TALLY_HEX)
         x, mid = 0.0, self.height() / 2
         for kind, text in (("published", tr("veröffentlicht")), ("planned", tr("geplant")), ("now", tr("jetzt"))):
             if kind == "now":
-                p.setPen(QPen(tally, 1.5))
-                p.drawLine(QPointF(x + 4, mid - 5), QPointF(x + 4, mid + 6))
+                p.setPen(QPen(tally, 1.5, Qt.SolidLine, Qt.RoundCap))
+                p.drawLine(QPointF(x + 4, mid - 2), QPointF(x + 4, mid + 6))
                 p.setPen(Qt.NoPen)
                 p.setBrush(tally)
-                head = QPainterPath()
-                head.moveTo(x, mid - 6)
-                head.lineTo(x + 8, mid - 6)
-                head.lineTo(x + 4, mid - 2)
-                head.closeSubpath()
-                p.drawPath(head)
+                p.drawEllipse(QPointF(x + 4, mid - 4), 3, 3)
             else:
                 box = QRectF(x + .65, mid - 5, 14, 10)
                 if kind == "published":
@@ -882,7 +873,7 @@ class WeekLegend(QWidget):
                 else:
                     p.setPen(QPen(accent, 1.3))
                     p.setBrush(theme.with_alpha(accent, 26))
-                p.drawRoundedRect(box, 2.5, 2.5)
+                p.drawRoundedRect(box, 5, 5)
             x += 22 if kind != "now" else 14
             p.setPen(axis_pen())
             p.drawText(QRectF(x, 0, fm.horizontalAdvance(text) + 2, self.height()), Qt.AlignVCenter, text)
