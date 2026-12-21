@@ -20,7 +20,7 @@ UPDATE_FEED_LINUX = "https://github.com/kilodev-studio/Compago-Creator/releases/
 # next to it (latest.json.sig); the app installs nothing whose feed is not signed by one of these.
 # The private key never enters this repository: tools/sign_update.py makes it on the developer's
 # PC and prints the public key to paste here. Two entries are allowed while a key is replaced.
-UPDATE_KEYS = ()
+UPDATE_KEYS = ('N27juDndrCQVwsm+2GAYiIkvE9uTtsxE+3v456nO3OQ=',)
 
 
 def version_label():
