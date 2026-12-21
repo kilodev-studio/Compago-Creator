@@ -59,3 +59,7 @@ secrets.json
 /docs/CHECKLIST_STATUS.md
 /docs/DEVELOPMENT_STATUS.md
 /tools/checklist_status.py
+
+# Notes for AI assistants – kept locally, not published
+CLAUDE.md
+CLAUDE.local.md

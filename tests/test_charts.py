@@ -129,7 +129,7 @@ class ChartWidgetsTest(unittest.TestCase):
 
 
 class OneStyleEverywhereTest(unittest.TestCase):
-    """No page paints its own chart axes any more: charts come from charts.py (rule in CLAUDE.md)."""
+    """No page paints its own chart axes any more: charts come from charts.py (a project rule)."""
 
     def test_no_private_chart_painting(self):
         offenders = []

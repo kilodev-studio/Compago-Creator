@@ -8,7 +8,7 @@ zero line. Bars and ranked lists follow the same rules: the one that matters in 
 rest in quiet steps.
 
 New charts use the widgets of this module – nothing paints its own axes any more
-(rule in CLAUDE.md).
+(a project rule).
 
     ChartHeader   label · figure · change ("↗ 4,2 % vs. letzter Monat")
     LineChart     smooth lines over dates or categories, optional ghost series, hover, draw-in
